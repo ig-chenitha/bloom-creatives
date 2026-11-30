@@ -570,3 +570,43 @@ main{animation:bloomPageLoad .7s var(--ease) both}
   .bloom-reveal,.bloom-impact-heading,.bloom-impact-stats article{opacity:1;transform:none}
   .marquee-track{animation:none}
 }
+
+
+/* Embedded Google Drive collection in the gallery introduction */
+.drive-gallery-embed{
+  width:100%;
+  margin-top:clamp(24px,4vw,42px);
+  overflow:hidden;
+  border:1px solid var(--ln);
+  border-radius:18px;
+  background:rgba(255,255,255,.025);
+}
+.drive-gallery-embed iframe{
+  display:block;
+  width:100%;
+  height:360px;
+  border:0;
+  background:#fff;
+}
+.drive-gallery-embed>a{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  padding:15px 18px;
+  color:var(--fg);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-decoration:none;
+  border-top:1px solid var(--ln);
+  transition:color .25s ease,background .25s ease;
+}
+.drive-gallery-embed>a:hover{
+  color:var(--accent);
+  background:rgba(255,255,255,.035);
+}
+@media(max-width:700px){
+  .drive-gallery-embed{border-radius:14px}
+  .drive-gallery-embed iframe{height:300px}
+  .drive-gallery-embed>a{justify-content:center;padding:14px}
+}
