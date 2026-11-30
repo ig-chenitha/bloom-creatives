@@ -5,6 +5,10 @@
 <meta name="description" content="Explore selected graphic design work by BLOOM CREATIVES, including music posters, promotional artwork, event designs and visual experiments."><title>Graphic Design Portfolio & Selected Work | BLOOM CREATIVES</title>
 <link rel="icon" type="image/png" href="../assets/favicon.png?v=20261114"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
+<style>
+@media(max-width:760px){.work-gallery-grid.mobile-collapsed .work-card:nth-child(n+4){display:none!important}.gallery-see-more-wrap{display:flex;justify-content:center;margin:2rem 0 0}.gallery-see-more{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;padding:.9rem 2rem;font:inherit;font-size:.75rem;letter-spacing:.12em;cursor:pointer;transition:background .25s,border-color .25s}.gallery-see-more:hover{background:#fff;color:#000;border-color:#fff}}
+@media(min-width:761px){.gallery-see-more-wrap{display:none!important}}
+</style>
 
   <link rel="canonical" href="https://bloom-creatives.pages.dev/pages/gallery.html">
   <meta property="og:type" content="website">
@@ -56,6 +60,7 @@
 <article class="work-card"><button class="work-image-button" type="button" data-full="../assets/posters/Postpoend%20Poster%2002.webp" data-category="event" aria-label="View Postponed design full size"><img src="../assets/posters/Postpoend%20Poster%2002.webp" alt="Postponed design" decoding="async" loading="lazy"></button><div class="work-card-meta"><span>19 / ANNOUNCEMENT POSTER</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Event Postponed</h3><a class="project-details-link" href="project.html?project=event-postponed">VIEW DETAILS ↗</a></div></article>
 <article class="work-card"><button class="work-image-button" type="button" data-full="../assets/posters/Ticket%2080%25%20Poster%2013.webp" data-category="event" aria-label="View Ticket 80% design full size"><img src="../assets/posters/Ticket%2080%25%20Poster%2013.webp" alt="Ticket 80% design" decoding="async" loading="lazy"></button><div class="work-card-meta"><span>10 / PROMOTIONAL DESIGN</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Tickets 80% Sold Out</h3><a class="project-details-link" href="project.html?project=tickets-80">VIEW DETAILS ↗</a></div></article>
 </div>
+<div class="gallery-see-more-wrap"><button class="gallery-see-more" id="gallery-see-more" type="button" aria-expanded="false">SEE MORE ↓</button></div>
 <div class="work-empty-state" hidden><span class="work-empty-orb">✳</span><h3>Coming Soon</h3><p>New designs for this category are on the way.</p></div>
 <p class="gallery-disclaimer">A selection of original visual designs by BLOOM CREATIVES.</p>
 </section>
@@ -69,14 +74,32 @@
  if(!box||!preview)return;
  const close=()=>{box.classList.remove("open");box.setAttribute("aria-hidden","true");preview.src="";document.body.classList.remove("work-lightbox-open");};
  document.querySelectorAll(".work-image-button").forEach(button=>button.addEventListener("click",()=>{preview.src=button.dataset.full;preview.alt=button.querySelector("img").alt;box.classList.add("open");box.setAttribute("aria-hidden","false");document.body.classList.add("work-lightbox-open");}));
+ const grid=document.querySelector(".work-gallery-grid");
+ const moreWrap=document.querySelector(".gallery-see-more-wrap");
+ const moreButton=document.getElementById("gallery-see-more");
+ const cards=[...document.querySelectorAll(".work-card")];
+ let selectedCategory="all",expanded=false;
+ const mobileView=window.matchMedia("(max-width:760px)");
+ const updateGallery=()=>{
+  const matching=cards.filter(card=>!card.hidden);
+  const usePreview=mobileView.matches&&selectedCategory==="all"&&!expanded&&matching.length>3;
+  grid.classList.toggle("mobile-collapsed",usePreview);
+  if(moreWrap)moreWrap.hidden=!(mobileView.matches&&selectedCategory==="all"&&matching.length>3);
+  if(moreButton){moreButton.textContent=expanded?"SHOW LESS ↑":"SEE MORE ↓";moreButton.setAttribute("aria-expanded",String(expanded));}
+ };
  document.querySelectorAll(".work-filter").forEach(filter=>filter.addEventListener("click",()=>{
-  const category=filter.dataset.filter;
+  selectedCategory=filter.dataset.filter;expanded=false;
   document.querySelectorAll(".work-filter").forEach(item=>{const active=item===filter;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
-  document.querySelectorAll(".work-card").forEach(card=>{card.hidden=category!=="all"&&card.querySelector(".work-image-button").dataset.category!==category;});
-  const hasVisible=[...document.querySelectorAll(".work-card")].some(card=>!card.hidden);
+  cards.forEach(card=>{card.hidden=selectedCategory!=="all"&&card.querySelector(".work-image-button").dataset.category!==selectedCategory;});
+  const hasVisible=cards.some(card=>!card.hidden);
   const empty=document.querySelector(".work-empty-state");
   if(empty)empty.hidden=hasVisible;
+  updateGallery();
  }));
+ moreButton?.addEventListener("click",()=>{expanded=!expanded;updateGallery();});
+ if(mobileView.addEventListener)mobileView.addEventListener("change",()=>{expanded=false;updateGallery();});
+ else mobileView.addListener(()=>{expanded=false;updateGallery();});
+ updateGallery();
  box.addEventListener("click",event=>{if(event.target===box||event.target.closest(".work-lightbox-close"))close();});
  document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
 })();
