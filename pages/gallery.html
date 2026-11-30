@@ -1,77 +1,1876 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#7457ff">
-<meta name="description" content="Explore selected graphic design work by BLOOM CREATIVES, including music posters, promotional artwork, event designs and visual experiments."><title>Graphic Design Portfolio & Selected Work | BLOOM CREATIVES</title>
-<link rel="icon" type="image/png" href="../assets/favicon.png?v=20261114"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEKTOR LAB — BLOOM CREATIVES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    /* Global Design Tokens & Stage Reset */
+    :root {
+      --txt: #e7e4ee;
+      --mute: rgba(231, 228, 238, .56);
+      --base: #0f0e14;
+      --ui-size: max(9px, .74vw);
+      --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+      --ease-overlay: cubic-bezier(.77, 0, .18, 1);
+    }
 
-  <link rel="canonical" href="https://bloom-creatives.pages.dev/pages/gallery.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="BLOOM CREATIVES">
-  <meta property="og:title" content="Graphic Design Portfolio & Selected Work | BLOOM CREATIVES">
-  <meta property="og:description" content="Explore selected graphic design work by BLOOM CREATIVES, including music posters, promotional artwork, event designs and visual experiments.">
-  <meta property="og:url" content="https://bloom-creatives.pages.dev/pages/gallery.html">
-  <meta property="og:image" content="https://bloom-creatives.pages.dev/assets/Bloom%20White%20Symbol%20Removebg.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Graphic Design Portfolio & Selected Work | BLOOM CREATIVES">
-  <meta name="twitter:description" content="Explore selected graphic design work by BLOOM CREATIVES, including music posters, promotional artwork, event designs and visual experiments.">
-  <meta name="twitter:image" content="https://bloom-creatives.pages.dev/assets/Bloom%20White%20Symbol%20Removebg.png">
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--base);
+      color: var(--txt);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Single Fixed Full-Screen WebGL Canvas */
+    #gl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* Small UI Text & Link Underline Animation */
+    .ui-text {
+      font-size: var(--ui-size);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--txt);
+    }
+
+    .nav-link {
+      position: fixed;
+      z-index: 20;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: var(--ui-size);
+      font-weight: 400;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--txt);
+      cursor: pointer;
+      padding: 2px 0;
+      text-decoration: none;
+      transition: opacity .25s ease, color .25s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform .45s var(--ease-out-expo);
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    /* Top Navigation Items */
+    #nav-lab { left: 31.1%; top: 1.7%; }
+    #nav-grid { left: 37.5%; top: 4.5%; }
+    #nav-about { left: 61.6%; top: 4.5%; }
+    #nav-talk { left: 66.4%; top: 1.7%; }
+
+    /* Centre Logo ("VZX" + 40x46 SVG Line-Art Glyph) */
+    #brand-logo {
+      position: fixed;
+      left: 50%;
+      top: .6%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      pointer-events: none;
+    }
+
+    #brand-glyph {
+      width: max(20px, 2.2vw);
+      height: auto;
+      display: block;
+    }
+
+    #brand-sub {
+      font-size: max(8px, .62vw);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--txt);
+      line-height: 1;
+    }
+
+    /* DOM Card Labels Over Curved Strip */
+    #card-labels {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .card-label {
+      position: fixed;
+      left: 0;
+      top: 0;
+      font-size: max(8.5px, .66vw);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: rgba(231, 228, 238, .62);
+      white-space: nowrap;
+      will-change: transform, opacity;
+      transform-origin: 0% 100%;
+    }
+
+    /* Spinning Cross Video */
+    #cross-wrap {
+      position: fixed;
+      left: 50%;
+      top: 76%;
+      width: 16vw;
+      aspect-ratio: 1912 / 1080;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      cursor: pointer;
+      transition: opacity .45s var(--ease-out-expo), transform .25s var(--ease-out-expo);
+    }
+
+    #cross-wrap.faded {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #cross-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    /* Giant Scrambling Monospace Title */
+    #exp-title {
+      position: fixed;
+      left: 29%;
+      top: 85.7%;
+      transform: translateY(-50%);
+      z-index: 12;
+      font-size: 4.5vw;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: .02em;
+      white-space: pre;
+      color: var(--txt);
+      pointer-events: none;
+      transition: opacity .45s var(--ease-out-expo);
+    }
+
+    #exp-title.faded {
+      opacity: 0;
+    }
+
+    /* Progress Rule & Sliding Tick */
+    #exp-rule {
+      position: fixed;
+      left: 57.1%;
+      top: 89.7%;
+      width: 13.8%;
+      height: 1px;
+      background: rgba(231, 228, 238, .5);
+      z-index: 12;
+      pointer-events: none;
+      transition: opacity .45s var(--ease-out-expo);
+    }
+
+    #exp-rule.faded {
+      opacity: 0;
+    }
+
+    #exp-tick {
+      position: absolute;
+      left: 0;
+      top: -3px;
+      width: 1px;
+      height: 7px;
+      background: var(--txt);
+      transform: translateX(0px);
+      transition: transform .6s var(--ease-out-expo);
+      will-change: transform;
+    }
+
+    /* Footer Items at Bottom 2.1% */
+    .footer-item {
+      position: fixed;
+      bottom: 2.1%;
+      z-index: 20;
+      font-size: var(--ui-size);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--txt);
+      line-height: 1;
+    }
+
+    #sfx-toggle {
+      left: 1.1%;
+      background: none;
+      border: none;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    #sfx-toggle::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform .45s var(--ease-out-expo);
+    }
+
+    #sfx-toggle:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    #sfx-waves {
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+
+    #sfx-toggle.sfx-on #sfx-waves {
+      opacity: 1;
+    }
+
+    #footer-hub {
+      left: 29.1%;
+    }
+
+    #footer-brand {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    #footer-year {
+      left: 68.8%;
+    }
+
+    /* Palette List at Bottom Right */
+    #palette-list {
+      position: fixed;
+      right: 1%;
+      bottom: 2.1%;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      list-style: none;
+      font-size: max(8px, .66vw);
+      line-height: 1.18;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .palette-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
+      text-transform: uppercase;
+      color: var(--txt);
+      opacity: .6;
+      cursor: pointer;
+      padding: 1px 0;
+      text-align: right;
+      transition: opacity .25s ease;
+    }
+
+    .palette-btn:hover {
+      opacity: .88;
+    }
+
+    .palette-btn.active {
+      opacity: 1;
+    }
+
+    /* Centred Toast Notification */
+    #toast-banner {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) translateY(8px);
+      z-index: 40;
+      background: rgba(15, 14, 20, .92);
+      border: 1px solid rgba(231, 228, 238, .22);
+      padding: 11px 18px;
+      font-size: var(--ui-size);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--txt);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .28s var(--ease-out-expo), transform .28s var(--ease-out-expo);
+      backdrop-filter: blur(6px);
+      white-space: nowrap;
+    }
+
+    #toast-banner.visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) translateY(0px);
+    }
+
+    /* Detail Overlay with Clip-Path Curtain Reveal */
+    #detail-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 14, 20, .92);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(24px, 5vw, 72px);
+      padding: clamp(48px, 7vh, 96px) clamp(28px, 6vw, 96px);
+      clip-path: inset(50% 0 50% 0);
+      opacity: 0;
+      pointer-events: none;
+      transition: clip-path .7s var(--ease-overlay), opacity .35s ease;
+      overflow-y: auto;
+    }
+
+    #detail-overlay.open {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #detail-close {
+      position: fixed;
+      top: 2.2%;
+      right: 2.4%;
+      z-index: 55;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: var(--ui-size);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--txt);
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    #detail-close::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform .45s var(--ease-out-expo);
+    }
+
+    #detail-close:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .detail-media-col {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .detail-frame {
+      position: relative;
+      height: 70vh;
+      max-height: 70vh;
+      aspect-ratio: .68;
+      max-width: 100%;
+      border-radius: .6vw;
+      overflow: hidden;
+      background: #0b0b0f;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .65);
+    }
+
+    #detail-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 5x7 Dark Block Grid Over Detail Image */
+    #detail-blocks {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(7, 1fr);
+      pointer-events: none;
+    }
+
+    .detail-cell {
+      background: #0b0b0f;
+      opacity: 1;
+      transition: opacity .24s ease;
+    }
+
+    .detail-cell.vanished {
+      opacity: 0;
+    }
+
+    .detail-info-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    #detail-index {
+      font-size: var(--ui-size);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    #detail-label {
+      font-size: 4.5vw;
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: var(--txt);
+    }
+
+    #detail-desc {
+      max-width: 44ch;
+      font-size: clamp(12px, 1vw, 15px);
+      line-height: 1.7;
+      color: rgba(231, 228, 238, .82);
+    }
+
+    /* Mobile Responsive Rules (<760px) */
+    @media (max-width: 759px) {
+      #nav-lab,
+      #nav-talk,
+      #footer-hub,
+      #footer-year {
+        display: none;
+      }
+
+      #nav-grid {
+        left: 6%;
+        top: 2.2%;
+      }
+
+      #nav-about {
+        left: auto;
+        right: 6%;
+        top: 2.2%;
+      }
+
+      #exp-title {
+        left: 6%;
+        top: 82%;
+        font-size: 10vw;
+      }
+
+      #exp-rule {
+        left: 6%;
+        top: 89%;
+        width: 50%;
+      }
+
+      #cross-wrap {
+        width: 46vw;
+        top: 70%;
+      }
+
+      #detail-overlay {
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: 24px;
+        padding: 64px 6% 40px;
+      }
+
+      .detail-frame {
+        height: auto;
+        max-height: 46vh;
+        width: auto;
+        border-radius: 1.8vw;
+      }
+
+      #detail-label {
+        font-size: 9vw;
+      }
+    }
+  </style>
 </head>
 <body>
-<header class="site-header"><div class="nav-shell">
-<a class="brand" href="../index.html#home" aria-label="BLOOM CREATIVES home"><img src="../assets/bloom-logo.svg" alt="BLOOM CREATIVES"></a>
-<button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
-<nav class="navlinks" id="primary-navigation" aria-label="Main navigation"><a href="../index.html#home">Home</a><a href="../index.html#about">About</a><a href="../index.html#services">Services</a><a class="active" href="gallery.html">Gallery</a><a href="feedback.html">Feedback</a><a href="contact.html">Contact</a></nav>
-<a class="nav-cta" href="contact.html">LET'S CONNECT <span>↗</span></a>
-</div></header>
-<main class="gallery-page">
-<section class="gallery-hero section-wrap"><div class="section-index">04 <span>— THE CREATIVE COLLECTION</span></div><p class="eyebrow">SELECTED VISUAL EXPLORATIONS</p><h1>Ideas made<br><em>visible.</em></h1><p class="gallery-intro">A collection of visual directions, identities and creative experiments. Each piece begins with an idea and grows into something with its own character.</p><div class="gallery-hero-foot"><span>BRAND · DIGITAL · EDITORIAL</span><span>SCROLL TO EXPLORE ↓</span></div></section>
-<section class="gallery-collection section-wrap"><div class="gallery-collection-head"><div><p class="eyebrow">THE COLLECTION</p><h2>Selected <em>works.</em></h2></div><span>11 SELECTED DESIGNS</span></div>
-<div class="work-filter-bar" role="group" aria-label="Filter selected work">
-<button class="work-filter active" type="button" data-filter="all" aria-pressed="true">All <span>11</span></button>
-<button class="work-filter" type="button" data-filter="event" aria-pressed="false">Event Posters <span>05</span></button>
-<button class="work-filter" type="button" data-filter="visual" aria-pressed="false">Experimental Designs <span>04</span></button>
-<button class="work-filter" type="button" data-filter="advertising" aria-pressed="false">Promotion Posters <span>01</span></button>
-<button class="work-filter" type="button" data-filter="editorial" aria-pressed="false">Editorial Designs <span>01</span></button>
-<button class="work-filter" type="button" data-filter="other" aria-pressed="false">Other Designs <span>00</span></button>
-</div>
-<div class="work-gallery-grid">
-<article class="work-card"><button class="work-image-button" type="button" data-full="../assets/gallery/Billie%20Eilish%2004.webp" data-category="visual" aria-label="View Billie Eilish design full size"><img src="../assets/gallery/Billie%20Eilish%2004.webp" alt="Billie Eilish design" decoding="async" loading="eager" fetchpriority="high"></button><div class="work-card-meta"><span>01 / MUSIC POSTER</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Billie Eilish Music-Inspired Design</h3><a class="project-details-link" href="project.html?project=billie-eilish">VIEW DETAILS ↗</a></div></article>
-<article class="work-card"><button class="work-image-button" type="button" data-full="../assets/gallery/Hindi Poster 02.png" data-category="editorial" aria-label="View Cinematic Hindi Poster design full size"><img src="../assets/gallery/Hindi Poster 02.png" alt="Cinematic Hindi design" decoding="async" loading="eager" fetchpriority="high"></button><div class="work-card-meta"><span>02 / CINEMATIC POSTER</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Hindi Cinematic Design</h3><a class="project-details-link" href="project.html?project=hindi-cinematic">VIEW DETAILS ↗</a></div></article>
-<article class="work-card"><button class="work-image-button" type="button" data-full="../assets/gallery/The%20Weeknd%20Design%2003.webp" data-category="visual" aria-label="View The Weeknd design full size"><img src="../assets/gallery/The%20Weeknd%20Design%2003.webp" alt="The Weeknd design" decoding="async" loading="lazy"></button><div class="work-card-meta"><span>03 / MUSIC POSTER</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>The Weeknd Music-Inspired Design</h3><a class="project-details-link" href="project.html?project=the-weeknd">VIEW DETAILS ↗</a></div></article>
-<article class="work-card"><button class="work-image-button" type="button" data-full="../assets/gallery/Coffee%20Poster.webp" data-category="advertising" aria-label="View Oreo Shake design full size"><img src="../assets/gallery/Coffee%20Poster.webp" alt="Oreo Shake design" decoding="async" loading="lazy"></button><div class="work-card-meta"><span>04 / ADVERTISING POSTER</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Oreo Shake Promotion</h3><a class="project-details-link" href="project.html?project=oreo-shake">VIEW DETAILS ↗</a></div></article>
-<article class="work-card"><button class="work-image-button" type="button" data-full="../assets/gallery/Centrak%20Cee%2001.webp" data-category="visual" aria-label="View Centrak Cee design full size"><img src="../assets/gallery/Centrak%20Cee%2001.webp" alt="Centrak Cee design" decoding="async" loading="lazy"></button><div class="work-card-meta"><span>05 / MUSIC POSTER</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Central Cee Music-Inspired Design</h3><a class="project-details-link" href="project.html?project=central-cee">VIEW DETAILS ↗</a></div></article>
-<article class="work-card"><button class="work-image-button" type="button" data-full="../assets/gallery/Magican%20Poster%2007.webp" data-category="event" aria-label="View Magican design full size"><img src="../assets/gallery/Magican%20Poster%2007.webp" alt="Magican design" decoding="async" loading="lazy"></button><div class="work-card-meta"><span>06 / EVENT PROMOTION</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Magic Show</h3><a class="project-details-link" href="project.html?project=magic-show">VIEW DETAILS ↗</a></div></article>
-<article class="work-card"><button class="work-image-button" type="button" data-full="../assets/gallery/Travis%20Scott%20Design%2005.png" data-category="visual" aria-label="View Travis Scott design full size"><img src="../assets/gallery/Travis%20Scott%20Design%2005.png" alt="Travis Scott design" decoding="async" loading="lazy"></button><div class="work-card-meta"><span>07 / MUSIC POSTER</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Travis Scott Music-Inspired Design</h3><a class="project-details-link" href="project.html?project=travis-scott">VIEW DETAILS ↗</a></div></article>
-<article class="work-card"><button class="work-image-button" type="button" data-full="../assets/gallery/Main%20Poster%2004.webp" data-category="event" aria-label="View Main Poster design full size"><img src="../assets/gallery/Main%20Poster%2004.webp" alt="Main Poster design" decoding="async" loading="lazy"></button><div class="work-card-meta"><span>08 / EVENT PROMOTION</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Halloween Party</h3><a class="project-details-link" href="project.html?project=halloween-party">VIEW DETAILS ↗</a></div></article>
-<article class="work-card"><button class="work-image-button" type="button" data-full="../assets/gallery/Party%20Poster.webp" data-category="event" aria-label="View Party Poster design full size"><img src="../assets/gallery/Party%20Poster.webp" alt="Party Poster design" decoding="async" loading="lazy"></button><div class="work-card-meta"><span>09 / EVENT PROMOTION</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>DJ Night Poster</h3><a class="project-details-link" href="project.html?project=dj-night">VIEW DETAILS ↗</a></div></article>
-<article class="work-card"><button class="work-image-button" type="button" data-full="../assets/gallery/Postpoend%20Poster%2002.webp" data-category="event" aria-label="View Postponed design full size"><img src="../assets/gallery/Postpoend%20Poster%2002.webp" alt="Postponed design" decoding="async" loading="lazy"></button><div class="work-card-meta"><span>19 / ANNOUNCEMENT POSTER</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Event Postponed</h3><a class="project-details-link" href="project.html?project=event-postponed">VIEW DETAILS ↗</a></div></article>
-<article class="work-card"><button class="work-image-button" type="button" data-full="../assets/gallery/Ticket%2080%25%20Poster%2013.webp" data-category="event" aria-label="View Ticket 80% design full size"><img src="../assets/gallery/Ticket%2080%25%20Poster%2013.webp" alt="Ticket 80% design" decoding="async" loading="lazy"></button><div class="work-card-meta"><span>10 / PROMOTIONAL DESIGN</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Tickets 80% Sold Out</h3><a class="project-details-link" href="project.html?project=tickets-80">VIEW DETAILS ↗</a></div></article>
-</div>
-<div class="work-empty-state" hidden><span class="work-empty-orb">✳</span><h3>Coming Soon</h3><p>New designs for this category are on the way.</p></div>
-<p class="gallery-disclaimer">A selection of original visual designs by BLOOM CREATIVES.</p>
-</section>
-<section class="gallery-end section-wrap"><p class="eyebrow">HAVE A PROJECT IN MIND?</p><h2>Let's make something<br><em>meaningful.</em></h2><a class="primary-btn" href="contact.html">START A PROJECT <span>↗</span></a></section>
-</main>
-<div class="work-lightbox" id="work-lightbox" aria-hidden="true"><button class="work-lightbox-close" type="button" aria-label="Close preview">×</button><img src="" alt="Selected work preview" loading="lazy" decoding="async"></div>
+  <!-- Single Full-Screen WebGL Canvas -->
+  <canvas id="gl-canvas"></canvas>
 
-<footer class="section-wrap"><div class="footer-mega" aria-hidden="true">BLOOM<span>.</span></div><a class="footer-brand" href="../index.html#home" aria-label="BLOOM home"><img src="../assets/bloom-logo.svg" alt="BLOOM"></a><span>© <span id="year"></span> BLOOM CREATIVES | INDEPENDENT CREATIVE DESIGNER</span><a href="../index.html#home">BACK TO HOME ↑</a></footer><script>
-(() => {
- const box=document.getElementById("work-lightbox"), preview=box&&box.querySelector("img");
- if(!box||!preview)return;
- const close=()=>{box.classList.remove("open");box.setAttribute("aria-hidden","true");preview.src="";document.body.classList.remove("work-lightbox-open");};
- document.querySelectorAll(".work-image-button").forEach(button=>button.addEventListener("click",()=>{preview.src=button.dataset.full;preview.alt=button.querySelector("img").alt;box.classList.add("open");box.setAttribute("aria-hidden","false");document.body.classList.add("work-lightbox-open");}));
- document.querySelectorAll(".work-filter").forEach(filter=>filter.addEventListener("click",()=>{
-  const category=filter.dataset.filter;
-  document.querySelectorAll(".work-filter").forEach(item=>{const active=item===filter;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
-  document.querySelectorAll(".work-card").forEach(card=>{card.hidden=category!=="all"&&card.querySelector(".work-image-button").dataset.category!==category;});
-  const hasVisible=[...document.querySelectorAll(".work-card")].some(card=>!card.hidden);
-  const empty=document.querySelector(".work-empty-state");
-  if(empty)empty.hidden=hasVisible;
- }));
- box.addEventListener("click",event=>{if(event.target===box||event.target.closest(".work-lightbox-close"))close();});
- document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
-})();
-</script>
-<script src="../js/script.js" defer></script><script src="../js/fx.js" defer></script></body></html>
+  <!-- Fixed Top Navigation -->
+  <button id="nav-lab" class="nav-link" type="button">LAB.EXP</button>
+  <button id="nav-grid" class="nav-link" type="button">LIST/GRID</button>
+
+  <div id="brand-logo" aria-label="VZX Vektor Lab">
+    <svg id="brand-glyph" viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Vertical stem with cross bar -->
+      <line x1="20" y1="3" x2="20" y2="37" stroke="#e7e4ee" stroke-width="1.6" stroke-linecap="square" />
+      <line x1="12" y1="11" x2="28" y2="11" stroke="#e7e4ee" stroke-width="1.6" stroke-linecap="square" />
+      <!-- Circle r7 with inner dot r2.4 -->
+      <circle cx="20" cy="24" r="7" stroke="#e7e4ee" stroke-width="1.6" />
+      <circle cx="20" cy="24" r="2.4" fill="#e7e4ee" />
+      <!-- Side ticks -->
+      <line x1="6" y1="24" x2="10" y2="24" stroke="#e7e4ee" stroke-width="1.6" />
+      <line x1="30" y1="24" x2="34" y2="24" stroke="#e7e4ee" stroke-width="1.6" />
+      <!-- Two little legs -->
+      <line x1="15" y1="37" x2="11" y2="43" stroke="#e7e4ee" stroke-width="1.6" stroke-linecap="square" />
+      <line x1="25" y1="37" x2="29" y2="43" stroke="#e7e4ee" stroke-width="1.6" stroke-linecap="square" />
+    </svg>
+    <span id="brand-sub">VZX</span>
+  </div>
+
+  <button id="nav-about" class="nav-link" type="button">ABOUT</button>
+  <button id="nav-talk" class="nav-link" type="button">LET'S TALK</button>
+
+  <!-- Card DOM Labels Layer -->
+  <div id="card-labels" aria-hidden="true"></div>
+
+  <!-- Spinning Cross Video -->
+  <div id="cross-wrap" title="Jump 3–6 cards ahead" role="button" tabindex="0" aria-label="Jump ahead in gallery">
+    <video
+      id="cross-video"
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261119_115952_fb332608-6f05-451c-9416-bbba87baffce.mp4"
+      muted
+      loop
+      playsinline
+      crossOrigin="anonymous"
+    ></video>
+  </div>
+
+  <!-- Giant Monospace Title & Progress Rule -->
+  <h1 id="exp-title">GLT PRFL</h1>
+  <div id="exp-rule" aria-hidden="true">
+    <div id="exp-tick"></div>
+  </div>
+
+  <!-- Fixed Footer -->
+  <button id="sfx-toggle" class="footer-item" type="button" aria-pressed="false" aria-label="Toggle SFX">
+    <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M1.5 4.3H3.8L6.8 1.8V10.2L3.8 7.7H1.5V4.3Z" stroke="#e7e4ee" stroke-width="1.2" stroke-linejoin="round" />
+      <g id="sfx-waves">
+        <path d="M8.8 3.9C9.6 4.6 9.6 7.4 8.8 8.1" stroke="#e7e4ee" stroke-width="1.2" stroke-linecap="round" />
+        <path d="M10.6 2.3C12 3.8 12 8.2 10.6 9.7" stroke="#e7e4ee" stroke-width="1.2" stroke-linecap="round" />
+      </g>
+    </svg>
+    <span>SFX</span>
+  </button>
+
+  <span id="footer-hub" class="footer-item">EXPERIMENTS HUB</span>
+  <span id="footer-brand" class="footer-item">VEKTOR</span>
+  <span id="footer-year" class="footer-item">©2026</span>
+
+  <ul id="palette-list" aria-label="Background palette">
+    <li><button class="palette-btn" data-palette="BLACK" type="button">BLACK</button></li>
+    <li><button class="palette-btn" data-palette="RED" type="button">RED</button></li>
+    <li><button class="palette-btn active" data-palette="GREEN" type="button">▪ GREEN</button></li>
+    <li><button class="palette-btn" data-palette="YELLOW" type="button">YELLOW</button></li>
+    <li><button class="palette-btn" data-palette="BLUE" type="button">BLUE</button></li>
+  </ul>
+
+  <!-- Centred Toast Banner -->
+  <div id="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Experiment Detail Overlay -->
+  <section id="detail-overlay" aria-hidden="true" aria-labelledby="detail-label">
+    <button id="detail-close" type="button" aria-label="Close detail view">CLOSE</button>
+
+    <div class="detail-media-col">
+      <div class="detail-frame">
+        <img id="detail-img" src="" alt="" />
+        <div id="detail-blocks" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="detail-info-col">
+      <div id="detail-index">EXPERIMENT 01</div>
+      <h2 id="detail-label">GLT PRFL</h2>
+      <p id="detail-desc">A portrait torn apart by its own compression artifacts.</p>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================================
+         1. EXPERIMENTS DATA & ASSET URLS
+         ========================================================================= */
+      const PNG_BASE = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261119_";
+      const PROXY_BASE = "https://images.higgs.ai/?default=1&output=webp&url=";
+
+      const EXPERIMENTS = [
+        {
+          id: "115951_dfbb63e2-69b4-466d-9ad7-f4f7de9cd24c",
+          label: "GLT PRFL",
+          description: "A portrait torn apart by its own compression artifacts."
+        },
+        {
+          id: "115952_fa09b8fe-2f53-4d81-9284-5d78071532bd",
+          label: "NBL BLB",
+          description: "A liquid metaball that reshapes itself around a tiny nebula."
+        },
+        {
+          id: "115951_23ecfa34-c7f3-4075-8dcb-d8e0e502fcba",
+          label: "DTH FRM",
+          description: "Portraits rebuilt from ordered dither blocks."
+        },
+        {
+          id: "115844_f4f7427a-8b16-4e63-aa5c-b27873498709",
+          label: "PXL GLPH",
+          description: "An 8-bit glyph engine that turns sound into a pixel sigil."
+        },
+        {
+          id: "115845_9e7421de-5902-47f8-81a3-d02392c56fb0",
+          label: "CHR KNOT",
+          description: "An endless chrome knot, tied and re-tied in real time."
+        },
+        {
+          id: "115844_481db69e-e141-4bb7-869c-4d56cd1a609a",
+          label: "TYP ARC",
+          description: "Condensed type reprinted through a virtual xerox loop."
+        },
+        {
+          id: "115845_d2d9b7b9-4f9b-417d-92f4-3cac1fc68881",
+          label: "MSC CUBE",
+          description: "A low-res voxel cube glowing in a field of tiles."
+        },
+        {
+          id: "115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb",
+          label: "MLT SPHR",
+          description: "A wireframe planet melting into a neon puddle."
+        },
+        {
+          id: "115844_e3917370-94ca-4fde-b231-938c6630c739",
+          label: "HLO SILK",
+          description: "Iridescent fabric folding under a wind you steer."
+        },
+        {
+          id: "115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac",
+          label: "HEX 7F",
+          description: "Hex numbers cut, glitched and halftoned."
+        }
+      ];
+
+      function getAssetUrl(expId, width) {
+        const rawPng = `${PNG_BASE}${expId}.png`;
+        return `${PROXY_BASE}${encodeURIComponent(rawPng)}&w=${width}&q=85`;
+      }
+
+      const PALETTES = {
+        BLACK:  new THREE.Vector3(0.055, 0.055, 0.065),
+        RED:    new THREE.Vector3(0.085, 0.050, 0.060),
+        GREEN:  new THREE.Vector3(0.059, 0.055, 0.078),
+        YELLOW: new THREE.Vector3(0.080, 0.075, 0.050),
+        BLUE:   new THREE.Vector3(0.050, 0.060, 0.090)
+      };
+
+      /* =========================================================================
+         2. WEBAUDIO SQUARE-WAVE SFX ENGINE
+         ========================================================================= */
+      class SoundEngine {
+        constructor() {
+          this.enabled = false;
+          this.ctx = null;
+        }
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              this.ctx = new AudioCtx();
+            }
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+
+        toggle() {
+          this.enabled = !this.enabled;
+          if (this.enabled) {
+            this.ensureContext();
+            this.playTone(660, 0.065, 0.045);
+          }
+          return this.enabled;
+        }
+
+        playTone(freq, duration = 0.05, gainPeak = 0.035) {
+          if (!this.enabled) return;
+          try {
+            this.ensureContext();
+            if (!this.ctx) return;
+
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+
+            osc.type = "square";
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(gainPeak, now + 0.005);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            osc.start(now);
+            osc.stop(now + duration + 0.01);
+          } catch (err) {
+            // Audio playback restricted or unavailable
+          }
+        }
+      }
+
+      const sfx = new SoundEngine();
+
+      /* =========================================================================
+         3. DOM REFERENCES & UI HELPERS
+         ========================================================================= */
+      const canvas = document.getElementById("gl-canvas");
+      const labelsContainer = document.getElementById("card-labels");
+      const titleEl = document.getElementById("exp-title");
+      const ruleEl = document.getElementById("exp-rule");
+      const tickEl = document.getElementById("exp-tick");
+      const crossWrap = document.getElementById("cross-wrap");
+      const crossVideo = document.getElementById("cross-video");
+      const sfxBtn = document.getElementById("sfx-toggle");
+      const toastEl = document.getElementById("toast-banner");
+      const overlayEl = document.getElementById("detail-overlay");
+      const detailCloseBtn = document.getElementById("detail-close");
+      const detailImgEl = document.getElementById("detail-img");
+      const detailBlocksEl = document.getElementById("detail-blocks");
+      const detailIndexEl = document.getElementById("detail-index");
+      const detailLabelEl = document.getElementById("detail-label");
+      const detailDescEl = document.getElementById("detail-desc");
+      const navLabBtn = document.getElementById("nav-lab");
+      const navGridBtn = document.getElementById("nav-grid");
+      const navAboutBtn = document.getElementById("nav-about");
+      const navTalkBtn = document.getElementById("nav-talk");
+      const paletteBtns = Array.from(document.querySelectorAll(".palette-btn"));
+
+      let toastTimer = null;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("visible");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("visible");
+        }, 1800);
+      }
+
+      /* =========================================================================
+         4. THREE.JS SCENE, RENDER TARGET & CUSTOM SHADERS
+         ========================================================================= */
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: false,
+        alpha: false,
+        powerPreference: "high-performance"
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      let viewW = window.innerWidth;
+      let viewH = window.innerHeight;
+      let dpr = renderer.getPixelRatio();
+
+      const camera = new THREE.OrthographicCamera(0, viewW, viewH, 0, -100, 100);
+      const scene = new THREE.Scene();
+
+      let renderTarget = new THREE.WebGLRenderTarget(
+        Math.max(1, Math.floor(viewW * dpr)),
+        Math.max(1, Math.floor(viewH * dpr)),
+        {
+          minFilter: THREE.LinearFilter,
+          magFilter: THREE.LinearFilter,
+          format: THREE.RGBAFormat
+        }
+      );
+
+      // Post-process scene for full-screen glass-rim & background pass
+      const postScene = new THREE.Scene();
+      const postCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+      const currentBaseColor = PALETTES.GREEN.clone();
+      const targetBaseColor = PALETTES.GREEN.clone();
+
+      const glassUniforms = {
+        tScene: { value: renderTarget.texture },
+        uRes: { value: new THREE.Vector2(viewW, viewH) },
+        uTime: { value: 0 },
+        uBase: { value: currentBaseColor }
+      };
+
+      const glassVertexShader = /* glsl */ `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = vec4(position.xy, 0.0, 1.0);
+        }
+      `;
+
+      // Full-screen glass-slab post-process + faint centre-lifted background & grain
+      const glassFragmentShader = /* glsl */ `
+        precision highp float;
+
+        uniform sampler2D tScene;
+        uniform vec2 uRes;
+        uniform float uTime;
+        uniform vec3 uBase;
+
+        varying vec2 vUv;
+
+        float hash12(vec2 p) {
+          vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+          p3 += dot(p3, p3.yzx + 33.33);
+          return fract((p3.x + p3.y) * p3.z);
+        }
+
+        // Rounded box SDF centered at (0,0) with half-extents b and corner radius r
+        float sdRoundedBox(vec2 p, vec2 b, float r) {
+          vec2 q = abs(p) - b + vec2(r);
+          return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+        }
+
+        // Signed distance inside the viewport edge (positive inside, 0 on border)
+        float viewportInnerDist(vec2 px, vec2 res) {
+          float minDim = min(res.x, res.y);
+          float cornerR = 0.22 * minDim;
+          vec2 halfSize = 0.5 * res;
+          vec2 centered = px - halfSize;
+          float sdf = sdRoundedBox(centered, halfSize, cornerR);
+          return -sdf;
+        }
+
+        // Base background with faint centre lift and +-0.006 grain
+        vec3 evalBackground(vec2 px, vec2 res) {
+          vec2 normP = (px - 0.5 * res) / max(min(res.x, res.y), 1.0);
+          float radialDist = clamp(length(normP), 0.0, 1.0);
+          float lift = 1.0 + 0.25 * (1.0 - radialDist);
+          float grain = (hash12(px + fract(uTime * 17.31) * 137.0) - 0.5) * 0.012; // +-0.006
+          return max(uBase * lift + vec3(grain), vec3(0.0));
+        }
+
+        void main() {
+          vec2 px = vUv * uRes;
+          float minDim = min(uRes.x, uRes.y);
+
+          // 1. Rounded-rect SDF of viewport
+          float d = viewportInnerDist(px, uRes);
+          float bottomBoost = 1.0 + 0.30 * smoothstep(0.25, 0.0, vUv.y);
+          float rim = 0.17 * minDim * bottomBoost;
+          float t = clamp(1.0 - d / max(rim, 0.0001), 0.0, 1.0);
+
+          // Outward normal n from finite differences of SDF
+          float eps = 1.5;
+          float dRight = viewportInnerDist(px + vec2(eps, 0.0), uRes);
+          float dLeft  = viewportInnerDist(px - vec2(eps, 0.0), uRes);
+          float dUp    = viewportInnerDist(px + vec2(0.0, eps), uRes);
+          float dDown  = viewportInnerDist(px - vec2(0.0, eps), uRes);
+          // d increases inward, so outward normal points opposite to grad(d)
+          vec2 gradD = vec2(dRight - dLeft, dUp - dDown);
+          vec2 n = length(gradD) > 0.0001 ? -normalize(gradD) : vec2(0.0);
+
+          // Tangent perpendicular to outward normal
+          vec2 tangent = vec2(-n.y, n.x);
+
+          // 2. Refraction: sample inward along -n * t^2 * rim * 0.46
+          vec2 baseRefractPx = px - n * (t * t) * rim * 0.46;
+
+          // 3. Dispersion: R x1.06, G x1.00, B x0.94, 5 taps along tangent with spread t^3 * 0.003 * minDim
+          float spread = pow(t, 3.0) * 0.003 * minDim;
+          vec3 dispSum = vec3(0.0);
+          for (int i = 0; i < 5; i++) {
+            float tapOffset = (float(i) - 2.0) * 0.5 * spread;
+            vec2 tapPx = baseRefractPx + tangent * tapOffset;
+
+            vec2 uvR = clamp((px + (tapPx - px) * 1.06) / uRes, 0.001, 0.999);
+            vec2 uvG = clamp((px + (tapPx - px) * 1.00) / uRes, 0.001, 0.999);
+            vec2 uvB = clamp((px + (tapPx - px) * 0.94) / uRes, 0.001, 0.999);
+
+            float rTap = texture2D(tScene, uvR).r;
+            float gTap = texture2D(tScene, uvG).g;
+            float bTap = texture2D(tScene, uvB).b;
+
+            dispSum += vec3(rTap, gTap, bTap);
+          }
+          vec3 refractedScene = dispSum / 5.0;
+
+          // Direct scene for interior non-refracted pixels
+          vec2 directUv = clamp(vUv, 0.001, 0.999);
+          vec3 directScene = texture2D(tScene, directUv).rgb;
+
+          float rimMix = smoothstep(0.0, 1.0, t);
+          vec3 col = mix(directScene, refractedScene, rimMix);
+
+          // Composite base background where scene alpha is low
+          float sceneAlpha = clamp(mix(texture2D(tScene, directUv).a, texture2D(tScene, clamp(baseRefractPx / uRes, 0.001, 0.999)).a, rimMix), 0.0, 1.0);
+          vec3 bg = evalBackground(px, uRes);
+          col = mix(bg, col, sceneAlpha);
+
+          // 4. Drifting R, G, B Edge Lights
+          float T = uTime;
+          float ang = atan((px.y - 0.5 * uRes.y) / max(uRes.y, 1.0), (px.x - 0.5 * uRes.x) / max(uRes.x, 1.0));
+
+          float lr = 0.5 + 0.5 * (0.62 * sin(2.0 * ang + 0.55 * T) + 0.38 * sin(3.0 * ang - 0.41 * T + 1.7));
+          float lg = 0.5 + 0.5 * (0.62 * sin(2.0 * ang - 0.47 * T + 2.3) + 0.38 * sin(1.0 * ang - 0.33 * T + 4.1));
+          float lb = 0.5 + 0.5 * (0.62 * sin(1.0 * ang + 0.38 * T + 4.6) + 0.38 * sin(3.0 * ang + 0.52 * T + 0.9));
+
+          float R = smoothstep(0.32, 0.90, lr);
+          float G = smoothstep(0.32, 0.90, lg);
+          float B = smoothstep(0.32, 0.90, lb);
+
+          // Prevent yellow tint on green channel
+          G *= (1.0 - 0.65 * R);
+
+          vec3 L = vec3(R, G, B);
+
+          float xEdge = min(px.x, uRes.x - px.x);
+          float bottomEdge = px.y;
+          float topEdge = uRes.y - px.y;
+
+          float kX = clamp(xEdge / max(0.12 * uRes.x, 1.0), 0.0, 1.0);
+          float kB = clamp(bottomEdge / max(0.19 * uRes.y, 1.0), 0.0, 1.0);
+          float kT = clamp(topEdge / max(0.09 * uRes.y, 1.0), 0.0, 1.0);
+          float k = min(kX, min(kB, kT));
+          float mask = pow(1.0 - k, 1.7);
+
+          vec3 lightRaw = L + vec3(0.16, 0.15, 0.34);
+          float lum = dot(lightRaw, vec3(0.299, 0.587, 0.114));
+          vec3 light = mix(lightRaw, vec3(lum), 0.12);
+
+          col += light * mask * 0.34;
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      const postQuad = new THREE.Mesh(
+        new THREE.PlaneGeometry(2, 2),
+        new THREE.ShaderMaterial({
+          uniforms: glassUniforms,
+          vertexShader: glassVertexShader,
+          fragmentShader: glassFragmentShader,
+          depthTest: false,
+          depthWrite: false
+        })
+      );
+      postScene.add(postQuad);
+
+      /* =========================================================================
+         5. CARD STRIP GEOMETRY, SHADERS & CPU MIRROR MATH
+         ========================================================================= */
+      const TOTAL_CARDS = 30; // 3 copies of 10 experiments
+
+      function wrapIndex(i, n) {
+        return ((i % n) + n) % n;
+      }
+
+      function wrapSpan(val, span) {
+        return ((val % span) + span) % span;
+      }
+
+      // Compute card centre x in normalized viewport widths (-0.5..+0.5 approx around 0)
+      function getCardNormX(meshIndex, pos) {
+        const pitchNorm = 0.1786;
+        const span = TOTAL_CARDS * pitchNorm;
+        const raw = wrapSpan(meshIndex * pitchNorm - pos, span);
+        // Shift into [-span/2, +span/2] so centre is around 0
+        let centered = raw - span * 0.5;
+        if (centered < -span * 0.5) centered += span;
+        return centered;
+      }
+
+      // CPU mirror of vertex shader math for card point (u in [0..1], v in [0..1])
+      // u = 0 is left edge, u = 1 is right edge; v = 0 is bottom edge, v = 1 is top edge
+      function cardPt(cardIndex, u, v, pos, gridProgress, hoverScale, w, h) {
+        const isMobile = w < 760;
+        const cardW = 0.174 * w;
+        const pitchPx = 0.1786 * w;
+
+        const normX = getCardNormX(cardIndex, pos);
+        const stripCenterX = w * 0.5 + normX * w;
+        const localX = (u - 0.5) * cardW;
+        const worldX = stripCenterX + localX;
+
+        // Curved strip top & bottom edges
+        const topBase = isMobile ? 0.26 : 0.217;
+        const botBase = isMobile ? 0.60 : 0.659;
+        const distMult = isMobile ? 1.6 : 1.0;
+
+        const dxn = Math.abs((worldX - w * 0.5) / Math.max(w, 1));
+        const smoothTop = Math.min(1, Math.max(0, (dxn - 0.30) / (0.45 - 0.30)));
+        const topLift = smoothTop * smoothTop * (3 - 2 * smoothTop);
+        const topY = h * (topBase - 0.03 * topLift);
+
+        const absUx = Math.abs(normX) * distMult;
+        const smoothBot = Math.min(1, Math.max(0, (absUx - 0.12) / (0.39 - 0.12)));
+        const botStep = smoothBot * smoothBot * (3 - 2 * smoothBot);
+        const botY = h * (botBase - 0.135 * botStep);
+
+        const stripCenterY = 0.5 * (topY + botY);
+        const stripHeight = Math.max(24, Math.abs(botY - topY));
+        const stripY = stripCenterY + (v - 0.5) * stripHeight;
+
+        const curvedX = w * 0.5 + (worldX - w * 0.5) * hoverScale;
+        const curvedY = stripCenterY + (stripY - stripCenterY) * hoverScale;
+
+        // 5x2 Grid layout rect (cards .13W wide, aspect .68 -> height = .13W / .68)
+        const expIdx = wrapIndex(cardIndex, EXPERIMENTS.length);
+        const col = expIdx % 5;
+        const row = Math.floor(expIdx / 5);
+
+        const gridCardW = 0.13 * w;
+        const gridCardH = gridCardW / 0.68;
+        const gapX = 0.022 * w;
+        const gapY = 0.035 * h;
+
+        const totalGridW = 5 * gridCardW + 4 * gapX;
+        const totalGridH = 2 * gridCardH + gapY;
+
+        const gridStartX = 0.5 * (w - totalGridW);
+        const gridStartY = 0.5 * (h - totalGridH) + (1 - row) * (gridCardH + gapY);
+
+        const gridX = gridStartX + col * (gridCardW + gapX) + u * gridCardW;
+        const gridY = gridStartY + v * gridCardH;
+
+        const mixT = Math.min(1, Math.max(0, gridProgress));
+        const finalX = curvedX + (gridX - curvedX) * mixT;
+        const finalY = curvedY + (gridY - curvedY) * mixT;
+
+        return { x: finalX, y: finalY, topY, botY, normX };
+      }
+
+      const cardVertexShader = /* glsl */ `
+        uniform float uX;
+        uniform vec2 uRes;
+        uniform float uS;
+        uniform float uGrid;
+        uniform vec4 uGR; // x, y, w, h in pixels
+
+        varying vec2 vUv;
+        varying vec2 vCardPx;
+        varying vec2 vCardSize;
+
+        void main() {
+          vUv = uv;
+          float W = uRes.x;
+          float H = uRes.y;
+          bool isMobile = W < 760.0;
+
+          float cardW = 0.174 * W;
+
+          // Position along x in screen pixels
+          float centerX = 0.5 * W + uX * W;
+          float pxX = centerX + position.x * cardW;
+
+          // Top edge: flat except at far edges via dxn
+          float topBase = isMobile ? 0.26 : 0.217;
+          float dxn = abs((pxX - 0.5 * W) / max(W, 1.0));
+          float topLift = smoothstep(0.30, 0.45, dxn);
+          float topY = H * (topBase - 0.03 * topLift);
+
+          // Bottom edge: flat per card, steps up with |uX|
+          float botBase = isMobile ? 0.60 : 0.659;
+          float distMult = isMobile ? 1.6 : 1.0;
+          float botStep = smoothstep(0.12, 0.39, abs(uX) * distMult);
+          float botY = H * (botBase - 0.135 * botStep);
+
+          float stripCenterY = 0.5 * (topY + botY);
+          float stripH = max(24.0, abs(botY - topY));
+          float pxY = stripCenterY + position.y * stripH;
+
+          // Apply hover scale uS around card centre
+          float curvedX = centerX + (pxX - centerX) * uS;
+          float curvedY = stripCenterY + (pxY - stripCenterY) * uS;
+          float curvedW = cardW * uS;
+          float curvedH = stripH * uS;
+
+          // Grid rect target (uGR = left, bottom, width, height)
+          vec2 uv01 = position.xy + 0.5;
+          float gridX = uGR.x + uv01.x * uGR.z;
+          float gridY = uGR.y + uv01.y * uGR.w;
+
+          float finalX = mix(curvedX, gridX, uGrid);
+          float finalY = mix(curvedY, gridY, uGrid);
+
+          vec2 finalSize = mix(vec2(curvedW, curvedH), uGR.zw, uGrid);
+          vCardSize = finalSize;
+          vCardPx = uv01 * finalSize;
+
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(finalX, finalY, 0.0, 1.0);
+        }
+      `;
+
+      const cardFragmentShader = /* glsl */ `
+        precision highp float;
+
+        uniform sampler2D uTex;
+        uniform float uLoaded;
+        uniform float uHover;
+        uniform float uRev;
+        uniform float uSeed;
+        uniform vec2 uSize;
+
+        varying vec2 vUv;
+        varying vec2 vCardPx;
+        varying vec2 vCardSize;
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        // Exact rounded-corner SDF in real pixels
+        float roundedBoxSDF(vec2 p, vec2 size, float radius) {
+          vec2 b = 0.5 * size;
+          vec2 q = abs(p - b) - b + vec2(radius);
+          return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - radius;
+        }
+
+        void main() {
+          vec2 sizePx = max(uSize, vec2(1.0));
+          float cornerRadius = 0.048 * sizePx.x;
+          float d = roundedBoxSDF(vCardPx, sizePx, cornerRadius);
+
+          // Alpha: 1 - smoothstep(-0.8, 0.8, d)
+          float alpha = 1.0 - smoothstep(-0.8, 0.8, d);
+          if (alpha <= 0.001) discard;
+
+          // Show flat dark vec3(.05) until texture loads
+          if (uLoaded < 0.5) {
+            gl_FragColor = vec4(vec3(0.05), alpha);
+            return;
+          }
+
+          // 5 x 7 grid cells for block-reveal glitch
+          vec2 gridCount = vec2(5.0, 7.0);
+          vec2 cellCoord = floor(vUv * gridCount);
+          float r = hash21(cellCoord + vec2(uSeed * 19.7, uSeed * 43.1)) * 0.92 + 0.04;
+
+          vec3 texCol = texture2D(uTex, vUv).rgb;
+
+          // Cell-centre pixelated sample when within 0.12 of opening
+          vec2 cellCenterUv = (cellCoord + 0.5) / gridCount;
+          vec3 cellCenterCol = texture2D(uTex, cellCenterUv).rgb * 0.8;
+
+          float distToOpen = abs(uRev - r);
+          if (distToOpen <= 0.12) {
+            texCol = mix(texCol, cellCenterCol, 0.85);
+          }
+
+          // Cells whose r > uRev are covered with near-black vec3(.043, .043, .058)
+          vec3 finalCol = texCol;
+          if (r > uRev) {
+            finalCol = vec3(0.043, 0.043, 0.058);
+          }
+
+          // Hover brightens by 8%
+          finalCol *= (1.0 + 0.08 * uHover);
+
+          gl_FragColor = vec4(finalCol, alpha);
+        }
+      `;
+
+      // Load textures & build 30 card meshes + DOM labels
+      const loader = new THREE.TextureLoader();
+      loader.setCrossOrigin("anonymous");
+
+      const textures = EXPERIMENTS.map((exp) => {
+        const tex = loader.load(
+          getAssetUrl(exp.id, 800),
+          () => {
+            tex.userData.loaded = true;
+          },
+          undefined,
+          () => {
+            // Fallback placeholder image on error
+            const fallbackUrl = `https://placehold.co/800x1176/161520/e7e4ee?text=${encodeURIComponent(exp.label)}`;
+            const fallbackTex = loader.load(fallbackUrl, () => {
+              fallbackTex.userData.loaded = true;
+            });
+            tex.image = fallbackTex.image;
+            tex.userData.loaded = true;
+            tex.needsUpdate = true;
+          }
+        );
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.userData = { loaded: false };
+        return tex;
+      });
+
+      const sharedPlaneGeo = new THREE.PlaneGeometry(1, 1, 48, 1);
+
+      const cards = [];
+      for (let i = 0; i < TOTAL_CARDS; i++) {
+        const expIndex = wrapIndex(i, EXPERIMENTS.length);
+        const exp = EXPERIMENTS[expIndex];
+
+        const material = new THREE.ShaderMaterial({
+          uniforms: {
+            uTex: { value: textures[expIndex] },
+            uLoaded: { value: 0.0 },
+            uX: { value: 0.0 },
+            uRes: { value: new THREE.Vector2(viewW, viewH) },
+            uSize: { value: new THREE.Vector2(200, 320) },
+            uS: { value: 1.0 },
+            uHover: { value: 0.0 },
+            uRev: { value: 0.0 },
+            uSeed: { value: (expIndex + 1) * 3.17 + i * 0.73 }
+          },
+          vertexShader: cardVertexShader,
+          fragmentShader: cardFragmentShader,
+          transparent: true,
+          depthTest: false,
+          depthWrite: false
+        });
+
+        const mesh = new THREE.Mesh(sharedPlaneGeo, material);
+        mesh.renderOrder = 2;
+        scene.add(mesh);
+
+        const labelEl = document.createElement("div");
+        labelEl.className = "card-label";
+        labelEl.textContent = exp.label;
+        labelsContainer.appendChild(labelEl);
+
+        cards.push({
+          index: i,
+          expIndex,
+          exp,
+          mesh,
+          material,
+          labelEl,
+          wasVisible: false,
+          hoverVal: 0.0,
+          targetHover: 0.0,
+          scaleVal: 1.0,
+          targetScale: 1.0,
+          revVal: 0.0,
+          targetRev: 0.0,
+          animDelay: 0.0,
+          animElapsed: 0.0,
+          animDuration: 0.75,
+          isRevealing: false
+        });
+      }
+
+      /* =========================================================================
+         6. DETAIL OVERLAY 5x7 BLOCK REVEAL SETUP
+         ========================================================================= */
+      const detailCells = [];
+      for (let r = 0; r < 7; r++) {
+        for (let c = 0; c < 5; c++) {
+          const cell = document.createElement("div");
+          cell.className = "detail-cell";
+          detailBlocksEl.appendChild(cell);
+          detailCells.push(cell);
+        }
+      }
+
+      let detailCellTimers = [];
+      let isOverlayOpen = false;
+
+      function clearDetailTimers() {
+        detailCellTimers.forEach((t) => clearTimeout(t));
+        detailCellTimers = [];
+      }
+
+      function openDetailOverlay(expIndex) {
+        const exp = EXPERIMENTS[expIndex];
+        if (!exp) return;
+
+        clearDetailTimers();
+        isOverlayOpen = true;
+
+        const numStr = String(expIndex + 1).padStart(2, "0");
+        detailIndexEl.textContent = `EXPERIMENT ${numStr}`;
+        detailLabelEl.textContent = exp.label;
+        detailDescEl.textContent = exp.description;
+
+        // Reset all 5x7 blocks to visible
+        detailCells.forEach((cell) => {
+          cell.classList.remove("vanished");
+        });
+
+        const highResUrl = getAssetUrl(exp.id, 1100);
+        detailImgEl.onerror = () => {
+          detailImgEl.src = `https://placehold.co/1100x1618/161520/e7e4ee?text=${encodeURIComponent(exp.label)}`;
+        };
+        detailImgEl.src = highResUrl;
+        detailImgEl.alt = `${exp.label} — ${exp.description}`;
+
+        overlayEl.classList.add("open");
+        overlayEl.setAttribute("aria-hidden", "false");
+
+        sfx.playTone(440, 0.07, 0.04);
+
+        // Vanish blocks at random delay between 300ms and 1000ms
+        detailCells.forEach((cell) => {
+          const delay = 300 + Math.random() * 700;
+          const timer = setTimeout(() => {
+            cell.classList.add("vanished");
+          }, delay);
+          detailCellTimers.push(timer);
+        });
+      }
+
+      function closeDetailOverlay() {
+        if (!isOverlayOpen) return;
+        clearDetailTimers();
+        isOverlayOpen = false;
+        overlayEl.classList.remove("open");
+        overlayEl.setAttribute("aria-hidden", "true");
+      }
+
+      detailCloseBtn.addEventListener("click", closeDetailOverlay);
+
+      /* =========================================================================
+         7. MOTION STATE, GRID MORPH, TITLE SCRAMBLER & INPUT HANDLERS
+         ========================================================================= */
+      const PITCH_NORM = 0.1786;
+
+      let pos = 0.0;
+      let target = 0.0;
+      let gridMode = false;
+      let gridProgress = 0.0;
+      let activeCentreExpIndex = 0;
+      let hoveredCardIndex = -1;
+
+      // Pointer drag state
+      let isPointerDown = false;
+      let pointerStartX = 0;
+      let pointerStartY = 0;
+      let pointerStartTarget = 0;
+      let pointerMovedDist = 0;
+
+      // Touch swipe state for mobile
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      // Title scramble state
+      const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      let frameCounter = 0;
+
+      function randomScrambleCode() {
+        const lenA = Math.random() < 0.5 ? 2 : 3;
+        const lenB = Math.random() < 0.5 ? 3 : 4;
+        let partA = "";
+        let partB = "";
+        for (let i = 0; i < lenA; i++) {
+          partA += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+        }
+        for (let j = 0; j < lenB; j++) {
+          partB += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+        }
+        return `${partA} ${partB}`;
+      }
+
+      function triggerCardReveal(card, delaySec = 0, startImmediate = false) {
+        card.isRevealing = true;
+        card.animDelay = Math.max(0, delaySec);
+        card.animElapsed = 0.0;
+        card.animDuration = 0.75;
+        if (startImmediate) {
+          card.revVal = 0.0;
+        }
+      }
+
+      function triggerAllCardsReveal() {
+        cards.forEach((card) => {
+          triggerCardReveal(card, Math.random() * 0.12, true);
+        });
+      }
+
+      function updateRuleTick(expIndex) {
+        const ruleWidth = ruleEl.clientWidth;
+        if (!ruleWidth) return;
+        const ratio = expIndex / 9;
+        const offsetPx = ratio * (ruleWidth - 1);
+        tickEl.style.transform = `translateX(${offsetPx.toFixed(2)}px)`;
+      }
+
+      function setGridMode(nextGrid) {
+        gridMode = nextGrid;
+        navGridBtn.classList.toggle("active", gridMode);
+        titleEl.classList.toggle("faded", gridMode);
+        ruleEl.classList.toggle("faded", gridMode);
+        crossWrap.classList.toggle("faded", gridMode);
+        triggerAllCardsReveal();
+      }
+
+      // Wheel input: target += delta * .00042 (x2 on mobile)
+      window.addEventListener(
+        "wheel",
+        (e) => {
+          if (isOverlayOpen || gridMode) return;
+          e.preventDefault();
+          const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+          const mobileMult = viewW < 760 ? 2.0 : 1.0;
+          target += delta * 0.00042 * mobileMult;
+        },
+        { passive: false }
+      );
+
+      // Arrow keys & Escape key
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isOverlayOpen) {
+          closeDetailOverlay();
+          return;
+        }
+        if (isOverlayOpen || gridMode) return;
+
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          const step = Math.round(target / PITCH_NORM) + 1;
+          target = step * PITCH_NORM;
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          const step = Math.round(target / PITCH_NORM) - 1;
+          target = step * PITCH_NORM;
+        }
+      });
+
+      // Hit testing using CPU mirror cardPt
+      function pickCardAt(px, py) {
+        // Test cards closest to centre first so overlapping edges pick front-most
+        const sorted = cards
+          .map((c) => {
+            const p0 = cardPt(c.index, 0, 0, pos, gridProgress, c.scaleVal, viewW, viewH);
+            const p1 = cardPt(c.index, 1, 1, pos, gridProgress, c.scaleVal, viewW, viewH);
+            const minX = Math.min(p0.x, p1.x);
+            const maxX = Math.max(p0.x, p1.x);
+            const minY = Math.min(p0.y, p1.y);
+            const maxY = Math.max(p0.y, p1.y);
+            return {
+              card: c,
+              minX,
+              maxX,
+              minY,
+              maxY,
+              absX: Math.abs(p0.normX)
+            };
+          })
+          .sort((a, b) => a.absX - b.absX);
+
+        for (let i = 0; i < sorted.length; i++) {
+          const item = sorted[i];
+          if (px >= item.minX && px <= item.maxX && py >= item.minY && py <= item.maxY) {
+            return item.card;
+          }
+        }
+        return null;
+      }
+
+      // Pointer drag & click on canvas
+      canvas.addEventListener("pointerdown", (e) => {
+        if (isOverlayOpen) return;
+        isPointerDown = true;
+        pointerStartX = e.clientX;
+        pointerStartY = e.clientY;
+        pointerStartTarget = target;
+        pointerMovedDist = 0;
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+
+        if (isPointerDown) {
+          const dx = e.clientX - pointerStartX;
+          const dy = e.clientY - pointerStartY;
+          pointerMovedDist = Math.hypot(dx, dy);
+          if (!gridMode) {
+            target = pointerStartTarget - (dx / Math.max(viewW, 1)) * 1.1;
+          }
+          canvas.style.cursor = pointerMovedDist > 5 ? "grabbing" : "pointer";
+          return;
+        }
+
+        const picked = pickCardAt(px, py);
+        hoveredCardIndex = picked ? picked.index : -1;
+        canvas.style.cursor = picked ? "pointer" : "default";
+      });
+
+      canvas.addEventListener("pointerup", (e) => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        if (canvas.hasPointerCapture(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+
+        const rect = canvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+
+        // Click without drag opens detail overlay
+        if (pointerMovedDist < 6) {
+          const picked = pickCardAt(px, py);
+          if (picked) {
+            openDetailOverlay(picked.expIndex);
+          }
+        }
+
+        const pickedAfter = pickCardAt(px, py);
+        hoveredCardIndex = pickedAfter ? pickedAfter.index : -1;
+        canvas.style.cursor = pickedAfter ? "pointer" : "default";
+      });
+
+      // Touch gestures on document for responsive mobile swiping
+      document.addEventListener(
+        "touchstart",
+        (e) => {
+          if (isOverlayOpen || gridMode || !e.touches.length) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      document.addEventListener(
+        "touchmove",
+        (e) => {
+          if (isOverlayOpen || gridMode || !e.touches.length) return;
+          const dx = e.touches[0].clientX - touchStartX;
+          const dy = e.touches[0].clientY - touchStartY;
+          const dominant = Math.abs(dx) >= Math.abs(dy) ? -dx : -dy;
+          target += dominant * 0.0022;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      // Cross click jumps strip 3-6 cards ahead
+      function jumpCrossAhead() {
+        if (gridMode || isOverlayOpen) return;
+        const jumpCards = 3 + Math.floor(Math.random() * 4); // 3..6 cards
+        target += jumpCards * PITCH_NORM;
+        sfx.playTone(220, 0.075, 0.045);
+      }
+
+      crossWrap.addEventListener("click", jumpCrossAhead);
+      crossWrap.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          jumpCrossAhead();
+        }
+      });
+
+      // Top nav & footer interactions
+      navLabBtn.addEventListener("click", () => {
+        showToast("LAB.EXP — 10 EXPERIMENTS");
+      });
+
+      navGridBtn.addEventListener("click", () => {
+        setGridMode(!gridMode);
+      });
+
+      navAboutBtn.addEventListener("click", () => {
+        showToast("VEKTOR LAB · BLOOM CREATIVES STUDIO");
+      });
+
+      navTalkBtn.addEventListener("click", () => {
+        showToast("HELLO@VEKTOR.LAB");
+      });
+
+      sfxBtn.addEventListener("click", () => {
+        const isOn = sfx.toggle();
+        sfxBtn.classList.toggle("sfx-on", isOn);
+        sfxBtn.setAttribute("aria-pressed", String(isOn));
+      });
+
+      paletteBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.palette;
+          if (!PALETTES[key]) return;
+          targetBaseColor.copy(PALETTES[key]);
+
+          paletteBtns.forEach((b) => {
+            const isSelected = b === btn;
+            b.classList.toggle("active", isSelected);
+            b.textContent = isSelected ? `▪ ${b.dataset.palette}` : b.dataset.palette;
+          });
+        });
+      });
+
+      /* =========================================================================
+         8. RESIZE & RENDER LOOP (STARTED AFTER document.fonts.ready)
+         ========================================================================= */
+      function handleResize() {
+        viewW = window.innerWidth;
+        viewH = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        renderer.setPixelRatio(dpr);
+        renderer.setSize(viewW, viewH, false);
+
+        camera.left = 0;
+        camera.right = viewW;
+        camera.top = viewH;
+        camera.bottom = 0;
+        camera.updateProjectionMatrix();
+
+        const rtW = Math.max(1, Math.floor(viewW * dpr));
+        const rtH = Math.max(1, Math.floor(viewH * dpr));
+        renderTarget.setSize(rtW, rtH);
+        glassUniforms.tScene.value = renderTarget.texture;
+        glassUniforms.uRes.value.set(viewW, viewH);
+
+        for (let i = 0; i < cards.length; i++) {
+          cards[i].material.uniforms.uRes.value.set(viewW, viewH);
+        }
+
+        updateRuleTick(activeCentreExpIndex);
+      }
+
+      window.addEventListener("resize", handleResize);
+      handleResize();
+
+      // Prepare initial staggered intro reveal
+      function initIntroReveal() {
+        for (let i = 0; i < cards.length; i++) {
+          const card = cards[i];
+          const nx = Math.abs(getCardNormX(card.index, pos));
+          // Intro staggered by distance: (time - .2 - |x|*.8)/.9
+          const startDelay = Math.max(0, 0.2 + nx * 0.8);
+          card.revVal = 0.0;
+          card.isRevealing = true;
+          card.animDelay = startDelay;
+          card.animElapsed = 0.0;
+          card.animDuration = 0.9;
+        }
+      }
+
+      let lastFrameTime = performance.now();
+      const startTimeMs = performance.now();
+
+      function animate(nowMs) {
+        requestAnimationFrame(animate);
+
+        const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastFrameTime) / 1000));
+        lastFrameTime = nowMs;
+        const elapsedSec = (nowMs - startTimeMs) / 1000;
+        frameCounter++;
+
+        // 1. Eased scroll motion: pos += (target - pos) * (1 - (1 - .12)^(dt*30))
+        const easeFactor = 1.0 - Math.pow(1.0 - 0.12, dt * 30.0);
+        pos += (target - pos) * easeFactor;
+
+        // Grid mode progress lerp: 1 - .88^(dt*60)
+        const targetGrid = gridMode ? 1.0 : 0.0;
+        const gridLerp = 1.0 - Math.pow(1.0 - 0.88, dt * 60.0);
+        gridProgress += (targetGrid - gridProgress) * gridLerp;
+
+        // Palette base color lerp at 5% per frame
+        currentBaseColor.lerp(targetBaseColor, 0.05);
+        glassUniforms.uBase.value.copy(currentBaseColor);
+        glassUniforms.uTime.value = elapsedSec;
+
+        // Compute grid rect for shader uniform uGR
+        const gridCardW = 0.13 * viewW;
+        const gridCardH = gridCardW / 0.68;
+
+        // Update cross video playback rate with scroll speed
+        const scrollVelocity = Math.abs(target - pos);
+        if (crossVideo && !crossVideo.paused) {
+          const nextRate = Math.min(3.5, Math.max(1.0, 1.0 + scrollVelocity * 28.0));
+          if (Math.abs(crossVideo.playbackRate - nextRate) > 0.05) {
+            crossVideo.playbackRate = nextRate;
+          }
+        }
+
+        // Find centre card (smallest |normX|)
+        let closestCard = cards[0];
+        let minAbsX = Infinity;
+
+        for (let i = 0; i < cards.length; i++) {
+          const card = cards[i];
+          const normX = getCardNormX(card.index, pos);
+          const absX = Math.abs(normX);
+          if (absX < minAbsX) {
+            minAbsX = absX;
+            closestCard = card;
+          }
+
+          // Detect entry into visible range |x| < .62
+          const inVisible = absX < 0.62;
+          if (inVisible && !card.wasVisible && !gridMode) {
+            triggerCardReveal(card, Math.random() * 0.12, false);
+          }
+          card.wasVisible = inVisible;
+
+          // Update reveal progress uRev
+          if (card.isRevealing) {
+            card.animElapsed += dt;
+            if (card.animElapsed >= card.animDelay) {
+              const p = Math.min(1.0, (card.animElapsed - card.animDelay) / card.animDuration);
+              card.revVal = p;
+              if (p >= 1.0) {
+                card.isRevealing = false;
+              }
+            }
+          } else {
+            card.revVal = 1.0;
+          }
+
+          // Hover state: +8% brightness and +1.5% scale
+          const isHovered = !isOverlayOpen && hoveredCardIndex === card.index;
+          card.targetHover = isHovered ? 1.0 : 0.0;
+          card.targetScale = isHovered ? 1.015 : 1.0;
+          card.hoverVal += (card.targetHover - card.hoverVal) * Math.min(1.0, dt * 14.0);
+          card.scaleVal += (card.targetScale - card.scaleVal) * Math.min(1.0, dt * 14.0);
+
+          // Card-specific grid rect in pixels
+          const col = card.expIndex % 5;
+          const row = Math.floor(card.expIndex / 5);
+          const gapX = 0.022 * viewW;
+          const gapY = 0.035 * viewH;
+          const totalGridW = 5 * gridCardW + 4 * gapX;
+          const totalGridH = 2 * gridCardH + gapY;
+          const gx = 0.5 * (viewW - totalGridW) + col * (gridCardW + gapX);
+          const gy = 0.5 * (viewH - totalGridH) + (1 - row) * (gridCardH + gapY);
+
+          // Actual on-screen card size for SDF
+          const pLeft = cardPt(card.index, 0, 0.5, pos, gridProgress, card.scaleVal, viewW, viewH);
+          const pRight = cardPt(card.index, 1, 0.5, pos, gridProgress, card.scaleVal, viewW, viewH);
+          const pBot = cardPt(card.index, 0.5, 0, pos, gridProgress, card.scaleVal, viewW, viewH);
+          const pTop = cardPt(card.index, 0.5, 1, pos, gridProgress, card.scaleVal, viewW, viewH);
+
+          const realW = Math.max(1, Math.abs(pRight.x - pLeft.x));
+          const realH = Math.max(1, Math.abs(pTop.y - pBot.y));
+
+          const tex = textures[card.expIndex];
+          card.material.uniforms.uTex.value = tex;
+          card.material.uniforms.uLoaded.value = tex.userData && tex.userData.loaded ? 1.0 : 0.0;
+          card.material.uniforms.uX.value = normX;
+          card.material.uniforms.uS.value = card.scaleVal;
+          card.material.uniforms.uHover.value = card.hoverVal;
+          card.material.uniforms.uRev.value = card.revVal;
+          card.material.uniforms.uSize.value.set(realW, realH);
+
+          // Update DOM label above top-left corner tilted along top edge
+          if (gridMode || absX > 0.72) {
+            card.labelEl.style.opacity = "0";
+          } else {
+            const tl = cardPt(card.index, 0, 1, pos, gridProgress, card.scaleVal, viewW, viewH);
+            const tr = cardPt(card.index, 1, 1, pos, gridProgress, card.scaleVal, viewW, viewH);
+
+            // Convert WebGL bottom-up y to CSS top-down y
+            const cssX = tl.x + 2;
+            const cssTopY = (viewH - tl.y) - 0.006 * viewH;
+            const angleRad = Math.atan2(-(tr.y - tl.y), tr.x - tl.x);
+            const angleDeg = (angleRad * 180) / Math.PI;
+
+            const fadeOut = Math.max(0, Math.min(1, (0.72 - absX) / 0.14));
+            card.labelEl.style.opacity = (0.62 * fadeOut).toFixed(3);
+            card.labelEl.style.transform = `translate3d(${cssX.toFixed(1)}px, ${cssTopY.toFixed(1)}px, 0) translateY(-100%) rotate(${angleDeg.toFixed(2)}deg)`;
+          }
+        }
+
+        // Centre card change detection
+        if (closestCard && closestCard.expIndex !== activeCentreExpIndex) {
+          activeCentreExpIndex = closestCard.expIndex;
+          updateRuleTick(activeCentreExpIndex);
+          sfx.playTone(1400, 0.035, 0.03);
+        }
+
+        // Title scrambling while |target - pos| > .004 every 3rd frame
+        if (!gridMode) {
+          if (Math.abs(target - pos) > 0.004) {
+            if (frameCounter % 3 === 0) {
+              titleEl.textContent = randomScrambleCode();
+            }
+          } else {
+            const settledLabel = EXPERIMENTS[activeCentreExpIndex].label;
+            if (titleEl.textContent !== settledLabel) {
+              titleEl.textContent = settledLabel;
+            }
+          }
+        }
+
+        // Step 1: Render cards onto transparent alpha into renderTarget
+        renderer.setRenderTarget(renderTarget);
+        renderer.setClearColor(0x000000, 0.0);
+        renderer.clear(true, true, true);
+        renderer.render(scene, camera);
+
+        // Step 2: Render full-screen glass-rim + background pass to screen
+        renderer.setRenderTarget(null);
+        renderer.clear(true, true, true);
+        renderer.render(postScene, postCamera);
+      }
+
+      // Start after document.fonts.ready and ensure cross video plays
+      document.fonts.ready.then(() => {
+        initIntroReveal();
+        updateRuleTick(activeCentreExpIndex);
+        if (crossVideo) {
+          crossVideo.play().catch(() => {});
+        }
+        lastFrameTime = performance.now();
+        requestAnimationFrame(animate);
+      });
+    })();
+  </script>
+</body>
+</html>
