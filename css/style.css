@@ -570,3 +570,29 @@ main{animation:bloomPageLoad .7s var(--ease) both}
   .bloom-reveal,.bloom-impact-heading,.bloom-impact-stats article{opacity:1;transform:none}
   .marquee-track{animation:none}
 }
+
+
+/* ---------- BLOOM 3D curved gallery (gallery page only) ---------- */
+.bloom-3d-gallery{position:relative;margin:0 auto 28px;padding:0 clamp(16px,3vw,42px);width:min(1450px,100%);color:#fff}
+.bloom-3d-topline{display:flex;justify-content:space-between;gap:16px;padding:0 4px 12px;color:rgba(255,255,255,.58);font-size:10px;font-weight:600;letter-spacing:.17em}
+.bloom-3d-stage{position:relative;height:clamp(390px,48vw,620px);overflow:hidden;border:1px solid rgba(255,255,255,.13);border-radius:28px;background:radial-gradient(ellipse at 50% 42%,rgba(116,87,255,.22),transparent 58%),linear-gradient(145deg,#100b21,#080610 70%);touch-action:pan-y;isolation:isolate}
+#bloom-gallery-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.bloom-3d-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,5,15,.45),transparent 24%,transparent 76%,rgba(7,5,15,.45)),linear-gradient(0deg,rgba(7,5,15,.62),transparent 28%,transparent 78%,rgba(7,5,15,.2))}
+.bloom-3d-caption{position:absolute;left:clamp(18px,4vw,48px);bottom:42px;display:grid;gap:5px;pointer-events:none;text-shadow:0 2px 18px #07050f}
+.bloom-3d-count{font-size:10px;letter-spacing:.18em;color:#c0b4ff}
+.bloom-3d-title{font-size:clamp(17px,2vw,25px);font-weight:500;letter-spacing:-.03em}
+.bloom-3d-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(10,7,22,.5);backdrop-filter:blur(12px);color:#fff;font-size:21px;cursor:pointer;transition:background .2s,transform .2s}
+.bloom-3d-arrow:hover{background:var(--violet);transform:translateY(-50%) scale(1.06)}
+.bloom-3d-prev{left:16px}.bloom-3d-next{right:16px}
+.bloom-3d-hint{position:absolute;right:clamp(18px,4vw,48px);bottom:47px;margin:0;color:rgba(255,255,255,.52);font-size:9px;letter-spacing:.15em;pointer-events:none}
+.bloom-3d-hint i{display:inline-block;width:22px;height:1px;margin:0 8px 3px;background:var(--violet-hi)}
+@media(max-width:700px){
+ .bloom-3d-gallery{padding:0 14px;margin-bottom:22px}
+ .bloom-3d-stage{height:440px;border-radius:20px}
+ .bloom-3d-topline{font-size:8px;letter-spacing:.12em}
+ .bloom-3d-caption{bottom:28px;left:18px}
+ .bloom-3d-hint{left:18px;right:auto;bottom:12px;font-size:8px}
+ .bloom-3d-arrow{width:38px;height:38px}
+ .bloom-3d-prev{left:10px}.bloom-3d-next{right:10px}
+}
+@media(prefers-reduced-motion:reduce){.bloom-3d-arrow{transition:none}}
