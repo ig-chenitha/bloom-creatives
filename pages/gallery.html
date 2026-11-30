@@ -36,6 +36,17 @@
 <button class="work-filter" type="button" data-filter="editorial" aria-pressed="false">Editorial Designs <span>01</span></button>
 <button class="work-filter" type="button" data-filter="other" aria-pressed="false">Other Designs <span>00</span></button>
 </div>
+<section class="bloom-3d-gallery" id="bloom-3d-gallery" aria-label="Interactive 3D design gallery">
+  <div class="bloom-3d-topline"><span>✳ INTERACTIVE COLLECTION</span><span>DRAG · SCROLL · EXPLORE</span></div>
+  <div class="bloom-3d-stage">
+    <canvas id="bloom-gallery-canvas" aria-label="Interactive curved 3D gallery of selected designs"></canvas>
+    <div class="bloom-3d-vignette" aria-hidden="true"></div>
+    <div class="bloom-3d-caption" aria-live="polite"><span class="bloom-3d-count">01 / 11</span><strong class="bloom-3d-title">Selected work</strong></div>
+    <button class="bloom-3d-arrow bloom-3d-prev" type="button" aria-label="Previous design">←</button>
+    <button class="bloom-3d-arrow bloom-3d-next" type="button" aria-label="Next design">→</button>
+    <p class="bloom-3d-hint">DRAG TO EXPLORE <i></i> CLICK A DESIGN TO PREVIEW</p>
+  </div>
+</section>
 <div class="work-gallery-grid">
 <article class="work-card"><button class="work-image-button" type="button" data-full="../assets/gallery/Billie%20Eilish%2004.webp" data-category="visual" aria-label="View Billie Eilish design full size"><img src="../assets/gallery/Billie%20Eilish%2004.webp" alt="Billie Eilish design" decoding="async" loading="eager" fetchpriority="high"></button><div class="work-card-meta"><span>01 / MUSIC POSTER</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Billie Eilish Music-Inspired Design</h3><a class="project-details-link" href="project.html?project=billie-eilish">VIEW DETAILS ↗</a></div></article>
 <article class="work-card"><button class="work-image-button" type="button" data-full="../assets/gallery/Hindi Poster 02.png" data-category="editorial" aria-label="View Cinematic Hindi Poster design full size"><img src="../assets/gallery/Hindi Poster 02.png" alt="Cinematic Hindi design" decoding="async" loading="eager" fetchpriority="high"></button><div class="work-card-meta"><span>02 / CINEMATIC POSTER</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Hindi Cinematic Design</h3><a class="project-details-link" href="project.html?project=hindi-cinematic">VIEW DETAILS ↗</a></div></article>
@@ -74,4 +85,4 @@
  document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
 })();
 </script>
-<script src="../js/script.js" defer></script><script src="../js/fx.js" defer></script></body></html>
+<script type="module" src="../js/gallery-3d.js"></script><script src="../js/script.js" defer></script><script src="../js/fx.js" defer></script></body></html>
