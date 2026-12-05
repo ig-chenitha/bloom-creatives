@@ -223,17 +223,18 @@
         lightbox.classList.remove("is-open");
         lightbox.setAttribute("aria-hidden", "true");
         document.body.classList.remove("wp-lightbox-open");
-        preview.src = "";
+        preview.removeAttribute("src");
       };
-      document.querySelectorAll(".wp-view-button").forEach((button) => {
-        button.addEventListener("click", () => {
-          preview.src = button.dataset.preview;
-          preview.alt = button.dataset.alt || "Selected BLOOM CREATIVES artwork";
-          lightbox.classList.add("is-open");
-          lightbox.setAttribute("aria-hidden", "false");
-          document.body.classList.add("wp-lightbox-open");
-          closeButton.focus();
-        });
+      document.addEventListener("click", (event) => {
+        const button = event.target.closest(".wp-view-button");
+        if (!button) return;
+        event.preventDefault();
+        event.stopPropagation();
+        preview.src = button.getAttribute("data-preview");
+        preview.alt = button.getAttribute("data-alt") || "Selected BLOOM CREATIVES artwork";
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.classList.add("wp-lightbox-open");
       });
       closeButton.addEventListener("click", close);
       lightbox.addEventListener("click", (event) => {
