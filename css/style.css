@@ -586,3 +586,20 @@ main{animation:bloomPageLoad .7s var(--ease) both}
 @media(max-width:700px){
   .drive-gallery-action .primary-btn{width:auto}
 }
+
+
+/* Selected work image preview */
+.wp-card{min-width:0}
+.wp-card figure{position:relative}
+.wp-card h3 a{color:inherit;text-decoration:none}
+.wp-card h3 a:hover{color:var(--accent)}
+.wp-view-button{position:absolute;z-index:2;right:12px;top:12px;padding:9px 14px;border:0;border-radius:999px;background:#fff;color:#171322;font:700 10px/1 var(--body);letter-spacing:.12em;cursor:pointer;opacity:0;transform:translateY(-6px);transition:opacity .3s var(--ease),transform .3s var(--ease),background .3s,color .3s}
+.wp-card:hover .wp-view-button,.wp-view-button:focus-visible{opacity:1;transform:none}
+.wp-view-button:hover{background:var(--violet);color:#fff}
+.wp-lightbox{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);background:rgba(5,4,12,.94);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+.wp-lightbox.is-open{opacity:1;visibility:visible}
+.wp-lightbox img{display:block;max-width:min(92vw,1100px);max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 24px 90px rgba(0,0,0,.55)}
+.wp-lightbox-close{position:absolute;top:20px;right:24px;width:46px;height:46px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font:300 32px/1 var(--body);cursor:pointer}
+.wp-lightbox-close:hover{background:#fff;color:#111}
+body.wp-lightbox-open{overflow:hidden}
+@media(hover:none){.wp-view-button{opacity:1;transform:none}}
