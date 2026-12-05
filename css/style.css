@@ -603,3 +603,8 @@ main{animation:bloomPageLoad .7s var(--ease) both}
 .wp-lightbox-close:hover{background:#fff;color:#111}
 body.wp-lightbox-open{overflow:hidden}
 @media(hover:none){.wp-view-button{opacity:1;transform:none}}
+
+/* Make homepage VIEW controls reliably clickable */
+.wp-card figure:after{pointer-events:none;display:none}
+.wp-view-button{z-index:10;pointer-events:auto;opacity:1;transform:none;touch-action:manipulation}
+.wp-card:hover .wp-view-button,.wp-view-button:focus-visible{opacity:1;transform:none}
