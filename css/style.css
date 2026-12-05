@@ -604,7 +604,19 @@ main{animation:bloomPageLoad .7s var(--ease) both}
 body.wp-lightbox-open{overflow:hidden}
 @media(hover:none){.wp-view-button{opacity:1;transform:none}}
 
-/* Make homepage VIEW controls reliably clickable */
+/* Responsive selected-work preview controls */
 .wp-card figure:after{pointer-events:none;display:none}
-.wp-view-button{z-index:10;pointer-events:auto;opacity:1;transform:none;touch-action:manipulation}
-.wp-card:hover .wp-view-button,.wp-view-button:focus-visible{opacity:1;transform:none}
+.wp-view-button{z-index:10;pointer-events:auto;touch-action:manipulation}
+@media(hover:hover) and (pointer:fine){
+  .wp-view-button{opacity:0;transform:translateY(-6px)}
+  .wp-card:hover .wp-view-button,.wp-view-button:focus-visible{opacity:1;transform:none}
+}
+@media(hover:none),(pointer:coarse){
+  .wp-view-button{opacity:1;transform:none}
+}
+
+/* Keep hero actions inside narrow phone screens. */
+@media(max-width:420px){
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .primary-btn,.hero-actions .text-link{width:100%;min-width:0}
+}
