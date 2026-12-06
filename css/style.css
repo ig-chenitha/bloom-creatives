@@ -1527,3 +1527,23 @@ html { scroll-behavior: smooth; }
   }
   .hero-stage > .hero-social { order: 3 !important; }
 }
+
+
+/* Enlarge the mobile hero 3D sculpture substantially. */
+@media (max-width: 900px) {
+  .hero-stage > .hero-3d {
+    width: min(88vw, 430px) !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 34px auto 0 !important;
+  }
+}
+@media (max-width: 520px) {
+  .hero-stage > .hero-3d {
+    width: min(94vw, 410px) !important;
+    margin-top: 30px !important;
+  }
+}
+@media (max-width: 380px) {
+  .hero-stage > .hero-3d { width: 94vw !important; }
+}
