@@ -1490,3 +1490,23 @@ html { scroll-behavior: smooth; }
   }
   .hero-social { order: 3 !important; }
 }
+
+
+/* Mobile hero: place the 3D animation ABOVE the complete text and CTA block. */
+@media (max-width: 900px) {
+  .hero-stage { display: flex !important; flex-direction: column !important; }
+  .hero-stage > .hero-3d {
+    order: 0 !important;
+    margin: 0 auto 26px !important;
+    width: min(68vw, 290px) !important;
+    flex: 0 0 auto !important;
+  }
+  .hero-stage > .hero-copy { order: 1 !important; }
+  .hero-stage > .hero-social { order: 2 !important; }
+}
+@media (max-width: 520px) {
+  .hero-stage > .hero-3d {
+    width: min(66vw, 250px) !important;
+    margin-bottom: 22px !important;
+  }
+}
