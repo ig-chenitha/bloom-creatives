@@ -15,7 +15,7 @@ if (host && canvas) {
     renderer = new THREE.WebGLRenderer({
       canvas, antialias: true, alpha: true, powerPreference: 'high-performance'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.85));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     renderer.setSize(host.clientWidth, host.clientHeight, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -28,13 +28,13 @@ if (host && canvas) {
     pmrem.dispose();
 
     scene.add(new THREE.AmbientLight(0x231942, 0.7));
-    const key = new THREE.DirectionalLight(0xffffff, 3.4);
+    const key = new THREE.DirectionalLight(0xa5b4fc, 3.2);
     key.position.set(4.5, 6, 5); scene.add(key);
-    const violet = new THREE.PointLight(0xffffff, 13, 22);
+    const violet = new THREE.PointLight(0x7c3aed, 18, 22);
     violet.position.set(-4, -2.5, 3.5); scene.add(violet);
-    const cyan = new THREE.PointLight(0xbdbdbd, 12, 22);
+    const cyan = new THREE.PointLight(0x3b82f6, 16, 22);
     cyan.position.set(3.5, -3.5, -2.5); scene.add(cyan);
-    const rim = new THREE.DirectionalLight(0xffffff, 2.6);
+    const rim = new THREE.DirectionalLight(0xc4b5fd, 2.4);
     rim.position.set(-5, 4, -5); scene.add(rim);
 
     const sculpture = new THREE.Group();
@@ -104,7 +104,7 @@ if (host && canvas) {
     ];
     strands.forEach(([p,q,scale,phase,freq,amp,wave,radius,flatten,twists,color,attenuation,opacity,ior]) => {
       const curve = makeCurve(p,q,scale,phase,freq,amp,wave);
-      const geometry = makeRibbon(curve, isMobile ? 200 : 280, isMobile ? 24 : 28, radius, flatten, twists);
+      const geometry = makeRibbon(curve, isMobile ? 160 : 280, isMobile ? 18 : 28, radius, flatten, twists);
       const material = new THREE.MeshPhysicalMaterial({
         color, emissive: 0x120826, emissiveIntensity: .25,
         roughness: .06, metalness: .02, transmission: .84,
