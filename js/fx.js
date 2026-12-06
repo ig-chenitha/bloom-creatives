@@ -229,7 +229,9 @@ void main(){
   const U = (n) => gl.getUniformLocation(prog, n);
   const uRes = U("uRes"), uTime = U("uTime"), uMouse = U("uMouse"), uPhase = U("uPhase"), uTint = U("uTint");
 
-  let scale = Math.min(window.devicePixelRatio || 1, 1.35) * (innerWidth < 700 ? 0.85 : 1.0);
+  const mobileDevice = window.matchMedia("(max-width: 700px)").matches;
+  // Keep the animated sculpture lightweight on phones so page scrolling stays smooth.
+  let scale = Math.min(window.devicePixelRatio || 1, 1.2) * (mobileDevice ? 0.68 : 1.0);
   const resize = () => {
     const w = Math.max(2, Math.round(canvas.clientWidth * scale));
     const h = Math.max(2, Math.round(canvas.clientHeight * scale));
@@ -265,17 +267,26 @@ void main(){
 
   if (reduceMotion) return;
   let visible = true, last = performance.now(), slow = 0, frames = 0;
+  let scrolling = false, scrollTimer = 0;
+  if (mobileDevice) {
+    addEventListener("scroll", () => {
+      scrolling = true;
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => { scrolling = false; }, 140);
+    }, { passive: true });
+  }
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0 }).observe(stage);
   const frame = (now) => {
     requestAnimationFrame(frame);
-    if (!visible || document.hidden) { last = now; return; }
-    // Limit the expensive ray-marched hero shader to 30 FPS to reduce GPU load.
-    if (now - last < 1000 / 120) return;
+    if (!visible || document.hidden || scrolling) { last = now; return; }
+    // Limit ray-marching to 30 FPS on phones and 60 FPS on larger screens.
+    const frameInterval = mobileDevice ? 1000 / 30 : 1000 / 60;
+    if (now - last < frameInterval) return;
     draw(now);
-    // adaptive quality: drop render resolution on slow devices
+    // Adaptive quality: reduce render resolution if frames are consistently slow.
     const dt = now - last; last = now; frames++;
-    if (frames > 20) { slow += dt > 48 ? 1 : -1; slow = Math.max(slow, 0); }
-    if (slow > 40 && scale > 0.75) { scale = Math.max(0.75, scale * 0.9); slow = 0; }
+    if (frames > 20) { slow += dt > (mobileDevice ? 42 : 32) ? 1 : -1; slow = Math.max(slow, 0); }
+    if (slow > 24 && scale > 0.58) { scale = Math.max(0.58, scale * 0.9); slow = 0; }
   };
   requestAnimationFrame(frame);
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); canvas.classList.remove("is-live"); });
