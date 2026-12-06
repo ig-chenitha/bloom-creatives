@@ -1460,3 +1460,33 @@ html { scroll-behavior: smooth; }
 @media (max-width: 360px) {
   .hero h1 { font-size: 50px !important; }
 }
+
+
+/* Mobile hero sequence: copy + CTA buttons first, animated 3D object underneath. */
+@media (max-width: 900px) {
+  .hero-stage {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .hero-copy {
+    order: 1 !important;
+    position: relative !important;
+    z-index: 2 !important;
+    width: 100% !important;
+  }
+  .hero-copy .hero-actions {
+    position: relative !important;
+    z-index: 3 !important;
+    order: 3 !important;
+    margin-bottom: 0 !important;
+  }
+  .hero-3d {
+    order: 2 !important;
+    position: relative !important;
+    z-index: 1 !important;
+    margin: 22px auto 0 !important;
+    flex: 0 0 auto !important;
+  }
+  .hero-social { order: 3 !important; }
+}
