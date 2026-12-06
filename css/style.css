@@ -892,3 +892,44 @@ body.wp-lightbox-open{overflow:hidden}
   box-shadow:none!important;
   outline:0!important;
 }
+
+
+/* Mobile hero positioning and continuous purple-to-black fade */
+@media(max-width:900px){
+  .hero{
+    width:calc(100% - 20px);
+    margin:88px auto 10px!important;
+  }
+  .hero-stage{
+    min-height:calc(100svh - 108px);
+    padding:clamp(64px,10svh,92px) clamp(20px,5vw,36px) 48px;
+    border-radius:var(--r-xl);
+    background:linear-gradient(
+      180deg,
+      var(--violet) 0%,
+      rgba(79,55,171,.78) 24%,
+      rgba(43,30,86,.58) 48%,
+      rgba(18,13,34,.88) 76%,
+      #090711 100%
+    )!important;
+  }
+}
+@media(max-width:520px){
+  .hero{margin-top:88px!important}
+  .hero-stage{
+    min-height:calc(100svh - 108px);
+    padding:58px 20px 42px;
+    background:linear-gradient(
+      180deg,
+      var(--violet) 0%,
+      rgba(79,55,171,.8) 22%,
+      rgba(43,30,86,.6) 46%,
+      rgba(18,13,34,.9) 76%,
+      #090711 100%
+    )!important;
+  }
+  .hero-copy{width:100%;max-width:100%}
+  .hero h1{width:100%;font-size:clamp(46px,11.8vw,64px);line-height:.98;letter-spacing:-.065em;overflow-wrap:normal}
+  .hero-copy>p{max-width:100%;font-size:15px;line-height:1.7}
+  .hero-actions{max-width:360px;margin-left:auto;margin-right:auto}
+}
