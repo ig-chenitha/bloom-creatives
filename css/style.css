@@ -1547,3 +1547,31 @@ html { scroll-behavior: smooth; }
 @media (max-width: 380px) {
   .hero-stage > .hero-3d { width: 94vw !important; }
 }
+
+
+/* Final mobile hero layout: heading, description, both buttons, then 3D object. */
+@media (max-width: 900px) {
+  .hero-stage {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .hero-stage > .hero-copy {
+    order: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .hero-stage > .hero-copy .hero-actions {
+    order: 3 !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+  .hero-stage > .hero-3d {
+    order: 2 !important;
+    position: relative !important;
+    z-index: 1 !important;
+    width: min(94vw, 410px) !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 30px auto 0 !important;
+  }
+  .hero-stage > .hero-social { order: 3 !important; }
+}
