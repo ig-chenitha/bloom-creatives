@@ -231,7 +231,11 @@ void main(){
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     gl.viewport(0, 0, w, h);
   };
-  new ResizeObserver(resize).observe(canvas);
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(resize).observe(canvas);
+  } else {
+    addEventListener("resize", resize, { passive: true });
+  }
   resize();
 
   const t0 = performance.now();
