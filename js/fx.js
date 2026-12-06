@@ -267,18 +267,10 @@ void main(){
 
   if (reduceMotion) return;
   let visible = true, last = performance.now(), slow = 0, frames = 0;
-  let scrolling = false, scrollTimer = 0;
-  if (mobileDevice) {
-    addEventListener("scroll", () => {
-      scrolling = true;
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => { scrolling = false; }, 140);
-    }, { passive: true });
-  }
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0 }).observe(stage);
   const frame = (now) => {
     requestAnimationFrame(frame);
-    if (!visible || document.hidden || scrolling) { last = now; return; }
+    if (!visible || document.hidden) { last = now; return; }
     // Limit ray-marching to 30 FPS on phones and 60 FPS on larger screens.
     const frameInterval = mobileDevice ? 1000 / 30 : 1000 / 60;
     if (now - last < frameInterval) return;
