@@ -625,7 +625,7 @@ body.wp-lightbox-open{overflow:hidden}
 /* Selected-work poster marquee — keeps the existing card styling and lightbox. */
 .wp-marquee{overflow:hidden;width:100%;padding:6px 0 30px;position:relative}
 .wp-marquee-track{display:flex;width:max-content;gap:0;will-change:transform;animation:wpPosterMarquee 58s linear infinite}
-.wp-marquee .wp-track{display:flex;flex:0 0 auto;width:max-content;gap:18px;overflow:visible;padding:0;scroll-snap-type:none;cursor:default}
+.wp-marquee .wp-track{display:flex;flex:0 0 auto;width:max-content;gap:18px;overflow:visible;padding:0 18px 0 0;scroll-snap-type:none;cursor:default}
 .wp-marquee .wp-card{flex:0 0 clamp(236px,24vw,360px)}
 .wp-marquee:hover .wp-marquee-track,.wp-marquee:focus-within .wp-marquee-track{animation-play-state:paused}
 @keyframes wpPosterMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
