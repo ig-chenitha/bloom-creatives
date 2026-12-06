@@ -1263,3 +1263,12 @@ html { scroll-behavior: smooth; }
   .bloom-reveal { transition-duration: .35s; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Keep the typography marquee moving on touch devices.
+   Mobile browsers can leave :hover active after a tap, which otherwise pauses it. */
+@media (hover: none), (pointer: coarse) {
+  .marquee:hover .marquee-track,
+  .marquee:active .marquee-track {
+    animation-play-state: running;
+  }
+}
