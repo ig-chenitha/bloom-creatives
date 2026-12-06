@@ -629,3 +629,25 @@ body.wp-lightbox-open{overflow:hidden}
 @keyframes wpPosterMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:700px){.wp-marquee .wp-card{flex-basis:72vw}}
 @media(prefers-reduced-motion:reduce){.wp-marquee{overflow-x:auto}.wp-marquee-track{animation:none}.wp-track-copy{display:none}.wp-marquee .wp-track{width:auto;max-width:100%;flex-wrap:nowrap;overflow-x:auto;padding-right:20px}}
+
+
+/* Hero-only visual balance: align the homepage introduction with the site's
+   section rhythm while keeping the existing BLOOM palette and sculpture. */
+@media (min-width:1441px){
+  .hero-copy{max-width:min(50vw,720px)}
+  .hero h1{font-size:clamp(76px,6.5vw,112px);line-height:.99}
+  .hero-visual{--d:min(42vw,78vh,700px)}
+  .hero-orb{--d:min(42vw,78vh,700px);left:64%;top:51%}
+  .hero-canvas{left:64%;top:51%;width:calc(min(42vw,78vh,700px)*1.18);height:calc(min(42vw,78vh,700px)*1.18)}
+  .hero-fallback{left:64%;top:51%;width:calc(min(42vw,78vh,700px)*.56)}
+  .art-caption{left:calc(64% - min(42vw,78vh,700px)*.38)}
+}
+@media (min-width:901px) and (max-width:1440px){
+  .hero-visual{transform:none;--d:min(42vw,74vh,600px)}
+  .hero-copy{max-width:51vw}
+  .hero h1{font-size:clamp(66px,6.4vw,94px);line-height:1}
+  .hero-orb{--d:min(42vw,74vh,600px);left:63%;top:51%}
+  .hero-canvas{left:63%;top:51%;width:calc(min(42vw,74vh,600px)*1.18);height:calc(min(42vw,74vh,600px)*1.18)}
+  .hero-fallback{left:63%;top:51%;width:calc(min(42vw,74vh,600px)*.56)}
+  .art-caption{left:calc(63% - min(42vw,74vh,600px)*.38)}
+}
