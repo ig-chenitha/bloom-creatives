@@ -35,7 +35,12 @@
     cur.setAttribute("aria-hidden", "true");
     document.body.appendChild(cur);
     let x = -100, y = -100, cx = x, cy = y;
-    addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; cur.classList.add("is-on"); }, { passive: true });
+    let cursorFrame = 0, lastPointerMove = 0;
+    addEventListener("pointermove", (e) => {
+      x = e.clientX; y = e.clientY; lastPointerMove = performance.now();
+      cur.classList.add("is-on");
+      if (!cursorFrame) cursorFrame = requestAnimationFrame(loop);
+    }, { passive: true });
     document.addEventListener("pointerleave", () => cur.classList.remove("is-on"));
     document.addEventListener("pointerover", (e) => {
       cur.classList.toggle("is-hover", !!(e.target.closest && e.target.closest("a,button,.wp-card,.work-image-button,select")));
@@ -43,9 +48,9 @@
     const loop = () => {
       cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
       cur.style.transform = "translate3d(" + cx + "px," + cy + "px,0)";
-      requestAnimationFrame(loop);
+      if (performance.now() - lastPointerMove < 700) cursorFrame = requestAnimationFrame(loop);
+      else cursorFrame = 0;
     };
-    loop();
   }
 
   /* ---------- magnetic buttons ---------- */
@@ -224,7 +229,7 @@ void main(){
   const U = (n) => gl.getUniformLocation(prog, n);
   const uRes = U("uRes"), uTime = U("uTime"), uMouse = U("uMouse"), uPhase = U("uPhase"), uTint = U("uTint");
 
-  let scale = Math.min(window.devicePixelRatio || 1, 1.5) * (innerWidth < 700 ? 0.8 : 1);
+  let scale = Math.min(window.devicePixelRatio || 1, 1.15) * (innerWidth < 700 ? 0.65 : 0.85);
   const resize = () => {
     const w = Math.max(2, Math.round(canvas.clientWidth * scale));
     const h = Math.max(2, Math.round(canvas.clientHeight * scale));
@@ -264,6 +269,8 @@ void main(){
   const frame = (now) => {
     requestAnimationFrame(frame);
     if (!visible || document.hidden) { last = now; return; }
+    // Limit the expensive ray-marched hero shader to 30 FPS to reduce GPU load.
+    if (now - last < 33) return;
     draw(now);
     // adaptive quality: drop render resolution on slow devices
     const dt = now - last; last = now; frames++;
