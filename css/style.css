@@ -1219,3 +1219,11 @@ body.wp-lightbox-open{overflow:hidden}
     transform: translateY(-50%) !important;
   }
 }
+
+
+/* Move the mobile hero button group slightly lower for more breathing room. */
+@media (max-width: 900px) {
+  .hero-actions {
+    margin-top: 38px !important;
+  }
+}
