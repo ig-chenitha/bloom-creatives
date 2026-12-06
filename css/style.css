@@ -620,3 +620,14 @@ body.wp-lightbox-open{overflow:hidden}
   .hero-actions{flex-direction:column;align-items:stretch}
   .hero-actions .primary-btn,.hero-actions .text-link{width:100%;min-width:0}
 }
+
+
+/* Selected-work poster marquee — keeps the existing card styling and lightbox. */
+.wp-marquee{overflow:hidden;width:100%;padding:6px 0 30px;position:relative}
+.wp-marquee-track{display:flex;width:max-content;gap:18px;will-change:transform;animation:wpPosterMarquee 58s linear infinite}
+.wp-marquee .wp-track{display:flex;flex:0 0 auto;width:max-content;gap:18px;overflow:visible;padding:0;scroll-snap-type:none;cursor:default}
+.wp-marquee .wp-card{flex:0 0 clamp(236px,24vw,360px)}
+.wp-marquee:hover .wp-marquee-track,.wp-marquee:focus-within .wp-marquee-track{animation-play-state:paused}
+@keyframes wpPosterMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:700px){.wp-marquee .wp-card{flex-basis:72vw}}
+@media(prefers-reduced-motion:reduce){.wp-marquee{overflow-x:auto}.wp-marquee-track{animation:none}.wp-track-copy{display:none}.wp-marquee .wp-track{width:auto;max-width:100%;flex-wrap:nowrap;overflow-x:auto;padding-right:20px}}
