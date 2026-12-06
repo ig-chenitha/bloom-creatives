@@ -2065,8 +2065,9 @@ h1, h2, h3, h4, h5, h6 {
 .bloom-loader-logo{
   position:relative;
   display:block;
-  width:100%;
-  aspect-ratio:2048 / 323;
+  width:min(62vw,240px);
+  margin-inline:auto;
+  aspect-ratio:1;
   opacity:0;
   transform:translateY(10px);
   animation:bloomLoaderLogo .85s cubic-bezier(.2,.7,.2,1) .12s forwards;
