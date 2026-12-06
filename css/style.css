@@ -1280,3 +1280,161 @@ html { scroll-behavior: smooth; }
     animation: marquee 30s linear infinite !important;
   }
 }
+
+
+/* =========================================================
+   BLOOM CREATIVES — consolidated responsive/mobile refinements
+   Keeps the existing desktop design and brand styling intact.
+   ========================================================= */
+@media (max-width: 900px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+  img, video, canvas, svg { max-width: 100%; }
+  .section-wrap { width: min(100% - 36px, 760px); }
+  .site-header { top: 10px; left: 10px; right: 10px; width: auto; }
+  .nav-shell { position: relative; width: 100%; height: 60px; padding: 0 10px 0 18px; gap: 10px; }
+  .brand { min-width: 0; flex: 0 1 auto; }
+  .brand img { display: block; width: clamp(112px, 30vw, 148px); height: auto; max-height: 36px; object-fit: contain; }
+  .menu { display: flex !important; flex: 0 0 40px; width: 40px; height: 40px; margin-left: auto; }
+  .nav-cta { display: none !important; }
+  .navlinks {
+    position: absolute; z-index: 1001; top: calc(100% + 10px); left: 0; right: 0;
+    display: none; flex-direction: column; align-items: stretch; gap: 4px;
+    max-height: min(72vh, 480px); overflow-y: auto; padding: 12px;
+    border: 1px solid rgba(255,255,255,.14); border-radius: 20px;
+    background: rgba(13, 10, 25, .97); box-shadow: 0 20px 60px rgba(0,0,0,.42);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  }
+  .navlinks.open { display: flex !important; }
+  .navlinks a { display: flex; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 12px; }
+  .navlinks a.active { background: rgba(116,87,255,.18); }
+  .hero { width: calc(100% - 20px); margin: 82px auto 12px !important; }
+  .hero-stage {
+    min-height: 0 !important; height: auto !important; display: flex !important;
+    flex-direction: column !important; align-items: center !important; justify-content: flex-start !important;
+    gap: 0 !important; padding: clamp(38px,7vh,64px) clamp(18px,5vw,34px) 30px !important;
+    overflow: hidden; text-align: center !important;
+  }
+  .hero-copy {
+    display: flex !important; position: relative !important; inset: auto !important; transform: none !important;
+    order: 1 !important; width: 100% !important; max-width: 720px !important;
+    flex-direction: column !important; align-items: center !important; justify-content: center !important;
+    margin: 0 auto !important; padding: 0 !important; text-align: center !important;
+    background: transparent !important; border: 0 !important; box-shadow: none !important;
+  }
+  .hero-copy .eyebrow { display: none !important; }
+  .hero h1 {
+    width: 100% !important; max-width: 700px !important; margin: 0 auto 18px !important;
+    font-size: clamp(54px, 9.5vw, 84px) !important; line-height: .98 !important;
+    letter-spacing: -.065em !important; text-align: center !important; overflow-wrap: normal;
+  }
+  .hero-copy > p { width: 100% !important; max-width: 590px !important; margin: 0 auto !important; font-size: 16px !important; line-height: 1.7 !important; text-align: center !important; }
+  .hero-actions {
+    display: flex !important; flex-direction: column !important; align-items: stretch !important;
+    width: min(100%, 360px) !important; max-width: 360px !important; gap: 10px !important;
+    margin: 26px auto 0 !important;
+  }
+  .hero-actions .primary-btn, .hero-actions .text-link {
+    position: relative !important; display: flex !important; align-items: center !important;
+    justify-content: center !important; width: 100% !important; min-height: 52px !important;
+    margin: 0 !important; padding: 10px 52px !important; text-align: center !important;
+  }
+  .hero-actions .primary-btn > span, .hero-actions .text-link > span {
+    position: absolute !important; top: 50% !important; right: 12px !important;
+    transform: translateY(-50%) !important;
+  }
+  .hero-3d {
+    position: relative !important; inset: auto !important; order: 2 !important;
+    display: block; width: min(68vw, 290px) !important; height: auto !important;
+    aspect-ratio: 1; margin: 8px auto 0 !important; transform: none !important;
+    opacity: .9 !important; contain: layout paint;
+  }
+  .hero-social {
+    position: relative !important; inset: auto !important; order: 3 !important;
+    display: flex !important; flex-direction: row !important; justify-content: center !important;
+    align-items: center; gap: 12px; width: 100%; margin: 16px auto 0 !important; padding: 0 !important;
+  }
+  .hero-bottom-note, .hero-pager { display: none !important; }
+  .section-heading, .gallery-collection-head, .designer-focus-heading, .bloom-impact-heading,
+  .designer-heading, .contact-page-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .section-heading > *, .gallery-collection-head > *, .designer-focus-heading > *,
+  .bloom-impact-heading > *, .designer-heading > *, .contact-page-heading > * { min-width: 0; max-width: 100%; }
+  .bloom-about-intro, .designer-story, .project-detail-hero { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .bloom-about-mark { width: min(72vw, 340px); }
+  .process-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .process-card { min-height: 280px; padding: 22px; }
+  .service-list article { grid-template-columns: 38px minmax(0,1fr) 32px; gap: 12px; }
+  .service-list article p { grid-column: 2 / 3; grid-row: 2; margin: -4px 0 0; }
+  .service-list article b { grid-column: 3; grid-row: 1 / span 2; }
+  .bloom-impact-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .bloom-impact-stats article { min-height: 190px; }
+  .designer-skills, .project-process-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .work-gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+  .work-card, .wp-card { min-width: 0; }
+  .wp-track { gap: 14px; }
+  .wp-marquee .wp-track { gap: 14px; }
+  .contact-page-grid, .feedback-layout { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .feedback-fields { grid-template-columns: minmax(0,1fr); }
+  .project-detail-bottom, .project-software-section { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .project-detail-cta { align-items: flex-start; flex-direction: column; }
+  .drive-gallery-action { justify-content: center; }
+  .contact-form-bottom, .feedback-form-foot { align-items: stretch; flex-direction: column; }
+  .contact-send, .feedback-submit { width: 100%; justify-content: center; }
+  footer.section-wrap { width: calc(100% - 36px); align-items: flex-start; flex-direction: column; gap: 14px; }
+  .footer-mega { font-size: clamp(76px,18vw,150px); line-height: .85; }
+}
+@media (max-width: 520px) {
+  .section-wrap { width: calc(100% - 32px); }
+  .site-header { top: 8px; left: 8px; right: 8px; }
+  .nav-shell { height: 56px; padding-left: 14px; }
+  .brand img { width: 116px; max-height: 32px; }
+  .hero { width: calc(100% - 16px); margin-top: 74px !important; }
+  .hero-stage { padding: 38px 18px 26px !important; border-radius: 22px !important; }
+  .hero h1 { font-size: clamp(48px, 12.6vw, 64px) !important; line-height: 1 !important; margin-bottom: 16px !important; }
+  .hero-copy > p { font-size: 14px !important; line-height: 1.7 !important; }
+  .hero-actions { width: 100% !important; max-width: 320px !important; margin-top: 22px !important; }
+  .hero-actions .primary-btn, .hero-actions .text-link { min-height: 50px !important; font-size: 11px; }
+  .hero-3d { width: min(66vw, 250px) !important; margin-top: 6px !important; opacity: .88 !important; }
+  .hero-social { margin-top: 12px !important; }
+  .hero-social a { width: 34px; height: 34px; }
+  .section-index { gap: 9px; margin-bottom: 22px; font-size: 11px; line-height: 1.5; }
+  .section-index span { min-width: 0; }
+  .section-heading h2, .bloom-impact-heading h2, .designer-focus-heading h2 { font-size: clamp(38px,10vw,54px); }
+  .process-grid, .designer-skills, .project-process-grid { grid-template-columns: minmax(0,1fr); }
+  .process-card, .designer-skills article, .project-process-grid article { min-height: 0; padding: 22px; }
+  .bloom-impact-stats { grid-template-columns: minmax(0,1fr); }
+  .bloom-impact-stats article { min-height: 160px; }
+  .bloom-impact-stats strong { font-size: clamp(72px,19vw,112px); }
+  .work-gallery-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .work-filter-bar { gap: 8px; }
+  .work-filter-bar button { min-height: 38px; padding: 8px 12px; }
+  .wp-track, .wp-marquee .wp-track { gap: 12px; }
+  .wp-card { width: min(72vw, 270px); }
+  .service-list article { grid-template-columns: 28px minmax(0,1fr) 28px; gap: 9px; padding: 20px 2px; }
+  .service-list article h3 { font-size: 19px; }
+  .service-list article p { font-size: 13px; line-height: 1.6; }
+  .designer-orbit { flex-basis: min(58vw, 230px); align-self: center; }
+  .designer-photo { min-height: 340px; }
+  .contact-info, .contact-form, .feedback-form { padding: 22px 18px; }
+  .contact-method { gap: 10px; padding: 13px 12px; }
+  .contact-method strong { font-size: 13px; overflow-wrap: anywhere; }
+  .contact-location { gap: 8px 10px; font-size: 9px; }
+  .rating-picker { gap: 6px; }
+  .rating-hint { flex-basis: 100%; }
+  .feedback-list { grid-template-columns: minmax(0,1fr); }
+  .project-detail-bottom, .project-software-section { margin-top: 42px; }
+  .project-software-list { gap: 12px; padding: 16px; }
+  .project-software-mark { width: 48px; height: 48px; }
+  .project-detail-cta .primary-btn, .project-detail-cta .text-link { width: 100%; justify-content: center; }
+  footer.section-wrap { width: calc(100% - 32px); padding-top: 32px; padding-bottom: 28px; }
+  footer.section-wrap > span { font-size: 9px; line-height: 1.6; }
+}
+@media (max-width: 360px) {
+  .hero-stage { padding-left: 14px !important; padding-right: 14px !important; }
+  .hero h1 { font-size: 46px !important; }
+  .hero-actions { max-width: 100% !important; }
+  .navlinks { left: -2px; right: -2px; }
+  .wp-card { width: 76vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wp-marquee-track, .marquee-track { animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+}
