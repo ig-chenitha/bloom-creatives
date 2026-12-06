@@ -1187,3 +1187,15 @@ body.wp-lightbox-open{overflow:hidden}
   .hero-meta { order: 5 !important; }
   .hero-social { order: 6 !important; }
 }
+
+
+/* Slightly compact hero buttons on phone screens. */
+@media (max-width: 900px) {
+  .hero-actions {
+    max-width: 340px !important;
+  }
+  .hero-actions .primary-btn,
+  .hero-actions .text-link {
+    min-height: 52px !important;
+  }
+}
