@@ -1885,9 +1885,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 @media(max-width:760px){
   .pricing-page .pricing-hero{
-    padding-top:100px;
+    padding-top:130px;
   }
   .pricing-page .pricing{
-    margin-top:14px;
+    margin-top:16px;
   }
 }
