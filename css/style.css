@@ -804,3 +804,59 @@ body.wp-lightbox-open{overflow:hidden}
  .showcase-index{left:5%;right:5%}
  .hero .art-caption{left:5%;right:5%}
 }
+
+
+/* Clean typography-only hero: remove poster collage and decorative labels */
+.hero-stage{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  min-height:clamp(650px,calc(100svh - 28px),820px);
+  padding:clamp(70px,10vh,120px) 24px;
+  text-align:center;
+}
+.hero-copy{
+  width:100%;
+  max-width:1180px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  margin:0 auto;
+  padding:0;
+}
+.hero h1{
+  max-width:1160px;
+  margin:0 auto 30px;
+  font-size:clamp(76px,10.5vw,156px);
+  line-height:.91;
+  letter-spacing:-.075em;
+  text-align:center;
+}
+.hero-copy>p{
+  max-width:720px;
+  margin:0 auto;
+  font-size:clamp(17px,1.45vw,20px);
+  line-height:1.8;
+  text-align:center;
+}
+.hero-actions{display:flex;justify-content:center;align-items:center;margin:36px auto 0}
+.hero-social{right:clamp(18px,2vw,30px);bottom:clamp(20px,3vh,30px)}
+.hero-bottom-note{left:clamp(30px,5.5vw,86px);bottom:clamp(22px,3vh,34px)}
+@media(max-width:900px){
+ .hero-stage{min-height:calc(100svh - 100px);padding:70px 24px 54px}
+ .hero h1{font-size:clamp(64px,11vw,104px);margin-bottom:24px}
+ .hero-copy>p{max-width:620px}
+ .hero-actions{margin-top:28px}
+}
+@media(max-width:520px){
+ .hero{margin-top:88px}
+ .hero-stage{min-height:calc(82svh - 60px);padding:56px 20px 42px}
+ .hero h1{font-size:clamp(52px,13vw,72px);line-height:.96;margin-bottom:20px}
+ .hero-copy>p{font-size:15px;line-height:1.7}
+ .hero-actions{flex-direction:column;align-items:stretch;width:100%;margin-top:24px}
+ .hero-actions .primary-btn,.hero-actions .text-link{width:100%;justify-content:space-between}
+}
