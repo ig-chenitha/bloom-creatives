@@ -1510,3 +1510,20 @@ html { scroll-behavior: smooth; }
     margin-bottom: 22px !important;
   }
 }
+
+
+/* Correct mobile hero order: all text and CTA buttons above the 3D animation. */
+@media (max-width: 900px) {
+  .hero-stage > .hero-copy {
+    order: 1 !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+  .hero-stage > .hero-3d {
+    order: 2 !important;
+    position: relative !important;
+    z-index: 1 !important;
+    margin: 28px auto 0 !important;
+  }
+  .hero-stage > .hero-social { order: 3 !important; }
+}
