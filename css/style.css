@@ -1874,3 +1874,20 @@ h1, h2, h3, h4, h5, h6 {
   .pricing-terms>div{padding:16px}
   .pricing-delivery-note{margin-top:-6px}
 }
+
+
+/* Pricing page spacing correction — keep the existing visual design intact. */
+.pricing-page .pricing-hero{
+  padding-top:clamp(105px,12vw,150px);
+}
+.pricing-page .pricing{
+  margin-top:28px;
+}
+@media(max-width:760px){
+  .pricing-page .pricing-hero{
+    padding-top:88px;
+  }
+  .pricing-page .pricing{
+    margin-top:22px;
+  }
+}
