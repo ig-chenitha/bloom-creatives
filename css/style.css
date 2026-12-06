@@ -1635,3 +1635,61 @@ html { scroll-behavior: smooth; }
 @media (max-width: 360px) {
   .hero h1 { font-size: 48px !important; }
 }
+
+
+/* BLOOM hero entrance — soft blur-to-clear reveal on desktop and mobile. */
+@keyframes bloomHeroBlurIn {
+  0% {
+    opacity: 0;
+    filter: blur(16px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes bloomHeroTextLift {
+  0% {
+    opacity: 0;
+    filter: blur(14px);
+    translate: 0 22px;
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0 0;
+  }
+}
+.hero .hero-copy h1 {
+  animation: bloomHeroTextLift 1.05s cubic-bezier(.2,.75,.25,1) .08s both;
+}
+.hero .hero-copy > p {
+  animation: bloomHeroTextLift 1s cubic-bezier(.2,.75,.25,1) .24s both;
+}
+.hero .hero-actions .primary-btn {
+  animation: bloomHeroBlurIn .9s cubic-bezier(.2,.75,.25,1) .38s both;
+}
+.hero .hero-actions .text-link {
+  animation: bloomHeroBlurIn .9s cubic-bezier(.2,.75,.25,1) .52s both;
+}
+.hero #hero-3d {
+  animation: bloomHeroBlurIn 1.35s cubic-bezier(.2,.75,.25,1) .2s both;
+}
+.hero .hero-social,
+.hero .hero-bottom-note {
+  animation: bloomHeroBlurIn 1s cubic-bezier(.2,.75,.25,1) .65s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-copy h1,
+  .hero .hero-copy > p,
+  .hero .hero-actions .primary-btn,
+  .hero .hero-actions .text-link,
+  .hero #hero-3d,
+  .hero .hero-social,
+  .hero .hero-bottom-note {
+    animation: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
