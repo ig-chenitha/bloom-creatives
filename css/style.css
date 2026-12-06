@@ -1088,7 +1088,7 @@ body.wp-lightbox-open{overflow:hidden}
     z-index: 2 !important;
     top: 50% !important;
     right: clamp(2%, 5vw, 76px) !important;
-    width: clamp(360px, 40vw, 590px) !important;
+    width: clamp(420px, 44vw, 680px) !important;
     transform: translateY(-50%) !important;
     opacity: 1 !important;
   }
