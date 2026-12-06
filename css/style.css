@@ -1159,3 +1159,31 @@ body.wp-lightbox-open{overflow:hidden}
     line-height: 1.7 !important;
   }
 }
+
+
+/* Phone layout: keep the two hero buttons directly above the 3D object. */
+@media (max-width: 900px) {
+  .hero-copy { display: contents !important; }
+  .hero h1 {
+    order: 1 !important;
+    width: 100% !important;
+    max-width: 760px !important;
+  }
+  .hero-copy > p {
+    order: 2 !important;
+    width: 100% !important;
+    max-width: 620px !important;
+  }
+  .hero-actions {
+    order: 3 !important;
+    position: relative !important;
+    z-index: 4 !important;
+    margin: 24px auto 10px !important;
+  }
+  .hero-3d {
+    order: 4 !important;
+    margin-top: 0 !important;
+  }
+  .hero-meta { order: 5 !important; }
+  .hero-social { order: 6 !important; }
+}
