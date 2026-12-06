@@ -1145,3 +1145,17 @@ body.wp-lightbox-open{overflow:hidden}
     line-height: 1.7 !important;
   }
 }
+
+
+/* Final desktop hero type adjustment: larger headline, two-line description. */
+@media (min-width: 901px) {
+  .hero h1 {
+    font-size: clamp(82px, 8vw, 132px) !important;
+    line-height: .94 !important;
+  }
+  .hero-copy > p {
+    max-width: 620px !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+  }
+}
