@@ -1241,3 +1241,25 @@ body.wp-lightbox-open{overflow:hidden}
     display: inline !important;
   }
 }
+
+
+/* Mobile performance pass — preserve the existing BLOOM visual design. */
+html { scroll-behavior: smooth; }
+@media (max-width: 900px) {
+  .hero-stage, .hero-copy, .hero-3d, .hero-social,
+  .work-preview, .wp-marquee, .wp-track,
+  .about-deck, .process-grid, .service-list {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  .hero-3d { contain: layout paint; }
+  .wp-card img, .bloom-about-mark img { transform: translateZ(0); }
+  .wp-card, .process-card, .service-list article { transition-duration: .22s; }
+  .site-header, .navlinks { -webkit-transform: translateZ(0); transform: translateZ(0); }
+}
+@media (max-width: 520px) {
+  .hero-stage { background-attachment: scroll !important; }
+  .wp-card img { will-change: auto; }
+  .bloom-reveal { transition-duration: .35s; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
