@@ -1876,18 +1876,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 
-/* Pricing page spacing correction — keep the existing visual design intact. */
+/* Pricing hero spacing matched to the Gallery page rhythm. */
 .pricing-page .pricing-hero{
-  padding-top:clamp(105px,12vw,150px);
+  padding-top:clamp(130px,16vw,190px);
 }
 .pricing-page .pricing{
-  margin-top:28px;
+  margin-top:14px;
 }
 @media(max-width:760px){
   .pricing-page .pricing-hero{
-    padding-top:88px;
+    padding-top:100px;
   }
   .pricing-page .pricing{
-    margin-top:22px;
+    margin-top:14px;
   }
 }
