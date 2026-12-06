@@ -270,7 +270,7 @@ void main(){
     requestAnimationFrame(frame);
     if (!visible || document.hidden) { last = now; return; }
     // Limit the expensive ray-marched hero shader to 30 FPS to reduce GPU load.
-    if (now - last < 33) return;
+    if (now - last < 1000 / 120) return;
     draw(now);
     // adaptive quality: drop render resolution on slow devices
     const dt = now - last; last = now; frames++;
