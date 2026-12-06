@@ -2046,7 +2046,7 @@ h1, h2, h3, h4, h5, h6 {
   z-index:100000;
   display:grid;
   place-items:center;
-  background:#000;
+  background:var(--violet);
   opacity:1;
   visibility:visible;
   transition:opacity .75s ease,visibility .75s ease;
