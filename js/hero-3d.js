@@ -13,9 +13,9 @@ if (host && canvas) {
     camera.position.set(0, 0.25, 6.2);
 
     renderer = new THREE.WebGLRenderer({
-      canvas, antialias: true, alpha: true, powerPreference: 'high-performance'
+      canvas, antialias: !isMobile, alpha: true, powerPreference: 'high-performance'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5));
     renderer.setSize(host.clientWidth, host.clientHeight, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -104,7 +104,7 @@ if (host && canvas) {
     ];
     strands.forEach(([p,q,scale,phase,freq,amp,wave,radius,flatten,twists,color,attenuation,opacity,ior]) => {
       const curve = makeCurve(p,q,scale,phase,freq,amp,wave);
-      const geometry = makeRibbon(curve, isMobile ? 210 : 280, isMobile ? 22 : 28, radius, flatten, twists);
+      const geometry = makeRibbon(curve, isMobile ? 160 : 280, isMobile ? 18 : 28, radius, flatten, twists);
       const material = new THREE.MeshPhysicalMaterial({
         color, emissive: 0x120826, emissiveIntensity: .25,
         roughness: .06, metalness: .02, transmission: .84,
@@ -143,7 +143,7 @@ if (host && canvas) {
       frame = requestAnimationFrame(animate);
       // The hero sculpture is the heaviest part of the phone homepage.
       // Keep the 3D animation running while the page scrolls.
-      const minFrameTime = 1000 / 60;
+      const minFrameTime = 1000 / (isMobile ? 30 : 60);
       if (now - lastRender < minFrameTime) return;
       lastRender = now;
       const t = clock.getElapsedTime();
