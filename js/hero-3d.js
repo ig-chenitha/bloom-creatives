@@ -6,15 +6,26 @@ const canvas = host?.querySelector('canvas');
 if (host && canvas) {
   let renderer, frame = 0, visible = true;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  let isScrolling = false, scrollTimer = 0, lastRender = 0;
+  if (isMobile) {
+    window.addEventListener('scroll', () => {
+      isScrolling = true;
+      clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => { isScrolling = false; }, 180);
+    }, { passive: true });
+  }
   try {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
     camera.position.set(0, 0.25, 6.2);
 
     renderer = new THREE.WebGLRenderer({
-      canvas, antialias: true, alpha: true, powerPreference: 'high-performance'
+      canvas, antialias: !isMobile, alpha: true, powerPreference: 'high-performance'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(isMobile
+      ? Math.min(window.devicePixelRatio || 1, 0.85)
+      : Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(host.clientWidth, host.clientHeight, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -133,13 +144,19 @@ if (host && canvas) {
     });
     visibility.observe(host);
 
-    function animate() {
+    function animate(now = performance.now()) {
       if (!visible || reducedMotion) {
         renderer.render(scene, camera);
         frame = 0;
         return;
       }
       frame = requestAnimationFrame(animate);
+      // The hero sculpture is the heaviest part of the phone homepage.
+      // Pause rendering during touch scrolling and cap mobile rendering at 30 FPS.
+      if (isMobile && isScrolling) return;
+      const minFrameTime = isMobile ? 1000 / 30 : 1000 / 60;
+      if (now - lastRender < minFrameTime) return;
+      lastRender = now;
       const t = clock.getElapsedTime();
       sculpture.rotation.y += .0045;
       sculpture.rotation.x = .35 + Math.sin(t * .45) * .12;
