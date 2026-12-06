@@ -5,7 +5,6 @@ const host = document.getElementById('hero-3d');
 const canvas = host?.querySelector('canvas');
 if (host && canvas) {
   let renderer, frame = 0, visible = true;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
   let lastRender = 0;
   try {
@@ -130,13 +129,13 @@ if (host && canvas) {
     observer.observe(host);
     const visibility = new IntersectionObserver(entries => {
       visible = entries[0]?.isIntersecting ?? true;
-      if (visible && !reducedMotion && !frame) animate();
+      if (visible && !frame) animate();
       if (!visible && frame) { cancelAnimationFrame(frame); frame = 0; }
     });
     visibility.observe(host);
 
     function animate(now = performance.now()) {
-      if (!visible || reducedMotion) {
+      if (!visible) {
         renderer.render(scene, camera);
         frame = 0;
         return;
@@ -156,8 +155,7 @@ if (host && canvas) {
       renderer.render(scene, camera);
     }
     resize();
-    if (reducedMotion) renderer.render(scene, camera);
-    else animate();
+    animate();
     window.addEventListener('pagehide', () => {
       observer.disconnect(); visibility.disconnect();
       if (frame) cancelAnimationFrame(frame);
