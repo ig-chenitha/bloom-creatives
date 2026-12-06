@@ -1,6 +1,20 @@
 const contactForm = document.getElementById("contact-form");
 
 if (contactForm) {
+  const params = new URLSearchParams(window.location.search);
+  const selectedPackage = params.get("package");
+  const packagePrice = params.get("price");
+  const serviceSelect = contactForm.querySelector('[name="service"]');
+  const messageField = contactForm.querySelector('[name="message"]');
+
+  if (selectedPackage) {
+    if (serviceSelect) serviceSelect.value = selectedPackage === "Custom" ? "Other / Collaboration" : "Design Package";
+    if (messageField) {
+      const priceText = packagePrice ? ` (starting at LKR ${Number(packagePrice).toLocaleString("en-LK")})` : "";
+      messageField.value = `I'm interested in the ${selectedPackage} package${priceText}. Please share the next steps.`;
+    }
+  }
+
   const status = document.getElementById("contact-status");
   const submitButton = contactForm.querySelector(".contact-send");
 
