@@ -1130,7 +1130,7 @@ body.wp-lightbox-open{overflow:hidden}
 }
 
 @media (max-width: 520px) {
-  .hero-3d { width: min(72vw, 310px) !important; opacity: .9 !important; }
+  .hero-3d { width: min(88vw, 390px) !important; opacity: .95 !important; }
 }
 
 
