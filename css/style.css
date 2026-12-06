@@ -1804,3 +1804,33 @@ h1, h2, h3, h4, h5, h6 {
   .pricing-page .pricing-hero .gallery-hero-foot{margin-top:42px}
   .pricing-page .pricing{margin-top:52px}
 }
+
+
+/* Restore a distinct BLOOM-violet backdrop behind the pricing packages. */
+.pricing-page .pricing{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:clamp(34px,5vw,64px) clamp(20px,3.5vw,48px) clamp(48px,6vw,76px);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:32px;
+  background:
+    radial-gradient(70% 90% at 8% 0%,rgba(116,87,255,.34),transparent 72%),
+    radial-gradient(55% 75% at 100% 100%,rgba(143,120,255,.22),transparent 72%),
+    linear-gradient(145deg,#24165a 0%,#171039 58%,#100b27 100%);
+  box-shadow:0 28px 80px rgba(18,8,55,.2),inset 0 1px 0 rgba(255,255,255,.1);
+}
+.pricing-page .pricing:before{
+  display:block;
+  z-index:-1;
+  inset:0;
+  opacity:.8;
+  background:radial-gradient(circle at 82% 18%,rgba(143,120,255,.18),transparent 34%),radial-gradient(circle at 12% 90%,rgba(95,205,255,.09),transparent 32%);
+  pointer-events:none;
+}
+.pricing-page .pricing-grid{position:relative;z-index:1}
+.pricing-page .gallery-collection-head{position:relative;z-index:1}
+.pricing-page .pricing-custom,.pricing-page .pricing-footnote{position:relative;z-index:1}
+@media(max-width:760px){
+  .pricing-page .pricing{padding:30px 16px 42px;border-radius:24px}
+}
