@@ -53,16 +53,6 @@
 </head>
 <body>
 
-  <div class="bloom-loader" id="bloom-loader" role="status" aria-label="Loading BLOOM CREATIVES">
-    <div class="bloom-loader-inner">
-      <div class="bloom-loader-logo electric-logo" role="img" aria-label="BLOOM CREATIVES">
-        <canvas class="electric-logo-canvas" aria-hidden="true" width="2048" height="323"></canvas>
-      </div>
-      <span class="bloom-loader-caption">A CREATIVE EXPERIENCE</span>
-      <span class="bloom-loader-track"><span></span></span>
-    </div>
-  </div>
-
   
   <header class="site-header">
     <div class="nav-shell">
@@ -229,35 +219,7 @@
 
 
   <script type="module" src="js/hero-3d.js"></script>
-  <script src="js/electric-loader.js" defer></script>
   <script src="js/script.js" defer></script><script src="js/fx.js" defer></script>
 
-  <script>
-    (() => {
-      const loader = document.getElementById("bloom-loader");
-      if (!loader) return;
-      let minimumTimePassed = false;
-      let pageLoaded = document.readyState === "complete";
-      const finish = () => {
-        if (!minimumTimePassed || !pageLoaded) return;
-        loader.classList.add("is-hidden");
-        window.setTimeout(() => loader.remove(), 850);
-      };
-      window.setTimeout(() => { minimumTimePassed = true; finish(); }, 850);
-      if (!pageLoaded) {
-        window.addEventListener("load", () => { pageLoaded = true; finish(); }, { once: true });
-      } else {
-        finish();
-      }
-      window.setTimeout(() => {
-        pageLoaded = true;
-        minimumTimePassed = true;
-        finish();
-      }, 6500);
-      window.addEventListener("pageshow", (event) => {
-        if (event.persisted) loader.remove();
-      }, { once: true });
-    })();
-  </script>
 \n</body>
 </html>
