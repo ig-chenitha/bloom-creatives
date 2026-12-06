@@ -21,11 +21,9 @@ if (host && canvas) {
     camera.position.set(0, 0.25, 6.2);
 
     renderer = new THREE.WebGLRenderer({
-      canvas, antialias: !isMobile, alpha: true, powerPreference: 'high-performance'
+      canvas, antialias: true, alpha: true, powerPreference: 'high-performance'
     });
-    renderer.setPixelRatio(isMobile
-      ? Math.min(window.devicePixelRatio || 1, 0.85)
-      : Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(host.clientWidth, host.clientHeight, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -152,9 +150,9 @@ if (host && canvas) {
       }
       frame = requestAnimationFrame(animate);
       // The hero sculpture is the heaviest part of the phone homepage.
-      // Pause rendering during touch scrolling and cap mobile rendering at 30 FPS.
+      // Pause rendering during touch scrolling; allow up to 120 FPS on capable mobile displays.
       if (isMobile && isScrolling) return;
-      const minFrameTime = isMobile ? 1000 / 30 : 1000 / 60;
+      const minFrameTime = isMobile ? 1000 / 120 : 1000 / 60;
       if (now - lastRender < minFrameTime) return;
       lastRender = now;
       const t = clock.getElapsedTime();
