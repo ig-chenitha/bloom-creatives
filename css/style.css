@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@700&display=swap');
+
 /* ==========================================================================
    BLOOM CREATIVES — design system v2
    Violet + ink, extended display type, iridescent chrome accents.
@@ -1692,4 +1694,25 @@ html { scroll-behavior: smooth; }
     opacity: 1 !important;
     translate: none !important;
   }
+}
+
+
+/* Outfit Bold — consistent typography for headings across every page. */
+h1, h2, h3, h4, h5, h6,
+.section-heading h2,
+.gallery-collection-head h2,
+.designer-focus-heading h2,
+.bloom-impact-heading h2,
+.bloom-about-copy h2,
+.designer-story-copy h2,
+.gallery-end h2,
+.designer-note h2,
+.project-detail-bottom h2,
+.project-section-heading h2,
+.project-software-section h2,
+.cta-band h2,
+.contact-info h2,
+.feedback-intro h3 {
+  font-family: "Outfit", system-ui, sans-serif !important;
+  font-weight: 700 !important;
 }
