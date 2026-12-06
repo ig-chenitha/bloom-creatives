@@ -229,7 +229,7 @@ void main(){
   const U = (n) => gl.getUniformLocation(prog, n);
   const uRes = U("uRes"), uTime = U("uTime"), uMouse = U("uMouse"), uPhase = U("uPhase"), uTint = U("uTint");
 
-  let scale = Math.min(window.devicePixelRatio || 1, 1.15) * (innerWidth < 700 ? 0.65 : 0.85);
+  let scale = Math.min(window.devicePixelRatio || 1, 1.35) * (innerWidth < 700 ? 0.85 : 1.0);
   const resize = () => {
     const w = Math.max(2, Math.round(canvas.clientWidth * scale));
     const h = Math.max(2, Math.round(canvas.clientHeight * scale));
@@ -274,8 +274,8 @@ void main(){
     draw(now);
     // adaptive quality: drop render resolution on slow devices
     const dt = now - last; last = now; frames++;
-    if (frames > 20) { slow += dt > 30 ? 1 : -1; slow = Math.max(slow, 0); }
-    if (slow > 40 && scale > 0.5) { scale *= 0.8; slow = 0; }
+    if (frames > 20) { slow += dt > 48 ? 1 : -1; slow = Math.max(slow, 0); }
+    if (slow > 40 && scale > 0.75) { scale = Math.max(0.75, scale * 0.9); slow = 0; }
   };
   requestAnimationFrame(frame);
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); canvas.classList.remove("is-live"); });
