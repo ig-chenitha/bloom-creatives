@@ -1229,15 +1229,15 @@ body.wp-lightbox-open{overflow:hidden}
 }
 
 
-/* Mobile homepage headline: three large, balanced lines. */
-.mobile-heading-break{display:none}
-@media(max-width:520px){
-  .mobile-heading-break{display:block}
-  .desktop-heading-break{display:none}
-  .hero h1{
-    font-size:clamp(58px,16vw,76px)!important;
-    line-height:.98!important;
-    letter-spacing:-.07em!important;
+
+/* Mobile homepage headline: two larger lines. */
+@media (max-width: 520px) {
+  .hero h1 {
+    font-size: clamp(52px, 14.2vw, 68px) !important;
+    line-height: 1 !important;
+    letter-spacing: -0.075em !important;
   }
-  .hero h1 em{display:block!important}
+  .hero h1 em {
+    display: inline !important;
+  }
 }
