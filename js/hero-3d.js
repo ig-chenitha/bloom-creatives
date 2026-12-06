@@ -13,9 +13,9 @@ if (host && canvas) {
     camera.position.set(0, 0.25, 6.2);
 
     renderer = new THREE.WebGLRenderer({
-      canvas, antialias: !isMobile, alpha: true, powerPreference: 'high-performance'
+      canvas, antialias: true, alpha: true, powerPreference: 'high-performance'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     renderer.setSize(host.clientWidth, host.clientHeight, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
