@@ -1885,3 +1885,24 @@ h1, h2, h3, h4, h5, h6 {
     gap:16px;
   }
 }
+
+
+/* Pricing mobile rendering: avoid staggered reveal and expensive card blur. */
+@media(max-width:760px){
+  .pricing-page main section.bloom-reveal,
+  .pricing-page main section.bloom-reveal.is-revealed{
+    opacity:1;
+    transform:none;
+    transition:none;
+    will-change:auto;
+  }
+  .pricing-page .pricing-card{
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    will-change:auto;
+  }
+  .pricing-page .pricing-custom{
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
