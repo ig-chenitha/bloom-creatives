@@ -8,11 +8,11 @@
 
   const image = new Image();
   image.decoding = "async";
-  image.src = "assets/bloom-logo.svg";
+  image.src = "assets/Bloom%20White%20Symbol%20Removebg.png";
 
   const offscreen = document.createElement("canvas");
-  offscreen.width = 2048;
-  offscreen.height = 323;
+  offscreen.width = 1024;
+  offscreen.height = 1024;
   const offCtx = offscreen.getContext("2d", { willReadFrequently: true });
 
   let edgePoints = [];
@@ -20,8 +20,8 @@
   let last = 0;
   let elapsed = 0;
   let sparks = [];
-  let width = 2048;
-  let height = 323;
+  let width = 1024;
+  let height = 1024;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const resize = () => {
@@ -60,19 +60,19 @@
     const h = canvas.clientHeight;
     ctx.clearRect(0, 0, w, h);
     ctx.save();
-    ctx.scale(w / 2048, h / 323);
+    ctx.scale(w / 1024, h / 1024);
 
     ctx.shadowColor = "rgba(173,109,255,.95)";
     ctx.shadowBlur = 16;
     ctx.globalAlpha = 0.98;
     ctx.drawImage(offscreen, 0, 0);
     ctx.globalCompositeOperation = "source-in";
-    const fill = ctx.createLinearGradient(0, 0, 0, 323);
+    const fill = ctx.createLinearGradient(0, 0, 0, 1024);
     fill.addColorStop(0, "#f4eaff");
     fill.addColorStop(.48, "#c99aff");
     fill.addColorStop(1, "#8f4dff");
     ctx.fillStyle = fill;
-    ctx.fillRect(0, 0, 2048, 323);
+    ctx.fillRect(0, 0, 1024, 1024);
     ctx.globalCompositeOperation = "source-over";
     ctx.shadowBlur = 0;
 
@@ -106,14 +106,14 @@
         ctx.fill();
       }
 
-      const sweepX = (time * 185) % 2300 - 120;
+      const sweepX = (time * 125) % 1250 - 100;
       ctx.globalCompositeOperation = "screen";
       const beam = ctx.createLinearGradient(sweepX - 100, 0, sweepX + 100, 0);
       beam.addColorStop(0, "rgba(255,255,255,0)");
       beam.addColorStop(.5, "rgba(255,255,255,.52)");
       beam.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = beam;
-      ctx.fillRect(0, 0, 2048, 323);
+      ctx.fillRect(0, 0, 1024, 1024);
     }
     ctx.restore();
   };
