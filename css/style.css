@@ -2066,55 +2066,16 @@ h1, h2, h3, h4, h5, h6 {
   position:relative;
   display:block;
   width:100%;
-  height:auto;
+  aspect-ratio:2048 / 323;
   opacity:0;
   transform:translateY(10px);
   animation:bloomLoaderLogo .85s cubic-bezier(.2,.7,.2,1) .12s forwards;
 }
-.bloom-loader-logo img{
+.electric-logo-canvas{
   display:block;
   width:100%;
-  height:auto;
-  max-height:130px;
-  object-fit:contain;
-}
-.metallic-paint-surface{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:
-    linear-gradient(112deg,
-      #34363a 0%,
-      #f8fafc 13%,
-      #777d85 22%,
-      #ffffff 31%,
-      #42464d 42%,
-      #dfe3e8 51%,
-      #686e76 61%,
-      #ffffff 72%,
-      #8c929a 83%,
-      #f7f8fa 92%,
-      #3c4148 100%);
-  background-size:240% 100%;
-  background-position:100% 50%;
-  -webkit-mask-image:url("../assets/bloom-logo.svg");
-  mask-image:url("../assets/bloom-logo.svg");
-  -webkit-mask-repeat:no-repeat;
-  mask-repeat:no-repeat;
-  -webkit-mask-position:center;
-  mask-position:center;
-  -webkit-mask-size:100% 100%;
-  mask-size:100% 100%;
-  filter:drop-shadow(0 0 9px rgba(225,232,242,.22));
-  animation:bloomMetallicFlow 3.2s cubic-bezier(.45,0,.55,1) infinite;
-}
-.metallic-paint-surface::after{
-  content:"";
-  position:absolute;
-  inset:-30% -15%;
-  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.78) 48%,rgba(255,255,255,.08) 53%,transparent 62%);
-  transform:translateX(-115%);
-  animation:bloomMetallicShine 2.8s ease-in-out infinite;
+  height:100%;
+  overflow:visible;
 }
 .bloom-loader-caption{
   margin-top:25px;
@@ -2145,14 +2106,6 @@ h1, h2, h3, h4, h5, h6 {
 @keyframes bloomLoaderLogo{
   to{opacity:1;transform:translateY(0)}
 }
-@keyframes bloomMetallicFlow{
-  0%,100%{background-position:100% 50%;filter:drop-shadow(0 0 7px rgba(225,232,242,.16))}
-  50%{background-position:0% 50%;filter:drop-shadow(0 0 13px rgba(225,232,242,.32))}
-}
-@keyframes bloomMetallicShine{
-  0%,18%{transform:translateX(-115%)}
-  72%,100%{transform:translateX(115%)}
-}
 @keyframes bloomLoaderCaption{
   to{opacity:1}
 }
@@ -2162,10 +2115,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 @media(max-width:600px){
   .bloom-loader-inner{width:min(82vw,360px)}
-  .bloom-loader-logo img{max-height:100px}
   .bloom-loader-caption{font-size:8px;letter-spacing:.23em}
 }
 @media(prefers-reduced-motion:reduce){
-  .bloom-loader,.bloom-loader-logo,.metallic-paint-surface,.metallic-paint-surface::after,.bloom-loader-caption,.bloom-loader-track span{animation:none;transition:none}
+  .bloom-loader,.bloom-loader-logo,.bloom-loader-caption,.bloom-loader-track span{animation:none;transition:none}
   .bloom-loader-logo,.bloom-loader-caption{opacity:1;transform:none}
 }
