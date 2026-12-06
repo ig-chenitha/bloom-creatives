@@ -7,14 +7,7 @@ if (host && canvas) {
   let renderer, frame = 0, visible = true;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
-  let isScrolling = false, scrollTimer = 0, lastRender = 0;
-  if (isMobile) {
-    window.addEventListener('scroll', () => {
-      isScrolling = true;
-      clearTimeout(scrollTimer);
-      scrollTimer = window.setTimeout(() => { isScrolling = false; }, 180);
-    }, { passive: true });
-  }
+  let lastRender = 0;
   try {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
@@ -150,8 +143,7 @@ if (host && canvas) {
       }
       frame = requestAnimationFrame(animate);
       // The hero sculpture is the heaviest part of the phone homepage.
-      // Pause rendering during touch scrolling; allow up to 120 FPS on capable mobile displays.
-      if (isMobile && isScrolling) return;
+      // Keep the 3D animation running while the page scrolls.
       const minFrameTime = isMobile ? 1000 / 120 : 1000 / 60;
       if (now - lastRender < minFrameTime) return;
       lastRender = now;
