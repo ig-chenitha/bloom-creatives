@@ -933,3 +933,95 @@ body.wp-lightbox-open{overflow:hidden}
   .hero-copy>p{max-width:100%;font-size:15px;line-height:1.7}
   .hero-actions{max-width:360px;margin-left:auto;margin-right:auto}
 }
+
+
+/* Final mobile hero cleanup: no separate copy panel or oversized empty gap */
+@media(max-width:900px){
+  .hero-stage{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start!important;
+    min-height:0!important;
+    padding:clamp(38px,6vh,58px) 20px 34px!important;
+    overflow:hidden;
+  }
+  .hero-copy{
+    position:relative;
+    order:1;
+    inset:auto;
+    transform:none;
+    width:100%;
+    max-width:100%;
+    margin:0 auto;
+    padding:0!important;
+    background:transparent!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    text-align:center;
+  }
+  .hero-copy .eyebrow{display:none}
+  .hero h1{
+    margin:0 auto 20px!important;
+    width:100%;
+    max-width:760px;
+    text-align:center;
+  }
+  .hero-copy>p{
+    max-width:620px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .hero-actions{
+    width:100%;
+    max-width:420px;
+    margin:26px auto 0!important;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+  }
+  .hero-actions .primary-btn,.hero-actions .text-link{
+    width:100%;
+    min-height:58px;
+    margin:0;
+    justify-content:space-between;
+  }
+  .hero-social{
+    position:relative;
+    inset:auto;
+    order:2;
+    display:flex;
+    flex-direction:row;
+    justify-content:center;
+    align-items:center;
+    gap:14px;
+    width:100%;
+    margin:28px auto 0;
+    padding:0;
+  }
+  .hero-bottom-note{display:none}
+}
+@media(max-width:520px){
+  .hero{margin:88px auto 10px!important}
+  .hero-stage{
+    min-height:0!important;
+    padding:42px 20px 34px!important;
+    background:linear-gradient(180deg,
+      var(--violet) 0%,
+      rgba(79,55,171,.82) 22%,
+      rgba(43,30,86,.62) 48%,
+      rgba(18,13,34,.9) 78%,
+      #090711 100%)!important;
+  }
+  .hero h1{
+    font-size:clamp(48px,11.8vw,66px)!important;
+    line-height:.98!important;
+    letter-spacing:-.065em!important;
+  }
+  .hero-copy>p{font-size:15px!important;line-height:1.7!important}
+  .hero-actions{max-width:100%;margin-top:24px!important}
+  .hero-actions .primary-btn,.hero-actions .text-link{min-height:58px}
+  .hero-social{margin-top:24px}
+}
