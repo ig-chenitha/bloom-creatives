@@ -1132,3 +1132,16 @@ body.wp-lightbox-open{overflow:hidden}
 @media (max-width: 520px) {
   .hero-3d { width: min(72vw, 310px) !important; opacity: .9 !important; }
 }
+
+
+/* Homepage hero typography refinement — match shared page body sizing. */
+@media (min-width: 901px) {
+  .hero h1 {
+    font-size: clamp(72px, 7.2vw, 116px) !important;
+    line-height: .96 !important;
+  }
+  .hero-copy > p {
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+  }
+}
