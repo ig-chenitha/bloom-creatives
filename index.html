@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#7457ff">
   <meta name="description" content="Explore BLOOM CREATIVES by Chenitha Kodithuwakku — graphic design, poster design, brand identity, social media visuals and creative web design.">
   <title>BLOOM CREATIVES | Graphic Designer & Visual Design Portfolio</title>
   <link rel="icon" type="image/png" href="assets/favicon.png?v=20261114">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" href="assets/posters/Billie%20Eilish%2004.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css">
 
   <link rel="canonical" href="https://bloom-creatives.pages.dev/">
@@ -52,7 +52,7 @@
   
   <header class="site-header">
     <div class="nav-shell">
-      <a class="brand" href="#home" aria-label="BLOOM CREATIVES home"><img src="assets/bloom-logo.svg" alt="BLOOM CREATIVES" fetchpriority="high" decoding="async"></a>
+      <a class="brand" href="#home" aria-label="BLOOM CREATIVES home"><img src="assets/bloom-logo.svg" alt="BLOOM CREATIVES" decoding="async"></a>
       <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
       <nav class="navlinks" id="primary-navigation" aria-label="Main navigation">
         <a class="active" href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="pages/gallery.html">Gallery</a><a href="pages/feedback.html">Feedback</a><a href="pages/contact.html">Contact</a>
@@ -128,9 +128,9 @@
       <div class="wp-marquee" aria-label="Selected BLOOM CREATIVES poster collection">
         <div class="wp-marquee-track">
           <div class="wp-track">
-        <article class="wp-card"><figure><img src="assets/posters/Billie%20Eilish%2004.webp" alt="Billie Eilish design" width="1080" height="1350" loading="eager" fetchpriority="high" decoding="async"></figure><div class="wp-meta"><span>01 / MUSIC POSTER</span></div><h3>Billie Eilish Music-Inspired Design</h3></article>
+        <article class="wp-card"><figure><img src="assets/posters/Billie%20Eilish%2004.webp" alt="Billie Eilish design" width="1080" height="1350" loading="lazy" decoding="async"></figure><div class="wp-meta"><span>01 / MUSIC POSTER</span></div><h3>Billie Eilish Music-Inspired Design</h3></article>
         <article class="wp-card"><figure><img src="assets/posters/Centrak%20Cee%2001.webp" alt="Central Cee design" width="1080" height="1350" loading="eager" fetchpriority="high" decoding="async"></figure><div class="wp-meta"><span>02 / MUSIC POSTER</span></div><h3>Central Cee Music-Inspired Design</h3></article>
-        <article class="wp-card"><figure><img src="assets/posters/Coffee%20Poster.webp" alt="Oreo Shake design" width="1200" height="1600" loading="lazy" fetchpriority="high" decoding="async"></figure><div class="wp-meta"><span>03 / ADVERTISING POSTER</span></div><h3>Oreo Shake Promotion</h3></article>
+        <article class="wp-card"><figure><img src="assets/posters/Coffee%20Poster.webp" alt="Oreo Shake design" width="1200" height="1600" loading="lazy" fetchpriority="low" decoding="async"></figure><div class="wp-meta"><span>03 / ADVERTISING POSTER</span></div><h3>Oreo Shake Promotion</h3></article>
         <article class="wp-card"><figure><img src="assets/posters/The%20Weeknd%20Design%2003.webp" alt="The Weeknd design" width="1080" height="1350" loading="lazy" fetchpriority="high" decoding="async"></figure><div class="wp-meta"><span>04 / MUSIC POSTER</span></div><h3>The Weeknd Music-Inspired Design</h3></article>
         <article class="wp-card"><figure><img src="assets/posters/Magican%20Poster%2007.webp" alt="Magic Show design" width="1080" height="1350" loading="lazy" decoding="async"></figure><div class="wp-meta"><span>05 / EVENT PROMOTION</span></div><h3>Magic Show</h3></article>
         <article class="wp-card"><figure><img src="assets/posters/Main%20Poster%2004.webp" alt="Halloween Party design" width="1080" height="1350" loading="lazy" decoding="async"></figure><div class="wp-meta"><span>06 / EVENT PROMOTION</span></div><h3>Halloween Party</h3></article>
@@ -202,7 +202,7 @@
     </section>
   </main>
   <footer class="section-wrap"><div class="footer-mega" aria-hidden="true">BLOOM<span>.</span></div><a class="footer-brand" href="#home" aria-label="BLOOM home"><img src="assets/bloom-logo.svg" alt="BLOOM"></a><span>© <span id="year"></span> BLOOM CREATIVES | INDEPENDENT CREATIVE DESIGNER</span><a href="#home">BACK TO TOP ↑</a></footer>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  
   <script>
     (() => {
       const section = document.querySelector(".bloom-impact");
