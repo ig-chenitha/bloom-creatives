@@ -148,7 +148,7 @@ if (host && canvas) {
       if (now - lastRender < minFrameTime) return;
       lastRender = now;
       const t = clock.getElapsedTime();
-      sculpture.rotation.y += .0045;
+      sculpture.rotation.y += .0065;
       sculpture.rotation.x = .35 + Math.sin(t * .45) * .12;
       violet.position.x = Math.cos(t * .6) * 4.2;
       violet.position.y = Math.sin(t * .5) * 3;
