@@ -2088,3 +2088,22 @@ h1, h2, h3, h4, h5, h6 {
     max-width: none !important;
   }
 }
+
+/* Mobile CTA panel: slightly narrower and centered; preserve its existing styling. */
+@media (max-width: 700px) {
+  .cta-band.section-wrap {
+    width: calc(100% - 36px) !important;
+    max-width: 620px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .cta-band .cta-row,
+  .cta-band .cta-row p {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
