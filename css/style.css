@@ -2037,3 +2037,26 @@ h1, h2, h3, h4, h5, h6 {
   }
   .individual-price-row strong small{font-size:9px}
 }
+
+/* Mobile selected-work cards: prevent touch-hover transforms from making
+   neighbouring posters visually collide. Keep the existing palette and style. */
+@media (max-width: 700px) {
+  .wp-marquee .wp-track {
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .wp-marquee .wp-card {
+    flex: 0 0 min(78vw, 340px);
+    width: auto;
+    min-width: 0;
+    position: relative;
+    isolation: isolate;
+  }
+  .wp-marquee .wp-card figure,
+  .wp-marquee .wp-card:hover figure {
+    transform: none;
+  }
+  .wp-marquee .wp-card:hover img {
+    transform: none;
+  }
+}
