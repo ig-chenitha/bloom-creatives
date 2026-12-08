@@ -261,35 +261,16 @@
       }
       overlay.prepend(snow);
 
-      const showLoader = () => {
-        const loader = document.createElement("div");
-        loader.className = "bloom-entry-loader";
-        loader.setAttribute("role", "status");
-        loader.setAttribute("aria-label", "Loading BLOOM CREATIVES");
-        loader.innerHTML = '<div class="bloom-entry-loader-inner"><span class="bloom-loader-orbit"></span><img src="assets/Bloom%20White%20Symbol%20Removebg.png" alt=""><p>BLOOM CREATIVES</p><span class="bloom-loader-caption">A CREATIVE EXPERIENCE IS LOADING</span><div class="bloom-loader-progress"><i></i></div></div>';
-        document.body.appendChild(loader);
-        root.classList.add("bloom-entry-loading");
-        // Keep the loader on screen long enough for its full animation to be seen.
-        window.setTimeout(() => {
-          loader.classList.add("is-leaving");
-          window.setTimeout(() => {
-            root.classList.remove("bloom-entry-loading");
-            loader.remove();
-            root.classList.add("bloom-entry-revealed");
-          }, 850);
-        }, 3400);
-      };
-
       const closeAnnouncement = () => {
         if (ok.disabled) return;
         ok.disabled = true;
-        ok.classList.add("is-loading");
         root.classList.add("mobile-announcement-releasing");
-        // Finish the message's blur/fade-out first, then begin the separate site loader.
+        // Let the glass message blur away, then reveal the website directly.
         window.setTimeout(() => {
           overlay.setAttribute("aria-hidden", "true");
           root.classList.remove("mobile-announcement-active", "mobile-announcement-releasing");
-          showLoader();
+          overlay.remove();
+          root.classList.add("bloom-entry-revealed");
         }, 900);
       };
 
