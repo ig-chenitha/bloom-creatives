@@ -2248,7 +2248,7 @@ h1, h2, h3, h4, h5, h6 {
   }
   .gallery-page .drive-gallery-action .primary-btn {
     display: inline-flex !important;
-    width: min(100%, 440px) !important;
+    width: min(100%, 390px) !important;
     min-width: 0 !important;
     min-height: 58px !important;
     margin: 0 !important;
