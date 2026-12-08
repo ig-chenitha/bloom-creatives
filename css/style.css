@@ -2276,3 +2276,297 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--violet-deep) !important;
   }
 }
+
+/* ==========================================================================
+   RESPONSIVE FOUNDATION — fluid sizing across different device widths
+   This layer adapts spacing and wrapping without changing the visual identity.
+   ========================================================================== */
+
+/* Let grid/flex children shrink naturally instead of forcing horizontal scroll. */
+main,
+main > *,
+.section-wrap,
+.section-wrap > *,
+.hero-stage,
+.hero-copy,
+.section-heading,
+.gallery-collection-head,
+.designer-focus-heading,
+.bloom-impact-heading,
+.cta-row,
+.contact-layout,
+.feedback-layout,
+.designer-heading,
+.designer-story,
+.pricing-custom {
+  min-width: 0;
+}
+
+.section-wrap {
+  padding-top: clamp(38px, 6vw, 104px);
+  padding-bottom: clamp(38px, 6vw, 104px);
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+p,
+h1,
+h2,
+h3,
+a,
+button,
+label,
+span {
+  overflow-wrap: break-word;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Medium screens: ease the navigation and multi-column sections into
+   narrower proportions before they reach the phone layout. */
+@media (max-width: 1100px) {
+  .site-header {
+    padding-inline: clamp(12px, 2.5vw, 24px);
+  }
+
+  .nav-shell {
+    gap: clamp(8px, 1.5vw, 18px);
+    padding-left: clamp(14px, 2vw, 24px);
+  }
+
+  .navlinks a {
+    padding-inline: clamp(8px, 1.1vw, 13px);
+  }
+
+  .section-heading,
+  .gallery-collection-head,
+  .designer-focus-heading,
+  .bloom-impact-heading {
+    gap: clamp(20px, 3vw, 42px);
+  }
+
+  .bloom-about-intro {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(24px, 4vw, 64px);
+  }
+
+  .process-grid,
+  .designer-skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet and smaller laptops: stack paired content when columns become tight. */
+@media (max-width: 900px) {
+  .section-heading,
+  .gallery-collection-head,
+  .designer-focus-heading,
+  .bloom-impact-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .section-heading > *,
+  .gallery-collection-head > *,
+  .designer-focus-heading > *,
+  .bloom-impact-heading > * {
+    max-width: 100%;
+  }
+
+  .bloom-about-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bloom-about-mark {
+    width: min(68%, 360px);
+  }
+
+  .pricing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pricing-custom {
+    flex-wrap: wrap;
+  }
+
+  .contact-layout,
+  .feedback-layout,
+  .designer-story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones: use viewport-based gutters and let content determine section height. */
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 88px;
+  }
+
+  .section-wrap {
+    width: calc(100% - clamp(16px, 4vw, 28px));
+    padding: clamp(30px, 7vw, 48px) clamp(16px, 4.5vw, 24px);
+    border-radius: clamp(22px, 5vw, 32px);
+  }
+
+  .hero {
+    width: calc(100% - clamp(16px, 4vw, 28px));
+  }
+
+  .section-heading,
+  .gallery-collection-head,
+  .designer-focus-heading,
+  .bloom-impact-heading {
+    margin-bottom: clamp(26px, 6vw, 42px);
+  }
+
+  .body-copy,
+  .designer-focus-heading > p,
+  .gallery-intro,
+  .designer-lead,
+  .contact-page-intro {
+    font-size: clamp(14px, 3.6vw, 16px);
+  }
+
+  .process-grid,
+  .designer-skills,
+  .pricing-terms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pricing-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pricing-custom {
+    gap: 18px;
+    padding: clamp(18px, 4vw, 24px);
+  }
+
+  .pricing-custom-link {
+    max-width: 100%;
+  }
+
+  .individual-price-row {
+    min-width: 0;
+  }
+
+  .contact-form,
+  .feedback-form {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .contact-field input,
+  .contact-field select,
+  .contact-field textarea,
+  .feedback-field input,
+  .feedback-field textarea {
+    width: 100%;
+  }
+
+  .footer-mega {
+    max-width: 100%;
+    font-size: clamp(54px, 17vw, 150px);
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Narrow phones: prevent headings, controls and price rows from overflowing. */
+@media (max-width: 480px) {
+  .section-wrap {
+    width: calc(100% - 16px);
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hero {
+    width: calc(100% - 16px);
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-actions > a,
+  .cta-row > a {
+    max-width: 100%;
+  }
+
+  .individual-price-row {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 8px 10px;
+  }
+
+  .individual-price-row strong {
+    grid-column: 2;
+    white-space: normal;
+  }
+
+  .pricing-page .individual-price-row {
+    padding-inline: 4px;
+  }
+
+  .contact-form-bottom,
+  .feedback-form-foot {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-send,
+  .feedback-submit {
+    max-width: 100%;
+  }
+
+  .section-index {
+    gap: 9px;
+    font-size: 11px;
+  }
+}
+
+/* Very narrow devices: preserve readable text and comfortable tap targets. */
+@media (max-width: 360px) {
+  body {
+    font-size: 15px;
+  }
+
+  .section-wrap {
+    padding-inline: 14px;
+  }
+
+  .hero-copy {
+    max-width: calc(100% - 28px);
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 13vw, 58px);
+  }
+
+  .primary-btn,
+  .contact-send,
+  .feedback-submit {
+    min-height: 46px;
+  }
+
+  .individual-price-name {
+    font-size: 18px;
+  }
+}
+
+/* Respect the device's motion preference while keeping the design intact. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
