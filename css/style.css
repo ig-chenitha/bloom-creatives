@@ -576,14 +576,15 @@ main{animation:bloomPageLoad .7s var(--ease) both}
 /* Google Drive collection button in the gallery introduction */
 .drive-gallery-action{
   display:flex;
-  justify-content:flex-start;
-  margin-top:clamp(24px,4vw,42px);
+  justify-content:center;
+  margin-top:clamp(28px,4.5vw,48px);
 }
 .drive-gallery-action .primary-btn{
   min-width:230px;
   justify-content:center;
 }
 @media(max-width:700px){
+  .drive-gallery-action{margin-top:30px}
   .drive-gallery-action .primary-btn{width:auto}
 }
 
