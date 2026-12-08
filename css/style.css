@@ -2730,7 +2730,8 @@ canvas {
 }
 
 
-/* All-device liquid-glass announcement overlay */
+@media (max-width:760px) {
+/* Mobile-only liquid-glass announcement overlay */
 .mobile-announcement-overlay { display:flex; }
 
  html.mobile-announcement-active,html.mobile-announcement-active body {overflow:hidden!important;height:100%;overscroll-behavior:none}
@@ -2768,7 +2769,11 @@ canvas {
 @media (prefers-reduced-motion:reduce) {.mobile-announcement-card{animation:none}html.mobile-announcement-releasing .mobile-announcement-card{animation:none;opacity:0}html.mobile-announcement-releasing body>*:not(.mobile-announcement-overlay){animation:none;opacity:1;transform:none}}
 
 
-/* BLOOM entry sequence: snowfall and message release on every device. */
+
+}
+
+@media (max-width:760px) {
+/* Mobile-only snowfall entry sequence. */
 
   .mobile-announcement-overlay { overflow:hidden; isolation:isolate; }
   .announcement-snow { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
@@ -2784,6 +2789,8 @@ canvas {
   10% { opacity:.85; }
   90% { opacity:.7; }
   100% { transform:translate3d(var(--drift),110vh,0); opacity:0; }
+}
+
 }
 .bloom-entry-loader {
   position:fixed; inset:0; z-index:100001; display:grid; place-items:center;
@@ -2811,10 +2818,12 @@ html.bloom-entry-revealed body > *:not(.mobile-announcement-overlay) { animation
 }
 
 
-/* After the welcome message, reveal the homepage on every screen size. */
-html.bloom-entry-revealed .hero {
-  animation:bloomHeroFocus 2.4s cubic-bezier(.18,.72,.22,1) both;
-  will-change:filter,opacity,transform;
+/* Keep the extended hero focus reveal on mobile only. */
+@media (max-width:760px) {
+  html.bloom-entry-revealed .hero {
+    animation:bloomHeroFocus 2.4s cubic-bezier(.18,.72,.22,1) both;
+    will-change:filter,opacity,transform;
+  }
 }
 @keyframes bloomHeroFocus {
   0% { opacity:.45; filter:blur(20px); transform:translateY(14px) scale(.985); }
