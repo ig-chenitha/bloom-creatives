@@ -2260,5 +2260,19 @@ h1, h2, h3, h4, h5, h6 {
     background: #fff !important;
     color: var(--ink) !important;
     border-radius: 999px !important;
+    transition: background .25s, color .25s, transform .25s ease, box-shadow .25s ease !important;
+  }
+  .gallery-page .drive-gallery-action .primary-btn:hover,
+  .gallery-page .drive-gallery-action .primary-btn:focus-visible,
+  .gallery-page .drive-gallery-action .primary-btn:active {
+    background: var(--violet) !important;
+    color: #fff !important;
+    box-shadow: 0 16px 34px rgba(67,38,201,.4) !important;
+  }
+  .gallery-page .drive-gallery-action .primary-btn:hover span,
+  .gallery-page .drive-gallery-action .primary-btn:focus-visible span,
+  .gallery-page .drive-gallery-action .primary-btn:active span {
+    background: #fff !important;
+    color: var(--violet-deep) !important;
   }
 }
