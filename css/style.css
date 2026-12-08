@@ -2730,9 +2730,9 @@ canvas {
 }
 
 
-/* Mobile-only liquid-glass announcement overlay */
-.mobile-announcement-overlay { display:none; }
-@media (max-width:760px) {
+/* All-device liquid-glass announcement overlay */
+.mobile-announcement-overlay { display:flex; }
+
  html.mobile-announcement-active,html.mobile-announcement-active body {overflow:hidden!important;height:100%;overscroll-behavior:none}
  html.mobile-announcement-active body>*:not(.mobile-announcement-overlay) {filter:blur(8px);pointer-events:none;user-select:none;transition:filter .7s ease,opacity .7s ease,transform .7s ease}
  html.mobile-announcement-active .mobile-announcement-overlay {position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(5,5,9,.34);-webkit-backdrop-filter:blur(14px) saturate(135%);backdrop-filter:blur(14px) saturate(135%);opacity:1;transition:opacity .7s ease,backdrop-filter .7s ease}
@@ -2754,7 +2754,6 @@ canvas {
    opacity:0;pointer-events:none;backdrop-filter:blur(0);
  }
  html.mobile-announcement-releasing body>*:not(.mobile-announcement-overlay) {filter:blur(0);transform:translateY(8px);opacity:0;animation:bloomSiteReveal 1.05s cubic-bezier(.2,.75,.25,1) forwards}
-}
 @keyframes bloomNoticeIn {
   0% {opacity:0;filter:blur(12px);transform:translateY(20px) scale(.94)}
   70% {opacity:1;filter:blur(0);transform:translateY(-2px) scale(1.01)}
@@ -2769,8 +2768,8 @@ canvas {
 @media (prefers-reduced-motion:reduce) {.mobile-announcement-card{animation:none}html.mobile-announcement-releasing .mobile-announcement-card{animation:none;opacity:0}html.mobile-announcement-releasing body>*:not(.mobile-announcement-overlay){animation:none;opacity:1;transform:none}}
 
 
-/* BLOOM entry sequence: snowfall, message release, then a deliberate loader. */
-@media (max-width:760px) {
+/* BLOOM entry sequence: snowfall and message release on every device. */
+
   .mobile-announcement-overlay { overflow:hidden; isolation:isolate; }
   .announcement-snow { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
   .announcement-snow i {
@@ -2780,7 +2779,6 @@ canvas {
     opacity:.75; animation:bloomSnowFall var(--duration) linear var(--delay) infinite;
   }
   .mobile-announcement-card { position:relative; z-index:1; }
-}
 @keyframes bloomSnowFall {
   0% { transform:translate3d(0,-4vh,0); opacity:0; }
   10% { opacity:.85; }
@@ -2813,13 +2811,10 @@ html.bloom-entry-revealed body > *:not(.mobile-announcement-overlay) { animation
 }
 
 
-/* After the welcome message, reveal the homepage directly with a longer
-   soft-focus-to-sharp transition on the hero section. */
-@media (max-width:760px) {
-  html.bloom-entry-revealed .hero {
-    animation:bloomHeroFocus 2.4s cubic-bezier(.18,.72,.22,1) both;
-    will-change:filter,opacity,transform;
-  }
+/* After the welcome message, reveal the homepage on every screen size. */
+html.bloom-entry-revealed .hero {
+  animation:bloomHeroFocus 2.4s cubic-bezier(.18,.72,.22,1) both;
+  will-change:filter,opacity,transform;
 }
 @keyframes bloomHeroFocus {
   0% { opacity:.45; filter:blur(20px); transform:translateY(14px) scale(.985); }
