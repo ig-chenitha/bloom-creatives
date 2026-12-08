@@ -2753,7 +2753,7 @@ canvas {
  html.mobile-announcement-releasing .mobile-announcement-overlay {
    opacity:0;pointer-events:none;backdrop-filter:blur(0);
  }
- html.mobile-announcement-releasing body>*:not(.mobile-announcement-overlay) {filter:blur(0);transform:translateY(8px);opacity:0;animation:bloomSiteReveal .85s cubic-bezier(.2,.75,.25,1) forwards}
+ html.mobile-announcement-releasing body>*:not(.mobile-announcement-overlay) {filter:blur(0);transform:translateY(8px);opacity:0;animation:bloomSiteReveal 1.05s cubic-bezier(.2,.75,.25,1) forwards}
 }
 @keyframes bloomNoticeIn {
   0% {opacity:0;filter:blur(12px);transform:translateY(20px) scale(.94)}
@@ -2810,4 +2810,22 @@ html.bloom-entry-revealed body > *:not(.mobile-announcement-overlay) { animation
   .announcement-snow i,.bloom-loader-orbit,.bloom-entry-loader-inner img,.bloom-loader-progress i { animation:none!important; }
   .bloom-entry-loader { transition-duration:.01ms; }
   html.bloom-entry-revealed body > *:not(.mobile-announcement-overlay) { animation:none; }
+}
+
+
+/* After the welcome message, reveal the homepage directly with a longer
+   soft-focus-to-sharp transition on the hero section. */
+@media (max-width:760px) {
+  html.bloom-entry-revealed .hero {
+    animation:bloomHeroFocus 2.4s cubic-bezier(.18,.72,.22,1) both;
+    will-change:filter,opacity,transform;
+  }
+}
+@keyframes bloomHeroFocus {
+  0% { opacity:.45; filter:blur(20px); transform:translateY(14px) scale(.985); }
+  38% { opacity:.8; filter:blur(11px); transform:translateY(5px) scale(.993); }
+  100% { opacity:1; filter:blur(0); transform:translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html.bloom-entry-revealed .hero { animation:none; filter:none; opacity:1; transform:none; }
 }
