@@ -2127,3 +2127,31 @@ h1, h2, h3, h4, h5, h6 {
     min-width: 0;
   }
 }
+
+
+/* Shared CTA layout: center the heading, button, and supporting copy
+   consistently across Home, Pricing, and Gallery. */
+.cta-band,
+.gallery-end {
+  text-align: center;
+}
+.cta-band > .eyebrow,
+.gallery-end > .eyebrow {
+  justify-content: center;
+}
+.cta-band .cta-row,
+.gallery-end .cta-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+.cta-band .cta-row p,
+.gallery-end .cta-row p {
+  width: 100%;
+  max-width: 520px;
+  margin: 0;
+  text-align: center;
+  line-height: 1.7;
+}
