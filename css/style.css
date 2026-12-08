@@ -2234,3 +2234,25 @@ h1, h2, h3, h4, h5, h6 {
     margin-top: 30px !important;
   }
 }
+
+/* Mobile Gallery hero button — match the centered, wide white pill shown
+   in the reference screenshot, with the violet arrow at the right edge. */
+@media (max-width: 760px) {
+  .gallery-page .drive-gallery-action {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+  .gallery-page .drive-gallery-action .primary-btn {
+    display: inline-flex !important;
+    width: min(100%, 440px) !important;
+    min-width: 0 !important;
+    min-height: 58px !important;
+    margin: 0 auto !important;
+    padding: 10px 10px 10px 32px !important;
+    justify-content: space-between !important;
+    background: #fff !important;
+    color: var(--ink) !important;
+    border-radius: 999px !important;
+  }
+}
