@@ -240,25 +240,65 @@
 
   <script>
     (() => {
+      const root = document.documentElement;
       const overlay = document.getElementById("mobile-announcement");
+      const card = overlay?.querySelector(".mobile-announcement-card");
       const ok = document.getElementById("mobile-announcement-ok");
-      if (!overlay || !ok) return;
+      if (!overlay || !card || !ok) return;
+
+      // A light snowfall stays behind the glass message for the whole time it is visible.
+      const snow = document.createElement("div");
+      snow.className = "announcement-snow";
+      snow.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < 42; i++) {
+        const flake = document.createElement("i");
+        flake.style.setProperty("--x", (Math.random() * 100).toFixed(2) + "%");
+        flake.style.setProperty("--size", (2 + Math.random() * 4).toFixed(1) + "px");
+        flake.style.setProperty("--duration", (5 + Math.random() * 7).toFixed(2) + "s");
+        flake.style.setProperty("--delay", (-Math.random() * 12).toFixed(2) + "s");
+        flake.style.setProperty("--drift", ((Math.random() - .5) * 100).toFixed(0) + "px");
+        snow.appendChild(flake);
+      }
+      overlay.prepend(snow);
+
+      const showLoader = () => {
+        const loader = document.createElement("div");
+        loader.className = "bloom-entry-loader";
+        loader.setAttribute("role", "status");
+        loader.setAttribute("aria-label", "Loading BLOOM CREATIVES");
+        loader.innerHTML = '<div class="bloom-entry-loader-inner"><span class="bloom-loader-orbit"></span><img src="assets/Bloom%20White%20Symbol%20Removebg.png" alt=""><p>BLOOM CREATIVES</p><span class="bloom-loader-caption">A CREATIVE EXPERIENCE IS LOADING</span><div class="bloom-loader-progress"><i></i></div></div>';
+        document.body.appendChild(loader);
+        root.classList.add("bloom-entry-loading");
+        // Keep the loader on screen long enough for its full animation to be seen.
+        window.setTimeout(() => {
+          loader.classList.add("is-leaving");
+          window.setTimeout(() => {
+            root.classList.remove("bloom-entry-loading");
+            loader.remove();
+            root.classList.add("bloom-entry-revealed");
+          }, 850);
+        }, 3400);
+      };
+
       const closeAnnouncement = () => {
         if (ok.disabled) return;
         ok.disabled = true;
         ok.classList.add("is-loading");
-        document.documentElement.classList.add("mobile-announcement-releasing");
+        root.classList.add("mobile-announcement-releasing");
+        // Finish the message's blur/fade-out first, then begin the separate site loader.
         window.setTimeout(() => {
-          document.documentElement.classList.remove("mobile-announcement-active");
           overlay.setAttribute("aria-hidden", "true");
-          document.documentElement.classList.remove("mobile-announcement-releasing");
-        }, 850);
+          root.classList.remove("mobile-announcement-active", "mobile-announcement-releasing");
+          showLoader();
+        }, 900);
       };
+
       ok.addEventListener("click", closeAnnouncement);
-      if (document.documentElement.classList.contains("mobile-announcement-active")) {
+      if (root.classList.contains("mobile-announcement-active")) {
         ok.focus({ preventScroll: true });
       } else {
         overlay.setAttribute("aria-hidden", "true");
+        overlay.remove();
       }
     })();
   </script>
