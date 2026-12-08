@@ -245,9 +245,16 @@
       const ok = document.getElementById("mobile-announcement-ok");
       if (!overlay || !ok) return;
       const closeAnnouncement = () => {
-        document.documentElement.classList.remove("mobile-announcement-active");
-        overlay.setAttribute("aria-hidden", "true");
-        try { sessionStorage.setItem("bloomAnnouncementSeen", "1"); } catch (error) {}
+        if (ok.disabled) return;
+        ok.disabled = true;
+        ok.classList.add("is-loading");
+        document.documentElement.classList.add("mobile-announcement-releasing");
+        window.setTimeout(() => {
+          document.documentElement.classList.remove("mobile-announcement-active");
+          overlay.setAttribute("aria-hidden", "true");
+          document.documentElement.classList.remove("mobile-announcement-releasing");
+          try { sessionStorage.setItem("bloomAnnouncementSeen", "1"); } catch (error) {}
+        }, 850);
       };
       ok.addEventListener("click", closeAnnouncement);
       if (document.documentElement.classList.contains("mobile-announcement-active")) {
