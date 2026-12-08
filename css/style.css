@@ -2166,3 +2166,15 @@ h1, h2, h3, h4, h5, h6 {
     white-space: nowrap;
   }
 }
+
+/* Mobile pricing: reserve a separate row for the featured badge so it
+   never overlaps the package eyebrow text. */
+@media (max-width: 700px) {
+  .pricing-page .pricing-featured .pricing-card-top {
+    padding-top: 34px;
+  }
+  .pricing-page .pricing-featured .pricing-ribbon {
+    top: 16px;
+    right: 20px;
+  }
+}
