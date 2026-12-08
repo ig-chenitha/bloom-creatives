@@ -573,18 +573,41 @@ main{animation:bloomPageLoad .7s var(--ease) both}
 
 
 
-/* Google Drive collection button in the gallery introduction */
+/* Gallery introduction and collection button sit on one balanced row. */
+.gallery-hero-actions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:clamp(32px,6vw,100px);
+  width:100%;
+  margin-top:clamp(24px,3vw,38px);
+}
+.gallery-hero-actions .gallery-intro{
+  flex:0 1 540px;
+  max-width:540px;
+}
 .drive-gallery-action{
   display:flex;
-  justify-content:center;
-  margin-top:clamp(28px,4.5vw,48px);
+  flex:0 0 auto;
+  justify-content:flex-end;
+  margin:0;
 }
 .drive-gallery-action .primary-btn{
   min-width:230px;
   justify-content:center;
 }
-@media(max-width:700px){
-  .drive-gallery-action{margin-top:30px}
+@media(max-width:760px){
+  .gallery-hero-actions{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:22px;
+    margin-top:24px;
+  }
+  .gallery-hero-actions .gallery-intro{max-width:540px}
+  .drive-gallery-action{
+    width:100%;
+    justify-content:flex-end;
+  }
   .drive-gallery-action .primary-btn{width:auto}
 }
 
