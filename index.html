@@ -15,11 +15,7 @@
 </script>
   <script>
     (() => {
-      try {
-        if (window.matchMedia("(max-width: 760px)").matches) {
-          document.documentElement.classList.add("mobile-announcement-active");
-        }
-      } catch (error) {}
+      document.documentElement.classList.add("mobile-announcement-active");
     })();
   </script>
 <link rel="stylesheet" href="css/style.css">
