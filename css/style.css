@@ -2222,6 +2222,9 @@ h1, h2, h3, h4, h5, h6 {
     margin-top: 20px !important;
   }
   .gallery-page .gallery-hero-actions .gallery-intro {
+    flex: 0 1 auto !important;
+    flex-basis: auto !important;
+    min-height: 0 !important;
     margin: 0 !important;
   }
   .gallery-page .drive-gallery-action {
