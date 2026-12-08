@@ -2570,3 +2570,162 @@ textarea {
   }
 }
 
+/* ==========================================================================
+   DEVICE-FLUID LAYOUT REFINEMENTS
+   Keep the existing BLOOM art direction; let spacing and content widths
+   scale smoothly between real device widths instead of relying on one size.
+   ========================================================================== */
+:root {
+  --device-gutter: clamp(8px, 2.8vw, 28px);
+  --device-section-pad: clamp(16px, 5.2vw, 88px);
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+}
+
+body {
+  min-width: 320px;
+}
+
+main,
+section,
+.section-wrap,
+.hero,
+.hero-stage,
+.project-detail-page,
+.contact-layout,
+.feedback-layout,
+.designer-story,
+.pricing-grid,
+.gallery-grid,
+.work-grid {
+  min-width: 0;
+}
+
+img,
+video,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+.section-wrap > *,
+.hero-stage > *,
+.project-detail-page > *,
+.contact-layout > *,
+.feedback-layout > *,
+.designer-story > * {
+  min-width: 0;
+}
+
+/* Compact laptops and landscape tablets: give columns room to breathe. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .section-wrap {
+    width: calc(100% - clamp(24px, 4vw, 40px));
+    padding-left: clamp(24px, 4.2vw, 54px);
+    padding-right: clamp(24px, 4.2vw, 54px);
+  }
+
+  .hero {
+    width: calc(100% - clamp(24px, 4vw, 40px));
+  }
+
+  .section-heading,
+  .gallery-collection-head,
+  .designer-focus-heading,
+  .bloom-impact-heading {
+    gap: clamp(18px, 3vw, 36px);
+  }
+}
+
+/* Phones: scale gutters and text with the actual viewport width. */
+@media (max-width: 760px) {
+  .section-wrap {
+    width: calc(100% - var(--device-gutter));
+    padding-left: clamp(14px, 4.4vw, 24px);
+    padding-right: clamp(14px, 4.4vw, 24px);
+  }
+
+  .hero {
+    width: calc(100% - var(--device-gutter));
+  }
+
+  .section-heading h2,
+  .gallery-collection-head h2,
+  .designer-focus-heading h2,
+  .bloom-impact-heading h2,
+  .bloom-about-copy h2,
+  .designer-story-copy h2,
+  .gallery-end h2,
+  .designer-note h2,
+  .project-detail-bottom h2,
+  .project-section-heading h2,
+  .project-software-section h2,
+  .cta-band h2 {
+    font-size: clamp(32px, 7.8vw, 58px);
+    overflow-wrap: anywhere;
+  }
+
+  .body-copy,
+  .designer-focus-heading > p,
+  .gallery-intro,
+  .designer-lead,
+  .contact-page-intro,
+  .project-detail-description,
+  .project-detail-bottom > p {
+    max-width: 100%;
+  }
+
+  .contact-layout,
+  .feedback-layout,
+  .designer-story,
+  .project-detail-hero,
+  .project-detail-bottom,
+  .project-software-section {
+    min-width: 0;
+  }
+
+  .contact-form,
+  .feedback-form,
+  .pricing-card,
+  .project-detail-copy,
+  .project-detail-image-wrap {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Small phones: stop long labels and form controls from forcing page width. */
+@media (max-width: 380px) {
+  .section-wrap {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .section-index,
+  .eyebrow {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .primary-btn,
+  .dark-btn,
+  .text-link,
+  .nav-cta,
+  .contact-send,
+  .feedback-submit {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  input,
+  select,
+  textarea {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
