@@ -39,7 +39,7 @@
 <a class="nav-cta" href="contact.html">LET'S CONNECT <span>↗</span></a>
 </div></header>
 <main class="project-detail-page section-wrap">
-<a class="project-back-link" href="../index.html#work">← BACK TO SELECTED WORK</a>
+<a class="project-back-link" href="gallery.html">← BACK TO SELECTED WORK</a>
 <section class="project-detail-hero">
 <div class="project-detail-copy"><div class="section-index">SELECTED WORK <span>— PROJECT DETAILS</span></div><p class="eyebrow" id="project-category">CREATIVE PROJECT</p><h1 id="project-title">Ideas made <em>visible.</em></h1><p class="project-detail-description" id="project-description"></p><div class="project-style-wrap"><span class="project-detail-label">STYLE</span><p id="project-style"></p></div><div class="project-tags-wrap"><span class="project-detail-label">TAGS</span><div id="project-tags"></div></div></div>
 <div class="project-detail-image-wrap"><img id="project-image" src="" alt="" loading="eager" decoding="async" fetchpriority="high"></div>
@@ -52,7 +52,7 @@
   <div><p class="eyebrow">TOOLS BEHIND THE WORK</p><h2>Software &amp; <em>tools.</em></h2></div>
   <div class="project-software-items" id="project-software-list"></div>
 </section>
-<div class="project-detail-cta"><a class="text-link" href="../index.html#work">← Explore more work</a><a class="primary-btn" href="contact.html">START A PROJECT <span>↗</span></a></div>
+<div class="project-detail-cta"><a class="text-link" href="gallery.html">← Explore more work</a><a class="primary-btn" href="contact.html">START A PROJECT <span>↗</span></a></div>
 </main>
 <footer class="section-wrap"><div class="footer-mega" aria-hidden="true">BLOOM<span>.</span></div><a class="footer-brand" href="../index.html#home" aria-label="BLOOM home"><img src="../assets/bloom-logo.svg" alt="BLOOM"></a><span>© <span id="year"></span> BLOOM CREATIVES | INDEPENDENT CREATIVE DESIGNER</span><a href="../index.html#home">BACK TO HOME ↑</a></footer>
 <script>
@@ -398,7 +398,7 @@
    ];
  const id=new URLSearchParams(window.location.search).get("project");
  const project=projects.find(item=>item.id===id);
- if(!project){document.querySelector(".project-detail-page").innerHTML='<div class="project-not-found"><p class="eyebrow">PROJECT NOT FOUND</p><h1>This work is not <em>available.</em></h1><a class="primary-btn" href="../index.html#work">BACK TO SELECTED WORK ↗</a></div>';return;}
+ if(!project){document.querySelector(".project-detail-page").innerHTML='<div class="project-not-found"><p class="eyebrow">PROJECT NOT FOUND</p><h1>This work is not <em>available.</em></h1><a class="primary-btn" href="gallery.html">BACK TO SELECTED WORK ↗</a></div>';return;}
  document.title=project.title+" | BLOOM CREATIVES";
  const pageUrl=window.location.origin+window.location.pathname+"?project="+encodeURIComponent(project.id);
  document.querySelector('link[rel="canonical"]')?.setAttribute("href",pageUrl);
