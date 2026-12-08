@@ -2729,113 +2729,26 @@ canvas {
   }
 }
 
-/* Mobile-only important announcement overlay */
-.mobile-announcement-overlay {
-  display: none;
+
+/* Mobile-only liquid-glass announcement overlay */
+.mobile-announcement-overlay { display:none; }
+@media (max-width:760px) {
+ html.mobile-announcement-active,html.mobile-announcement-active body {overflow:hidden!important;height:100%;overscroll-behavior:none}
+ html.mobile-announcement-active body>*:not(.mobile-announcement-overlay) {filter:blur(8px);pointer-events:none;user-select:none;transition:filter .7s ease,opacity .7s ease,transform .7s ease}
+ html.mobile-announcement-active .mobile-announcement-overlay {position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(5,5,9,.34);-webkit-backdrop-filter:blur(14px) saturate(135%);backdrop-filter:blur(14px) saturate(135%);opacity:1;transition:opacity .7s ease,backdrop-filter .7s ease}
+ .mobile-announcement-card {width:min(100%,390px);padding:clamp(28px,8vw,38px) clamp(22px,6vw,30px);border:1px solid rgba(255,255,255,.24);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.055));color:#fff;text-align:center;-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);box-shadow:0 24px 80px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18);animation:bloomNoticeIn .55s cubic-bezier(.2,.8,.2,1) both}
+ .mobile-announcement-kicker {display:block;margin-bottom:18px;color:rgba(255,255,255,.7);font-size:10px;font-weight:600;letter-spacing:.24em}
+ .mobile-announcement-card h2 {margin:0;color:#fff;font-size:clamp(34px,10vw,48px);font-weight:700;line-height:1;letter-spacing:-.045em}
+ .mobile-announcement-card h2 span {color:var(--violet,#7457ff)}
+ .mobile-announcement-lead {margin:16px 0 10px;font-size:clamp(17px,4.8vw,20px);font-weight:600}
+ .mobile-announcement-card #mobile-announcement-copy {max-width:290px;margin:0 auto;color:rgba(255,255,255,.76);font-size:13px;line-height:1.7}
+ .mobile-announcement-ok {display:inline-flex;width:124px;min-height:43px;align-items:center;justify-content:center;gap:14px;margin-top:25px;padding:0 17px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.88);color:#080808;font:inherit;font-size:11px;font-weight:700;letter-spacing:.12em;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .25s ease,color .25s ease,transform .25s ease}
+ .mobile-announcement-ok span {color:var(--violet,#7457ff);font-size:16px}
+ .mobile-announcement-ok:active,.mobile-announcement-ok.is-loading {background:var(--violet,#7457ff);color:#fff;transform:scale(.97)}
+ .mobile-announcement-ok:active span,.mobile-announcement-ok.is-loading span {color:#fff}
+ html.mobile-announcement-releasing .mobile-announcement-overlay {opacity:0;pointer-events:none;backdrop-filter:blur(0)}
+ html.mobile-announcement-releasing body>*:not(.mobile-announcement-overlay) {filter:blur(0);transform:translateY(8px);opacity:0;animation:bloomSiteReveal .85s cubic-bezier(.2,.75,.25,1) forwards}
 }
-@media (max-width: 760px) {
-  html.mobile-announcement-active,
-  html.mobile-announcement-active body {
-    overflow: hidden !important;
-    height: 100%;
-    overscroll-behavior: none;
-  }
-  html.mobile-announcement-active body > *:not(.mobile-announcement-overlay) {
-    filter: blur(7px);
-    pointer-events: none;
-    user-select: none;
-  }
-  html.mobile-announcement-active .mobile-announcement-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 22px;
-    background: rgba(5, 5, 7, .58);
-    -webkit-backdrop-filter: blur(9px);
-    backdrop-filter: blur(9px);
-  }
-  .mobile-announcement-card {
-    width: min(100%, 390px);
-    padding: clamp(28px, 8vw, 38px) clamp(22px, 6vw, 30px);
-    border: 1px solid rgba(255,255,255,.16);
-    border-radius: 24px;
-    background: #080808;
-    color: #fff;
-    text-align: center;
-    box-shadow: 0 24px 80px rgba(0,0,0,.48);
-    animation: bloomNoticeIn .45s cubic-bezier(.2,.8,.2,1) both;
-  }
-  .mobile-announcement-kicker {
-    display: block;
-    margin-bottom: 18px;
-    color: rgba(255,255,255,.62);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: .24em;
-  }
-  .mobile-announcement-card h2 {
-    margin: 0;
-    color: #fff;
-    font-size: clamp(34px, 10vw, 48px);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -.045em;
-  }
-  .mobile-announcement-card h2 span {
-    color: var(--violet, #7457ff);
-  }
-  .mobile-announcement-lead {
-    margin: 16px 0 10px;
-    font-size: clamp(17px, 4.8vw, 20px);
-    font-weight: 600;
-  }
-  .mobile-announcement-card #mobile-announcement-copy {
-    max-width: 290px;
-    margin: 0 auto;
-    color: rgba(255,255,255,.68);
-    font-size: 13px;
-    line-height: 1.7;
-  }
-  .mobile-announcement-ok {
-    display: flex;
-    width: 100%;
-    min-height: 54px;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 26px;
-    padding: 0 20px 0 24px;
-    border: 0;
-    border-radius: 999px;
-    background: #fff;
-    color: #080808;
-    font: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .12em;
-    cursor: pointer;
-    transition: background .25s ease, color .25s ease, transform .25s ease;
-  }
-  .mobile-announcement-ok span {
-    color: var(--violet, #7457ff);
-    font-size: 18px;
-  }
-  .mobile-announcement-ok:active {
-    background: var(--violet, #7457ff);
-    color: #fff;
-    transform: scale(.98);
-  }
-  .mobile-announcement-ok:active span {
-    color: #fff;
-  }
-}
-@keyframes bloomNoticeIn {
-  from { opacity: 0; transform: translateY(14px) scale(.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mobile-announcement-card { animation: none; }
-}
-\n
+@keyframes bloomNoticeIn {from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes bloomSiteReveal {0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce) {.mobile-announcement-card{animation:none}html.mobile-announcement-releasing body>*:not(.mobile-announcement-overlay){animation:none;opacity:1;transform:none}}
