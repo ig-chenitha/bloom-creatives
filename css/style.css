@@ -2757,7 +2757,7 @@ canvas {
  html.mobile-announcement-releasing .mobile-announcement-overlay {
    opacity:0;pointer-events:none;backdrop-filter:blur(0);
  }
- html.mobile-announcement-releasing body>*:not(.mobile-announcement-overlay) {filter:blur(0);transform:translateY(8px);opacity:0;animation:bloomSiteReveal 1.05s cubic-bezier(.2,.75,.25,1) forwards}
+ /* Keep the underlying page in place; only the popup should animate away. */
 @keyframes bloomNoticeIn {
   0% {opacity:0;filter:blur(12px);transform:translateY(20px) scale(.94)}
   70% {opacity:1;filter:blur(0);transform:translateY(-2px) scale(1.01)}
@@ -2768,7 +2768,7 @@ canvas {
   55% {opacity:.55;filter:blur(8px);transform:scale(.97)}
   100% {opacity:0;filter:blur(22px);transform:scale(1.04)}
  }
-@keyframes bloomSiteReveal {0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
+
 @media (prefers-reduced-motion:reduce) {.mobile-announcement-card{animation:none}html.mobile-announcement-releasing .mobile-announcement-card{animation:none;opacity:0}html.mobile-announcement-releasing body>*:not(.mobile-announcement-overlay){animation:none;opacity:1;transform:none}}
 
 
