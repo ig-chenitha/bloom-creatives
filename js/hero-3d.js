@@ -6,6 +6,7 @@ const canvas = host?.querySelector('canvas');
 if (host && canvas) {
   let renderer, frame = 0, visible = true;
   const isMobile = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lastRender = 0;
   try {
     const scene = new THREE.Scene();
@@ -129,7 +130,7 @@ if (host && canvas) {
     observer.observe(host);
     const visibility = new IntersectionObserver(entries => {
       visible = entries[0]?.isIntersecting ?? true;
-      if (visible && !frame) animate();
+      if (visible && !frame && !reduceMotion) animate();
       if (!visible && frame) { cancelAnimationFrame(frame); frame = 0; }
     });
     visibility.observe(host);
@@ -155,7 +156,8 @@ if (host && canvas) {
       renderer.render(scene, camera);
     }
     resize();
-    animate();
+    if (reduceMotion) renderer.render(scene, camera);
+    else animate();
     window.addEventListener('pagehide', () => {
       observer.disconnect(); visibility.disconnect();
       if (frame) cancelAnimationFrame(frame);
