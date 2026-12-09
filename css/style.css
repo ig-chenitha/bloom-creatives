@@ -2846,7 +2846,7 @@ html.bloom-entry-revealed body > *:not(.mobile-announcement-overlay) { animation
     grid-template-columns: 42px minmax(0, 1fr);
     gap: 16px;
     width: min(100% - 28px, 680px);
-    margin: 18px auto 0;
+    margin: 0 auto 18px;
     padding: clamp(20px, 5.5vw, 30px);
     overflow: hidden;
     border: 1px solid rgba(164, 137, 255, .28);
@@ -2922,6 +2922,7 @@ html.bloom-entry-revealed body > *:not(.mobile-announcement-overlay) { animation
     color: #b9a5ff;
     font-size: 14px;
   }
+  .mobile-view-notice + .hero { margin-top: 0 !important; }
 }
 @media (max-width: 380px) {
   .mobile-view-notice {
