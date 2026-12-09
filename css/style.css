@@ -2730,6 +2730,9 @@ canvas {
 }
 
 
+/* Keep the welcome popup hidden outside its mobile breakpoint. */
+.mobile-announcement-overlay { display: none; }
+
 @media (max-width:760px) {
 /* Mobile-only liquid-glass announcement overlay */
 .mobile-announcement-overlay { display:flex; }
