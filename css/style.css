@@ -2943,3 +2943,60 @@ html.bloom-entry-revealed body > *:not(.mobile-announcement-overlay) { animation
   .mobile-view-notice-kicker { font-size: 8px; }
   .mobile-view-notice-foot { font-size: 7px; }
 }
+
+/* Mobile welcome popup: lightweight rendering and clean dismissal. */
+@media (max-width:760px) {
+  .mobile-announcement-overlay {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    overflow:hidden;
+    background:rgba(5,5,9,.84);
+    opacity:0;
+    transition:opacity .28s ease;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+  html.mobile-announcement-active .mobile-announcement-overlay {
+    display:flex;
+    opacity:1;
+  }
+  html.mobile-announcement-active,
+  html.mobile-announcement-active body {
+    overflow:hidden;
+    overscroll-behavior:none;
+  }
+  html.mobile-announcement-active body>*:not(.mobile-announcement-overlay) {
+    filter:none;
+    pointer-events:none;
+    user-select:none;
+    transition:none;
+  }
+  .mobile-announcement-card {
+    position:relative;
+    z-index:1;
+    width:min(100%,390px);
+    padding:30px 24px;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:26px;
+    background:linear-gradient(145deg,#211b39,#0c0a13);
+    color:#fff;
+    text-align:center;
+    box-shadow:0 18px 50px rgba(0,0,0,.32);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    animation:bloomNoticeIn .35s ease both;
+  }
+  .announcement-snow { display:none; }
+  html.mobile-announcement-releasing .mobile-announcement-overlay {
+    opacity:0;
+    pointer-events:none;
+  }
+  html.mobile-announcement-releasing .mobile-announcement-card {
+    animation:none;
+  }
+}
