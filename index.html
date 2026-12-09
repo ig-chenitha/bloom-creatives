@@ -73,22 +73,34 @@
     (() => {
       const overlay = document.getElementById("mobile-announcement");
       const ok = document.getElementById("mobile-announcement-ok");
-      if (!overlay || !ok || !window.matchMedia("(max-width: 760px)").matches) return;
+      if (!overlay || !ok || !window.matchMedia("(max-width: 760px)").matches) {
+        if (overlay) overlay.remove();
+        return;
+      }
+
+      // Show once per browser tab session, even if the page is refreshed.
+      try {
+        if (sessionStorage.getItem("bloom-mobile-tip-dismissed") === "1") {
+          overlay.remove();
+          return;
+        }
+      } catch (_) {}
+
       document.documentElement.classList.add("mobile-announcement-active");
       overlay.setAttribute("aria-hidden", "false");
-      ok.focus({ preventScroll: true });
+
       ok.addEventListener("click", () => {
+        try { sessionStorage.setItem("bloom-mobile-tip-dismissed", "1"); } catch (_) {}
         document.documentElement.classList.add("mobile-announcement-releasing");
         document.documentElement.classList.remove("mobile-announcement-active");
         overlay.setAttribute("aria-hidden", "true");
         window.setTimeout(() => {
           overlay.remove();
           document.documentElement.classList.remove("mobile-announcement-releasing");
-        }, 780);
+        }, 300);
       }, { once: true });
     })();
   </script>
-
 
   <header class="site-header">
     <div class="nav-shell">
