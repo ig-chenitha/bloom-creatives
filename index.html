@@ -52,6 +52,43 @@
   </script>
 </head>
 <body>
+  <div class="mobile-announcement-overlay" id="mobile-announcement" aria-hidden="true">
+    <div class="announcement-snow" aria-hidden="true">
+      <i style="--x:8%;--size:4px;--duration:8s;--delay:-2s;--drift:18px"></i>
+      <i style="--x:22%;--size:3px;--duration:10s;--delay:-5s;--drift:-14px"></i>
+      <i style="--x:39%;--size:5px;--duration:9s;--delay:-1s;--drift:20px"></i>
+      <i style="--x:57%;--size:3px;--duration:11s;--delay:-7s;--drift:-18px"></i>
+      <i style="--x:74%;--size:4px;--duration:8.5s;--delay:-3s;--drift:13px"></i>
+      <i style="--x:91%;--size:3px;--duration:10.5s;--delay:-6s;--drift:-16px"></i>
+    </div>
+    <section class="mobile-announcement-card" role="dialog" aria-modal="true" aria-labelledby="mobile-announcement-title" aria-describedby="mobile-announcement-copy">
+      <span class="mobile-announcement-kicker">A LITTLE VIEWING TIP</span>
+      <h2 id="mobile-announcement-title">See BLOOM in its <span>fullest form.</span></h2>
+      <p class="mobile-announcement-lead">A bigger screen. A fuller experience.</p>
+      <p id="mobile-announcement-copy">For the best experience, we recommend exploring the BLOOM CREATIVES website on a <strong>laptop or tablet</strong>. You’ll enjoy the layouts, visuals and creative details on a larger screen. You can still explore the website on your phone.</p>
+      <button class="mobile-announcement-ok" id="mobile-announcement-ok" type="button">OK <span aria-hidden="true">↗</span></button>
+    </section>
+  </div>
+  <script>
+    (() => {
+      const overlay = document.getElementById("mobile-announcement");
+      const ok = document.getElementById("mobile-announcement-ok");
+      if (!overlay || !ok || !window.matchMedia("(max-width: 760px)").matches) return;
+      document.documentElement.classList.add("mobile-announcement-active");
+      overlay.setAttribute("aria-hidden", "false");
+      ok.focus({ preventScroll: true });
+      ok.addEventListener("click", () => {
+        document.documentElement.classList.add("mobile-announcement-releasing");
+        document.documentElement.classList.remove("mobile-announcement-active");
+        overlay.setAttribute("aria-hidden", "true");
+        window.setTimeout(() => {
+          overlay.remove();
+          document.documentElement.classList.remove("mobile-announcement-releasing");
+        }, 780);
+      }, { once: true });
+    })();
+  </script>
+
 
   <header class="site-header">
     <div class="nav-shell">
@@ -65,15 +102,6 @@
   </header>
 
   <main>
-  <aside class="mobile-view-notice" aria-label="Viewing recommendation">
-    <div class="mobile-view-notice-mark" aria-hidden="true">✦</div>
-    <div class="mobile-view-notice-copy">
-      <span class="mobile-view-notice-kicker">A LITTLE VIEWING TIP</span>
-      <h2>See BLOOM in its <em>fullest form.</em></h2>
-      <p>For the best experience, we recommend exploring the BLOOM CREATIVES website on a <strong>laptop or tablet</strong>. You’ll enjoy the layouts, visuals and creative details on a larger screen.</p>
-      <span class="mobile-view-notice-foot">YOU CAN STILL EXPLORE THE WEBSITE ON YOUR PHONE <span aria-hidden="true">↓</span></span>
-    </div>
-  </aside>
 
     <section class="hero" id="home">
       <div class="hero-stage">
