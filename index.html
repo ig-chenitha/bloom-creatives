@@ -78,19 +78,10 @@
         return;
       }
 
-      // Show once per browser tab session, even if the page is refreshed.
-      try {
-        if (sessionStorage.getItem("bloom-mobile-tip-dismissed") === "1") {
-          overlay.remove();
-          return;
-        }
-      } catch (_) {}
-
       document.documentElement.classList.add("mobile-announcement-active");
       overlay.setAttribute("aria-hidden", "false");
 
       ok.addEventListener("click", () => {
-        try { sessionStorage.setItem("bloom-mobile-tip-dismissed", "1"); } catch (_) {}
         document.documentElement.classList.add("mobile-announcement-releasing");
         document.documentElement.classList.remove("mobile-announcement-active");
         overlay.setAttribute("aria-hidden", "true");
