@@ -3000,3 +3000,21 @@ html.bloom-entry-revealed body > *:not(.mobile-announcement-overlay) { animation
     animation:none;
   }
 }
+
+
+/* Keep the MOST POPULAR badge clear of the Professional plan heading. */
+.pricing-page .pricing-featured .pricing-ribbon{
+  top:-14px;
+  right:24px;
+  z-index:3;
+  padding:7px 13px;
+  background:rgba(116,87,255,.96);
+  border-color:rgba(190,177,255,.58);
+  box-shadow:0 8px 24px rgba(75,48,190,.28);
+}
+@media(max-width:760px){
+  .pricing-page .pricing-featured .pricing-ribbon{
+    top:-12px;
+    right:18px;
+  }
+}
