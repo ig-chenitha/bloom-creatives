@@ -3506,3 +3506,23 @@ a[class*="link"]:focus-visible,.work-filter:focus-visible{
     margin-right:0!important;
   }
 }
+
+
+/* Highest-priority mobile placement for the floating Contact CTA.
+   This outranks the generic anchor-button reset above. */
+@media screen and (max-width:760px){
+  body a.mobile-contact-button,
+  body a.mobile-contact-button:hover,
+  body a.mobile-contact-button:focus,
+  body a.mobile-contact-button:focus-visible,
+  body a.mobile-contact-button:active{
+    position:fixed!important;
+    display:flex!important;
+    left:50%!important;
+    right:auto!important;
+    top:auto!important;
+    bottom:calc(88px + env(safe-area-inset-bottom))!important;
+    transform:translate3d(-50%,0,0)!important;
+    margin:0!important;
+  }
+}
