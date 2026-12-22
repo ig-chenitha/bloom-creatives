@@ -3901,3 +3901,9 @@ img,video,canvas,iframe{max-width:100%}
 @media(max-width:760px){
  .gallery-full-collection-btn{padding:11px 16px;font-size:10px;gap:8px}
 }
+
+
+/* Hide About from the primary navbar on mobile only */
+@media (max-width: 760px) {
+  .site-header .navlinks a.mobile-hide-about { display: none !important; }
+}
