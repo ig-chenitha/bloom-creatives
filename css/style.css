@@ -3581,7 +3581,7 @@ a.pricing-custom-link,a.wp-view-button,a.mobile-contact-button{
 }
 img,video,canvas,iframe{max-width:100%}
 .section-wrap{
-  width:min(100% - clamp(24px,5vw,88px),1560px);
+  width:min(calc(100% - clamp(24px,5vw,88px)),1560px);
   margin-inline:auto;
 }
 @media(min-width:1441px){
