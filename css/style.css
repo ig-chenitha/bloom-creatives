@@ -3748,3 +3748,23 @@ img,video,canvas,iframe{max-width:100%}
     gap: 0 !important;
   }
 }
+
+
+/* Mobile selected-page state: a clear, premium active tab */
+@media (max-width:760px) {
+  .site-header .navlinks a.active,
+  .site-header .navlinks a[aria-current="page"] {
+    color:#fff!important;
+    background:linear-gradient(135deg,rgba(137,104,255,.34),rgba(91,72,190,.24))!important;
+    border:1px solid rgba(177,153,255,.38)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 0 0 1px rgba(129,99,255,.10),0 4px 14px rgba(92,65,210,.22)!important;
+    font-weight:650!important;
+  }
+  .site-header .navlinks a:not(.active):not([aria-current="page"]) {
+    border:1px solid transparent!important;
+  }
+  .site-header .navlinks a.active:active,
+  .site-header .navlinks a[aria-current="page"]:active {
+    transform:scale(.96);
+  }
+}
