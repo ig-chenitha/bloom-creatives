@@ -132,3 +132,20 @@
  .digital-store-access-filters::-webkit-scrollbar,.digital-store-category-filters::-webkit-scrollbar{height:3px}
  .digital-store-access-filters::-webkit-scrollbar-thumb,.digital-store-category-filters::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:99px}
 }
+
+
+/* Uploaded cover preview for the free Fête de Noël event proposal */
+.digital-product-art.free-event-preview{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;padding:0;background:#f4eedc;aspect-ratio:4/3;
+}
+.digital-product-art.free-event-preview img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:top center;
+}
+.digital-product-art.free-event-preview .free-preview-badge{
+  position:absolute;left:12px;bottom:12px;z-index:1;
+  padding:7px 11px;border-radius:999px;
+  color:#fff;background:rgba(10,20,16,.82);
+  border:1px solid rgba(255,255,255,.24);
+  font:600 9px/1.2 Outfit,sans-serif;letter-spacing:.08em;
+}
