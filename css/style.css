@@ -3181,3 +3181,19 @@ body{background:#05040a;color:#fff}
   }
   .mobile-contact-button:active{transform:translateX(-50%) scale(.97)!important}
 }
+
+
+/* Remove the stray thin violet rule visible in the mobile hero transition */
+@media(max-width:760px){
+  .hero-stage::after,
+  .hero-stage::before,
+  .hero-3d::before,
+  .hero-3d::after{
+    border-top:0!important;
+    box-shadow:none!important;
+  }
+  .mobile-contact-button{
+    border:0!important;
+    outline:0!important;
+  }
+}
