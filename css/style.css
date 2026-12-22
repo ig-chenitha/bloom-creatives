@@ -3443,11 +3443,4 @@ a[class*="link"]:focus-visible,.work-filter:focus-visible{
 }
 
 
-@media(max-width:760px){
-  .mobile-contact-button.is-footer-visible{
-    opacity:0!important;
-    visibility:hidden!important;
-    pointer-events:none!important;
-    transform:translate(-50%,12px)!important;
-  }
-}
+
