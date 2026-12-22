@@ -3275,3 +3275,53 @@ button:disabled{opacity:.48;cursor:not-allowed;transform:none;filter:none}
     backdrop-filter:blur(20px) saturate(175%);
   }
 }
+
+
+/* Fix button label visibility above liquid-glass highlights */
+button,button *,
+a.primary-btn,a.primary-btn *,
+a.text-link,a.text-link *,
+a.nav-cta,a.nav-cta *,
+a.bloom-about-button,a.bloom-about-button *,
+a.about-work-btn,a.about-work-btn *,
+a.pricing-button,a.pricing-button *,
+a.pricing-custom-link,a.pricing-custom-link *,
+a.wp-view-button,a.wp-view-button *,
+a.mobile-contact-button,a.mobile-contact-button *,
+.drive-gallery-action a,.drive-gallery-action a *,
+.project-detail-cta a,.project-detail-cta a *{
+  opacity:1!important;
+  visibility:visible!important;
+}
+button > *,a.primary-btn > *,a.text-link > *,a.nav-cta > *,
+a.bloom-about-button > *,a.about-work-btn > *,
+a.pricing-button > *,a.pricing-custom-link > *,
+a.wp-view-button > *,a.mobile-contact-button > *,
+.drive-gallery-action a > *, .project-detail-cta a > *{
+  position:relative;
+  z-index:2;
+}
+button,button span,
+a.primary-btn,a.primary-btn span,
+a.text-link,a.text-link span,
+a.nav-cta,a.nav-cta span,
+a.bloom-about-button,a.bloom-about-button span,
+a.about-work-btn,a.about-work-btn span,
+a.pricing-button,a.pricing-button span,
+a.pricing-custom-link,a.pricing-custom-link span,
+a.wp-view-button,a.wp-view-button span,
+a.mobile-contact-button,a.mobile-contact-button span{
+  text-shadow:0 1px 3px rgba(0,0,0,.24);
+}
+/* Keep labels dark on intentionally light CTA surfaces */
+.dark-btn,.is-light .primary-btn,.process .primary-btn,
+.gallery-end .primary-btn,.designer-note .primary-btn,.cta-band .primary-btn{
+  color:#171323!important;
+  text-shadow:none!important;
+}
+.dark-btn *, .is-light .primary-btn *,
+.process .primary-btn *, .gallery-end .primary-btn *,
+.designer-note .primary-btn *, .cta-band .primary-btn *{
+  color:#171323!important;
+  text-shadow:none!important;
+}
