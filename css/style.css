@@ -3018,3 +3018,42 @@ html.bloom-entry-revealed body > *:not(.mobile-announcement-overlay) { animation
     right:18px;
   }
 }
+
+
+/* ==========================================================================
+   BLOOM CREATIVES — unified midnight violet theme
+   Shared across every page, including formerly light sections.
+   ========================================================================== */
+:root{
+  --violet:#8068ff;
+  --violet-hi:#a18cff;
+  --violet-deep:#563bd4;
+  --lilac:#0e0b19;
+  --ink:#07060d;
+  --ink-2:#100d1c;
+  --ink-3:#1b1530;
+  --iri:linear-gradient(100deg,#fff 0%,#d9d0ff 30%,#a9dcff 58%,#b6a3ff 82%,#fff 100%);
+}
+body{background:#05040a;color:#fff}
+::selection{background:#a18cff;color:#080610}
+.section-wrap{--fg:#fff;--mut:rgba(255,255,255,.7);--ln:rgba(255,255,255,.14);--card:rgba(255,255,255,.045);--chip:rgba(255,255,255,.08);--accent:#b9aaff;background:#08070f;color:#fff}
+.section-wrap:before{background:radial-gradient(65% 55% at 100% 0%,rgba(128,104,255,.24),transparent 70%),radial-gradient(50% 45% at 0% 100%,rgba(91,145,255,.10),transparent 70%)}
+.is-light,.process,.gallery-end,.designer-note,.cta-band{
+  --fg:#fff;--mut:rgba(255,255,255,.7);--ln:rgba(255,255,255,.14);
+  --card:rgba(255,255,255,.045);--chip:rgba(255,255,255,.08);--accent:#b9aaff;
+  background:#0b0914;color:#fff
+}
+.is-light:before,.process:before,.gallery-end:before,.designer-note:before,.cta-band:before{
+  background:radial-gradient(60% 55% at 100% 0%,rgba(128,104,255,.24),transparent 70%),radial-gradient(45% 45% at 0% 100%,rgba(105,160,255,.10),transparent 70%)
+}
+.is-light h1 em,.is-light h2 em,.process h2 em,.work-preview h2 em,.gallery-end h2 em,.designer-note h2 em,.cta-band h2 em,.process h3 em{background-image:linear-gradient(100deg,#d9d0ff,#a9dcff 48%,#a18cff);background-size:220% 100%}
+.hero-stage{background:#08070f}
+.hero-violet{background:radial-gradient(70% 60% at 20% 20%,#51418e 0%,transparent 70%),#17112b}
+.bloom-impact{--accent:#fff;background:linear-gradient(135deg,#31245f,#17112d 65%,#101b35)}
+.bloom-impact:before{background:radial-gradient(45% 60% at 90% 10%,rgba(169,220,255,.2),transparent 70%),radial-gradient(45% 55% at 10% 100%,rgba(128,104,255,.24),transparent 70%)}
+.nav-shell{background:rgba(9,7,17,.68);border-color:rgba(194,180,255,.18);box-shadow:0 14px 40px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08)}
+.site-header.scrolled .nav-shell{background:rgba(9,7,17,.9)}
+.nav-cta,.primary-btn span,.contact-send span,.feedback-submit span,.admin-primary span{background:var(--violet)}
+.nav-cta:hover span{background:var(--violet);color:#fff}
+.primary-btn:hover,.contact-send:hover,.feedback-submit:hover,.admin-primary:hover{background:var(--violet);box-shadow:0 16px 34px rgba(86,59,212,.35)}
+.text-link:hover{background:#211a38}
