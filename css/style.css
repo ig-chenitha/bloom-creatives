@@ -3057,3 +3057,58 @@ body{background:#05040a;color:#fff}
 .nav-cta:hover span{background:var(--violet);color:#fff}
 .primary-btn:hover,.contact-send:hover,.feedback-submit:hover,.admin-primary:hover{background:var(--violet);box-shadow:0 16px 34px rgba(86,59,212,.35)}
 .text-link:hover{background:#211a38}
+
+
+/* Mobile app-style bottom navigation — desktop/tablet navigation unchanged */
+@media (max-width:760px){
+  body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .site-header{
+    position:fixed!important;
+    top:auto!important;
+    bottom:calc(10px + env(safe-area-inset-bottom))!important;
+    left:10px!important;right:10px!important;
+    width:auto!important;padding:0!important;
+    z-index:1000!important;
+    pointer-events:none;
+  }
+  .site-header .nav-shell{
+    width:100%!important;height:64px!important;
+    padding:7px 9px!important;margin:0 auto!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:0!important;
+    border:1px solid rgba(190,176,255,.24)!important;
+    border-radius:22px!important;
+    background:rgba(10,8,19,.88)!important;
+    -webkit-backdrop-filter:blur(24px) saturate(160%)!important;
+    backdrop-filter:blur(24px) saturate(160%)!important;
+    box-shadow:0 12px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.09)!important;
+  }
+  .site-header .brand,.site-header .menu,.site-header .nav-cta{display:none!important}
+  .site-header .navlinks{
+    position:static!important;inset:auto!important;z-index:auto!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:flex-start!important;gap:5px!important;
+    width:100%!important;max-width:100%!important;height:100%!important;
+    max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;
+    padding:0 2px!important;margin:0!important;
+    border:0!important;border-radius:0!important;background:transparent!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    scrollbar-width:none!important;
+    overscroll-behavior-x:contain;
+  }
+  .site-header .navlinks::-webkit-scrollbar{display:none!important}
+  .site-header .navlinks a{
+    flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;
+    min-height:42px!important;padding:0 13px!important;
+    border:1px solid transparent!important;border-radius:14px!important;
+    color:rgba(255,255,255,.72)!important;
+    font-size:11px!important;font-weight:600!important;white-space:nowrap!important;
+  }
+  .site-header .navlinks a.active{
+    color:#fff!important;
+    border-color:rgba(177,164,255,.24)!important;
+    background:linear-gradient(135deg,rgba(128,104,255,.3),rgba(105,160,255,.13))!important;
+  }
+  .site-header .navlinks a:active{background:rgba(128,104,255,.24)!important}
+}
