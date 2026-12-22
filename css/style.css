@@ -3727,3 +3727,13 @@ img,video,canvas,iframe{max-width:100%}
   .site-header .nav-shell{height:53px!important;padding:4px 7px!important}
   .site-header .navlinks a{padding:0 10px!important;font-size:10.5px!important}
 }
+
+
+/* Clean outline icons in the main website navigation */
+.site-header .navlinks a{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.site-header .navlinks .nav-icon{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;opacity:.88;transition:transform .25s ease,opacity .25s ease}
+.site-header .navlinks a:hover .nav-icon,.site-header .navlinks a.active .nav-icon{opacity:1;transform:translateY(-1px)}
+@media(max-width:760px){
+ .site-header .navlinks a{gap:6px!important}
+ .site-header .navlinks .nav-icon{width:14px;height:14px;flex-basis:14px}
+}
