@@ -3544,3 +3544,20 @@ a[class*="link"]:focus-visible,.work-filter:focus-visible{
   .site-header .nav-shell{background:rgba(5,8,21,.92)!important;border:1px solid rgba(145,163,220,.25)!important;-webkit-backdrop-filter:blur(30px) saturate(180%)!important;backdrop-filter:blur(30px) saturate(180%)!important;box-shadow:0 14px 38px rgba(0,0,0,.52),0 0 22px rgba(49,65,125,.13),inset 0 1px 0 rgba(226,234,255,.14),inset 0 -1px 0 rgba(92,112,177,.12)!important}
   .site-header .navlinks a.active{background:linear-gradient(135deg,rgba(84,101,160,.38),rgba(76,69,139,.28))!important;border-color:rgba(185,198,245,.28)!important;box-shadow:inset 0 1px 0 rgba(235,241,255,.14),0 3px 12px rgba(0,0,0,.2)!important}
 }
+
+
+/* Smooth CTA-section visibility state for the fixed mobile Contact action. */
+@media screen and (max-width:760px){
+  body a.mobile-contact-button{
+    transition:opacity .38s ease,visibility .38s ease,transform .38s cubic-bezier(.22,.61,.36,1)!important;
+  }
+  body a.mobile-contact-button.is-cta-visible,
+  body a.mobile-contact-button.is-cta-visible:hover,
+  body a.mobile-contact-button.is-cta-visible:focus,
+  body a.mobile-contact-button.is-cta-visible:active{
+    opacity:0!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+    transform:translate3d(-50%,14px,0)!important;
+  }
+}
