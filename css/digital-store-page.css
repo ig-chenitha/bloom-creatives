@@ -175,3 +175,65 @@
  .digital-price-row>strong{grid-column:2;grid-row:1}
  .digital-price-row>a{grid-column:1/-1;justify-self:start;margin-top:4px}
 }
+
+
+/* Digital Store paid list — use the same editorial price-row system as Pricing. */
+.digital-store-pricelist{
+  display:block;
+  padding:clamp(34px,5vw,64px) clamp(24px,5vw,80px);
+  border-top:0;
+}
+.digital-store-pricelist-heading{position:static;max-width:100%;margin-bottom:42px}
+.digital-store-pricelist-heading h2{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.055em}
+.digital-store-price-list{
+  display:grid;grid-template-columns:1fr;margin:0;
+  border-top:1px solid rgba(255,255,255,.16);
+}
+.digital-price-row{
+  display:grid;grid-template-columns:72px minmax(0,1fr) auto;
+  align-items:center;gap:24px;min-height:112px;
+  padding:20px 18px 20px 10px;
+  border-bottom:1px solid rgba(255,255,255,.16);
+  border-radius:0;background:transparent;
+  transition:background .25s ease,padding .25s ease;
+}
+.digital-price-number{color:#b5a7ff;font-size:13px;font-weight:600;letter-spacing:.1em}
+.digital-price-details{min-width:0}
+.digital-price-category{display:block;margin-bottom:5px;color:#b9b0ff;font-size:10px;font-weight:600;letter-spacing:.13em}
+.digital-price-row h3{margin:0;color:#fff;font-size:clamp(22px,3vw,38px);font-weight:650;letter-spacing:-.04em}
+.digital-price-row p{margin:5px 0 0;color:rgba(255,255,255,.58);font-size:12px;line-height:1.5}
+.digital-price-row>strong{display:flex;align-items:baseline;gap:8px;color:#fff;font-size:clamp(16px,1.8vw,22px);font-weight:600;white-space:nowrap}
+.digital-price-currency{font-size:.72em;letter-spacing:.04em;color:#c7c1d8}
+.digital-price-row>a{
+  display:inline-block;margin-top:9px;padding:0;border:0;border-radius:0;
+  color:#bcb2ff;text-decoration:none;font-size:11px;font-weight:700;
+  letter-spacing:.04em;white-space:nowrap;
+}
+.digital-price-row:hover{background:#7457ff;padding-left:28px}
+.digital-price-row:hover .digital-price-number,
+.digital-price-row:hover .digital-price-category,
+.digital-price-row:hover h3,
+.digital-price-row:hover p,
+.digital-price-row:hover>strong,
+.digital-price-row:hover .digital-price-currency,
+.digital-price-row:hover>a{color:#fff}
+@media(max-width:760px){
+ .digital-store-pricelist{padding:30px 0 55px}
+ .digital-store-pricelist-heading{padding:0 4px;margin-bottom:28px}
+ .digital-store-pricelist-heading h2{font-size:clamp(38px,10vw,52px)}
+ .digital-price-row{
+   grid-template-columns:30px minmax(0,1fr);
+   gap:8px 12px;min-height:88px;padding:16px 8px;
+ }
+ .digital-price-number{grid-column:1;grid-row:1;font-size:12px}
+ .digital-price-details{grid-column:2;grid-row:1}
+ .digital-price-category{font-size:9px}
+ .digital-price-row h3{font-size:clamp(18px,5vw,24px)}
+ .digital-price-row p{font-size:11px}
+ .digital-price-row>strong{
+   grid-column:2;grid-row:2;justify-content:flex-start;
+   font-size:16px;margin-top:-3px;
+ }
+ .digital-price-row>a{grid-column:2;grid-row:3;margin-top:0;font-size:10px}
+ .digital-price-row:hover{padding-left:14px}
+}
