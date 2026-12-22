@@ -3122,3 +3122,25 @@ body{background:#05040a;color:#fff}
 @media (max-width:520px){
   .hero{margin-top:10px!important}
 }
+
+
+/* Consistent compact top spacing on every mobile page with bottom navigation */
+@media(max-width:760px){
+  body{padding-top:0!important}
+  main:not(:has(>.hero)){padding-top:12px!important}
+  .gallery-hero,.designer-hero,.contact-hero,
+  .feedback,.project-detail-page,
+  .pricing-page .pricing-hero{
+    padding-top:30px!important;
+  }
+  .project-detail-page{margin-top:0!important}
+  .gallery-hero .eyebrow,.designer-hero .eyebrow,.contact-hero .eyebrow{margin-top:0}
+}
+@media(max-width:520px){
+  main:not(:has(>.hero)){padding-top:8px!important}
+  .gallery-hero,.designer-hero,.contact-hero,
+  .feedback,.project-detail-page,
+  .pricing-page .pricing-hero{
+    padding-top:24px!important;
+  }
+}
