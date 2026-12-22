@@ -197,3 +197,22 @@ if (feedbackForm && window.supabase) {
 } else if (feedbackForm) {
   document.getElementById("feedback-status").textContent = "Feedback form is temporarily unavailable. Please email us instead.";
 }
+
+
+/* Smoothly tuck the floating Contact action away while the page CTA is in view. */
+(() => {
+  const contactAction = document.querySelector(".mobile-contact-button");
+  const pageCta = document.querySelector(".cta-band");
+  if (!contactAction || !pageCta || !("IntersectionObserver" in window)) return;
+
+  const ctaObserver = new IntersectionObserver(([entry]) => {
+    contactAction.classList.toggle("is-cta-visible", entry.isIntersecting);
+    contactAction.setAttribute("aria-hidden", String(entry.isIntersecting));
+    contactAction.tabIndex = entry.isIntersecting ? -1 : 0;
+  }, {
+    threshold: 0,
+    rootMargin: "-12% 0px -18% 0px"
+  });
+
+  ctaObserver.observe(pageCta);
+})();
