@@ -3112,3 +3112,13 @@ body{background:#05040a;color:#fff}
   }
   .site-header .navlinks a:active{background:rgba(128,104,255,.24)!important}
 }
+
+
+/* Mobile home hero spacing: remove the oversized blank area above the first card */
+@media (max-width:760px){
+  main:has(>.hero){padding-top:0!important}
+  .hero{margin-top:14px!important}
+}
+@media (max-width:520px){
+  .hero{margin-top:10px!important}
+}
