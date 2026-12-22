@@ -3441,3 +3441,13 @@ a[class*="link"]:focus-visible,.work-filter:focus-visible{
   .work-filter-bar{overflow-y:visible!important;padding-top:10px!important;padding-bottom:16px!important}
   .work-filter{flex-shrink:0;min-height:44px}
 }
+
+
+@media(max-width:760px){
+  .mobile-contact-button.is-footer-visible{
+    opacity:0!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+    transform:translate(-50%,12px)!important;
+  }
+}
