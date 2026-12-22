@@ -47,3 +47,21 @@
 .digital-store-disclaimer{grid-column:1/-1;color:rgba(255,255,255,.45);font-size:11px}
 @media(max-width:850px){.digital-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.digital-product-grid{grid-template-columns:1fr}.digital-product-art{min-height:190px}.digital-store-results{align-items:flex-start;flex-direction:column}.digital-store-note{grid-template-columns:1fr}.digital-store-disclaimer{grid-column:auto}.digital-store-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.digital-store-filters button{flex:0 0 auto}}
+
+/* Midnight violet palette — aligned with the main BLOOM site */
+.digital-store-entry{border-color:rgba(177,164,255,.38);background:linear-gradient(110deg,rgba(128,104,255,.2),rgba(105,160,255,.07))}
+.digital-store-entry:hover{background:rgba(128,104,255,.24);box-shadow:0 10px 32px rgba(128,104,255,.18)}
+.digital-store-mini-grid a{border-color:rgba(177,164,255,.2);background:radial-gradient(circle at 100% 0,rgba(128,104,255,.18),transparent 48%),linear-gradient(145deg,#171326,#08070f)}
+.digital-store-mini-grid span,.digital-store-mini-grid i{color:#b9b0ff}
+.bloom-digital-page{background:#05040a;color:#fff}
+.digital-store-hero,.digital-store-products,.digital-store-note{background-color:#090811}
+.digital-store-hero h1 em,.digital-store-results h2 em,.digital-store-note h2 em{background:linear-gradient(100deg,#d9d0ff,#a9dcff 55%,#a18cff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.digital-store-search input{border-color:rgba(177,164,255,.24);background:#100e19}
+.digital-store-search input:focus{border-color:#a18cff;box-shadow:0 0 0 3px rgba(128,104,255,.15)}
+.digital-store-search>span,.digital-product-category,.digital-store-results>span{color:#b9b0ff}
+.digital-store-filters button:hover,.digital-store-filters button.is-active{border-color:#a18cff;background:rgba(128,104,255,.2)}
+.digital-product-card{border-color:rgba(177,164,255,.2);background:linear-gradient(145deg,#171326,#090811)}
+.digital-product-card:hover{border-color:rgba(177,164,255,.55)}
+.digital-product-art{background:radial-gradient(circle at 90% 8%,rgba(169,156,255,.48),transparent 38%),linear-gradient(135deg,#292344,#090811 72%)}
+.digital-product-buy a{background:#8068ff}
+.digital-product-buy a:hover{background:#a18cff}
