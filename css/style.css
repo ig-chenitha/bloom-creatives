@@ -3377,3 +3377,67 @@ button:focus-visible{
   outline:2px solid rgba(197,183,255,.95)!important;
   outline-offset:2px;
 }
+
+
+/* BLOOM global button audit — readable labels, stable tap state, consistent glass */
+button,
+a[class*="btn"],a[class*="button"],a[class*="cta"],
+a[class*="action"],a[class*="link"],
+a.digital-store-entry,a.project-details-link,
+a.private-home{
+  color:#fff!important;
+  -webkit-tap-highlight-color:transparent;
+  transform:none!important;
+  transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,color .22s ease,filter .22s ease!important;
+}
+button *,
+a[class*="btn"] *,a[class*="button"] *,a[class*="cta"] *,
+a[class*="action"] *,a[class*="link"] *,
+a.digital-store-entry *,a.project-details-link *,a.private-home *{
+  color:inherit;
+}
+button span,
+a[class*="btn"] span,a[class*="button"] span,
+a[class*="cta"] span,a[class*="action"] span,
+a[class*="link"] span,a.digital-store-entry span,
+a.project-details-link span,a.private-home span{
+  color:#fff!important;
+  position:relative;
+  z-index:2;
+}
+/* The previous dark-label exception made dark text disappear on the glass surface. */
+.dark-btn,.is-light .primary-btn,.process .primary-btn,
+.gallery-end .primary-btn,.designer-note .primary-btn,.cta-band .primary-btn,
+.dark-btn *, .is-light .primary-btn *, .process .primary-btn *,
+.gallery-end .primary-btn *, .designer-note .primary-btn *,
+.cta-band .primary-btn *{
+  color:#fff!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.42)!important;
+}
+/* Selected filters stay legible on the lighter active glass state. */
+.work-filter,.work-filter span,
+.work-filter.active,.work-filter.active span{
+  color:#fff!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.55)!important;
+}
+/* No vertical lift/scale on tap: prevents labels and top edges being clipped by scroll containers. */
+button:hover,button:active,
+a[class*="btn"]:hover,a[class*="btn"]:active,
+a[class*="button"]:hover,a[class*="button"]:active,
+a[class*="cta"]:hover,a[class*="cta"]:active,
+a[class*="action"]:hover,a[class*="action"]:active,
+a[class*="link"]:hover,a[class*="link"]:active,
+.work-filter:hover,.work-filter:active{
+  transform:none!important;
+}
+button:focus-visible,
+a[class*="btn"]:focus-visible,a[class*="button"]:focus-visible,
+a[class*="cta"]:focus-visible,a[class*="action"]:focus-visible,
+a[class*="link"]:focus-visible,.work-filter:focus-visible{
+  outline:2px solid rgba(199,185,255,.95)!important;
+  outline-offset:3px;
+}
+@media(max-width:760px){
+  .work-filter-bar{overflow-y:visible!important;padding-top:10px!important;padding-bottom:16px!important}
+  .work-filter{flex-shrink:0;min-height:44px}
+}
