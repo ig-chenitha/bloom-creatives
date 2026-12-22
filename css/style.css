@@ -3490,3 +3490,19 @@ a[class*="link"]:focus-visible,.work-filter:focus-visible{
 .contact-send:active,.feedback-submit:active{
   transform:translateY(0)!important;
 }
+
+
+/* Final centering lock: keep the floating Contact action centered in every state. */
+@media(max-width:760px){
+  .mobile-contact-button,
+  .mobile-contact-button:hover,
+  .mobile-contact-button:focus,
+  .mobile-contact-button:focus-visible,
+  .mobile-contact-button:active{
+    left:50%!important;
+    right:auto!important;
+    transform:translateX(-50%)!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+}
