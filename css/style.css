@@ -3626,3 +3626,51 @@ img,video,canvas,iframe{max-width:100%}
   .hero-stage{min-height:620px}
   .hero h1{font-size:clamp(2.5rem,5.5vw,4.8rem)}
 }
+
+
+/* Mobile bottom navigation refinement: balanced sizing, no clipped labels,
+   smooth horizontal access to every destination on narrow phones. */
+@media (max-width:760px){
+  .site-header{
+    left:10px!important;
+    right:10px!important;
+    bottom:calc(9px + env(safe-area-inset-bottom))!important;
+  }
+  .site-header .nav-shell{
+    height:62px!important;
+    padding:6px 7px!important;
+    border-radius:21px!important;
+  }
+  .site-header .navlinks{
+    gap:2px!important;
+    justify-content:space-between!important;
+    padding:0 1px!important;
+    scroll-behavior:smooth!important;
+    scroll-padding-inline:8px!important;
+    touch-action:pan-x!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-x:contain!important;
+  }
+  .site-header .navlinks a{
+    min-height:40px!important;
+    padding:0 clamp(7px,2.1vw,11px)!important;
+    border-radius:13px!important;
+    font-size:clamp(9px,2.65vw,10.5px)!important;
+    letter-spacing:-.015em!important;
+    flex:0 0 auto!important;
+  }
+  .site-header .navlinks a.active{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 3px 12px rgba(3,3,14,.2)!important;
+  }
+}
+@media(max-width:380px){
+  .site-header{left:7px!important;right:7px!important}
+  .site-header .nav-shell{padding:5px!important;height:59px!important}
+  .site-header .navlinks{gap:1px!important}
+  .site-header .navlinks a{
+    min-height:38px!important;
+    padding:0 6px!important;
+    font-size:9px!important;
+    letter-spacing:-.025em!important;
+  }
+}
