@@ -3526,3 +3526,21 @@ a[class*="link"]:focus-visible,.work-filter:focus-visible{
     margin:0!important;
   }
 }
+
+
+/* BLOOM navigation — dark midnight liquid glass, desktop + mobile */
+.site-header .nav-shell{
+  background:rgba(7,10,25,.78)!important;
+  border:1px solid rgba(150,166,220,.22)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(175%)!important;
+  backdrop-filter:blur(28px) saturate(175%)!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.42),0 2px 18px rgba(33,48,100,.16),inset 0 1px 0 rgba(220,230,255,.13),inset 0 -1px 0 rgba(90,112,180,.10)!important;
+}
+.site-header.scrolled .nav-shell{background:rgba(5,8,21,.90)!important;border-color:rgba(160,176,230,.25)!important}
+.site-header .navlinks a{color:rgba(235,239,255,.78)!important;transition:background .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease!important}
+.site-header .navlinks a:hover{color:#fff!important;background:rgba(111,132,190,.16)!important;box-shadow:inset 0 1px 0 rgba(225,233,255,.10)!important}
+.site-header .navlinks a.active{color:#fff!important;background:linear-gradient(135deg,rgba(83,100,157,.34),rgba(86,72,151,.24))!important;border-color:rgba(181,194,245,.22)!important;box-shadow:inset 0 1px 0 rgba(238,242,255,.13),0 4px 14px rgba(0,0,0,.16)!important}
+@media(max-width:760px){
+  .site-header .nav-shell{background:rgba(5,8,21,.92)!important;border:1px solid rgba(145,163,220,.25)!important;-webkit-backdrop-filter:blur(30px) saturate(180%)!important;backdrop-filter:blur(30px) saturate(180%)!important;box-shadow:0 14px 38px rgba(0,0,0,.52),0 0 22px rgba(49,65,125,.13),inset 0 1px 0 rgba(226,234,255,.14),inset 0 -1px 0 rgba(92,112,177,.12)!important}
+  .site-header .navlinks a.active{background:linear-gradient(135deg,rgba(84,101,160,.38),rgba(76,69,139,.28))!important;border-color:rgba(185,198,245,.28)!important;box-shadow:inset 0 1px 0 rgba(235,241,255,.14),0 3px 12px rgba(0,0,0,.2)!important}
+}
