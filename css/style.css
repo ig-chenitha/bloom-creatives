@@ -3444,3 +3444,49 @@ a[class*="link"]:focus-visible,.work-filter:focus-visible{
 
 
 
+
+
+/* Keep form submission buttons in their original BLOOM style (no liquid glass). */
+.contact-send,.feedback-submit{
+  position:relative!important;
+  isolation:auto!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:var(--fg,#fff)!important;
+  color:var(--ink)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  transform:none!important;
+}
+.contact-send span,.feedback-submit span{
+  position:static!important;
+  z-index:auto!important;
+  display:grid!important;
+  place-items:center!important;
+  width:34px!important;height:34px!important;
+  border-radius:50%!important;
+  background:var(--violet)!important;
+  color:#fff!important;
+  text-shadow:none!important;
+}
+.contact-send::before,.feedback-submit::before{
+  content:none!important;
+  display:none!important;
+}
+.contact-send:hover,.feedback-submit:hover{
+  background:var(--violet)!important;
+  color:#fff!important;
+  transform:translateY(-3px)!important;
+  box-shadow:0 16px 34px rgba(67,38,201,.4)!important;
+}
+.contact-send:hover span,.feedback-submit:hover span{
+  background:#fff!important;
+  color:var(--violet-deep)!important;
+  transform:rotate(45deg)!important;
+}
+.contact-send:active,.feedback-submit:active{
+  transform:translateY(0)!important;
+}
