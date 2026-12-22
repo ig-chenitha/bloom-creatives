@@ -197,3 +197,17 @@ if (feedbackForm && window.supabase) {
 } else if (feedbackForm) {
   document.getElementById("feedback-status").textContent = "Feedback form is temporarily unavailable. Please email us instead.";
 }
+
+
+/* Keep the fixed mobile Contact action from covering footer branding or footer links. */
+(() => {
+  const contactAction = document.querySelector(".mobile-contact-button");
+  const footer = document.querySelector("footer");
+  if (!contactAction || !footer || !("IntersectionObserver" in window)) return;
+  const footerObserver = new IntersectionObserver(([entry]) => {
+    contactAction.classList.toggle("is-footer-visible", entry.isIntersecting);
+    contactAction.setAttribute("aria-hidden", String(entry.isIntersecting));
+    contactAction.tabIndex = entry.isIntersecting ? -1 : 0;
+  }, {threshold:0.08});
+  footerObserver.observe(footer);
+})();
