@@ -22,7 +22,8 @@
 <main class="digital-store-main">
   <section class="digital-store-hero section-wrap"><div class="section-index">BLOOM CREATIVES <span>— DIGITAL PRODUCTS</span></div><p class="eyebrow">DESIGNED TO MAKE YOUR NEXT IDEA EASIER</p><h1>Find it. Edit it.<br><em>Make it yours.</em></h1><p class="gallery-intro">Explore ready-to-customize Canva templates for business, events, personal branding and everyday creative projects.</p>
     <div class="digital-store-search"><label class="sr-only" for="template-search">Search templates</label><input id="template-search" type="search" placeholder="Search templates..." autocomplete="off"><span>⌕</span></div>
-    <div class="digital-store-filters" role="group" aria-label="Filter templates"><button class="is-active" data-filter="all">All Templates</button><button data-filter="free">Free</button><button data-filter="premium">Premium</button><button data-filter="business">Business</button><button data-filter="proposal">Proposals</button><button data-filter="presentation">Presentations</button><button data-filter="cv">CV &amp; Resume</button><button data-filter="social">Social Media</button><button data-filter="event">Events</button></div>
+    <div class="digital-store-access-filters" role="group" aria-label="Choose template access"><button class="is-active" data-access-filter="all">All Templates</button><button data-access-filter="free">Free</button><button data-access-filter="premium">Premium</button></div>
+    <div class="digital-store-category-filters" role="group" aria-label="Choose template category"><button class="is-active" data-category-filter="all">All Categories</button><button data-category-filter="event">Events</button><button data-category-filter="cv">CV</button><button data-category-filter="project">Projects</button><button data-category-filter="proposal">Proposals</button></div>
   </section>
   <section class="digital-store-products section-wrap"><div class="digital-store-results"><div><p class="eyebrow">THE TEMPLATE COLLECTION</p><h2>Made for <em>your next move.</em></h2></div><span id="template-count">6 TEMPLATES</span></div>
     <div class="digital-product-grid" id="digital-product-grid">
@@ -40,11 +41,43 @@
 <footer class="section-wrap"><div class="footer-mega" aria-hidden="true">BLOOM<span>.</span></div><a class="footer-brand" href="../index.html#home"><img src="../assets/bloom-logo.svg" alt="BLOOM"></a><span>© <span id="year"></span> BLOOM CREATIVES</span><a href="#top">BACK TO TOP ↑</a></footer>
 <script>
 (() => {
- const search=document.getElementById('template-search'), buttons=[...document.querySelectorAll('[data-filter]')], cards=[...document.querySelectorAll('.digital-product-card')], count=document.getElementById('template-count'), empty=document.getElementById('digital-store-empty');
- let category='all';
- function filter(){const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const matchCategory=category==='all'||(category==='free'||category==='premium'?card.dataset.access===category:card.dataset.category.split(' ').includes(category));const matchText=card.textContent.toLowerCase().includes(q);const visible=matchCategory&&matchText;card.hidden=!visible;if(visible)shown++;});count.textContent=shown+' TEMPLATE'+(shown===1?'':'S');empty.textContent=category==='free'?'No free templates are available yet. Please check back soon.':'No templates match your search. Try another keyword or category.';empty.hidden=shown!==0;}
- buttons.forEach(btn=>btn.addEventListener('click',()=>{category=btn.dataset.filter;buttons.forEach(b=>b.classList.toggle('is-active',b===btn));filter();}));
- search.addEventListener('input',filter);filter();
+ const search=document.getElementById('template-search');
+ const accessButtons=[...document.querySelectorAll('[data-access-filter]')];
+ const categoryButtons=[...document.querySelectorAll('[data-category-filter]')];
+ const cards=[...document.querySelectorAll('.digital-product-card')];
+ const count=document.getElementById('template-count');
+ const empty=document.getElementById('digital-store-empty');
+ let access='all', category='all';
+ function filter(){
+   const q=search.value.trim().toLowerCase(); let shown=0;
+   cards.forEach(card=>{
+     const accessMatch=access==='all'||card.dataset.access===access;
+     const categoryMatch=category==='all'||card.dataset.category.split(/\\s+/).includes(category);
+     const textMatch=card.textContent.toLowerCase().includes(q);
+     const visible=accessMatch&&categoryMatch&&textMatch;
+     card.hidden=!visible; if(visible)shown++;
+   });
+   count.textContent=shown+' TEMPLATE'+(shown===1?'':'S');
+   if(!shown){
+     if(access==='free') empty.textContent='No free templates are available yet. Please check back soon.';
+     else if(category==='project') empty.textContent='No project templates are available in this collection yet.';
+     else empty.textContent='No templates match this selection. Try another category.';
+   }
+   empty.hidden=shown!==0;
+ }
+ accessButtons.forEach(btn=>btn.addEventListener('click',()=>{
+   access=btn.dataset.accessFilter;
+   accessButtons.forEach(b=>b.classList.toggle('is-active',b===btn));
+   category='all';
+   categoryButtons.forEach(b=>b.classList.toggle('is-active',b.dataset.categoryFilter==='all'));
+   filter();
+ }));
+ categoryButtons.forEach(btn=>btn.addEventListener('click',()=>{
+   category=btn.dataset.categoryFilter;
+   categoryButtons.forEach(b=>b.classList.toggle('is-active',b===btn));
+   filter();
+ }));
+ search.addEventListener('input',filter); filter();
 })();
 </script>
 <script src="../js/script.js" defer></script><script src="../js/fx.js" defer></script>
