@@ -65,3 +65,32 @@
 .digital-product-art{background:radial-gradient(circle at 90% 8%,rgba(169,156,255,.48),transparent 38%),linear-gradient(135deg,#292344,#090811 72%)}
 .digital-product-buy a{background:#8068ff}
 .digital-product-buy a:hover{background:#a18cff}
+
+
+/* Match the Gallery filter row spacing and scrollbar treatment on mobile. */
+@media(max-width:760px){
+  .digital-store-filters{
+    display:flex;
+    flex-wrap:nowrap;
+    gap:8px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:0 0 12px;
+    margin:0 0 24px;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    scroll-snap-type:x proximity;
+  }
+  .digital-store-filters button{
+    flex:0 0 auto;
+    white-space:nowrap;
+    scroll-snap-align:start;
+    padding:11px 15px;
+    font-size:12px;
+  }
+  .digital-store-filters::-webkit-scrollbar{height:3px}
+  .digital-store-filters::-webkit-scrollbar-thumb{
+    background:rgba(255,255,255,.3);
+    border-radius:99px;
+  }
+}
