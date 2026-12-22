@@ -3888,3 +3888,16 @@ img,video,canvas,iframe{max-width:100%}
  .template-price-row .individual-price-name{font-size:16px}
  .template-price-category{font-size:8px}
 }
+
+
+/* Compact Explore Full Collection button on Gallery */
+.gallery-full-collection-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:auto;min-width:0;max-width:max-content;
+  padding:12px 19px;font-size:11px;line-height:1.2;
+  letter-spacing:.07em;gap:10px;
+}
+.gallery-full-collection-btn span{font-size:13px}
+@media(max-width:760px){
+ .gallery-full-collection-btn{padding:11px 16px;font-size:10px;gap:8px}
+}
