@@ -1,0 +1,15 @@
+/* BLOOM DIGITAL STORE — pricing page additions */
+.digital-store-entry{display:inline-flex;align-items:center;justify-content:center;gap:14px;margin-top:20px;padding:13px 20px;border:1px solid rgba(160,125,255,.65);border-radius:999px;background:linear-gradient(110deg,rgba(116,87,255,.2),rgba(116,87,255,.06));color:#fff;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.12em;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+.digital-store-entry:hover{transform:translateY(-2px);background:rgba(116,87,255,.25);box-shadow:0 10px 32px rgba(116,87,255,.18)}
+.digital-store-preview{padding-top:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7vw,88px);border-top:1px solid rgba(255,255,255,.1)}
+.digital-store-preview-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.digital-store-preview-head h2{margin:8px 0;font-size:clamp(32px,5vw,58px);letter-spacing:-.045em}
+.digital-store-preview-head h2 em{color:#b9a5ff;font-style:normal}
+.digital-store-preview-head p:not(.eyebrow){color:rgba(255,255,255,.65);margin:0}
+.digital-store-mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.digital-store-mini-grid a{min-height:155px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#fff;border:1px solid rgba(173,145,255,.22);border-radius:18px;background:radial-gradient(circle at 100% 0,rgba(116,87,255,.17),transparent 48%),linear-gradient(145deg,#17131f,#09090d);transition:transform .25s ease,border-color .25s ease}
+.digital-store-mini-grid a:hover{transform:translateY(-4px);border-color:rgba(173,145,255,.65)}
+.digital-store-mini-grid span{font-size:9px;letter-spacing:.16em;color:#b9a5ff}
+.digital-store-mini-grid strong{font-size:clamp(17px,2.2vw,24px)}
+.digital-store-mini-grid i{font-size:11px;color:#c7b8ff;font-style:normal}
+@media(max-width:700px){.digital-store-preview-head{align-items:flex-start;flex-direction:column}.digital-store-mini-grid{grid-template-columns:1fr}.digital-store-mini-grid a{min-height:120px}.digital-store-entry{max-width:100%;white-space:normal}}
