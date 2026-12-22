@@ -3325,3 +3325,55 @@ a.mobile-contact-button,a.mobile-contact-button span{
   color:#171323!important;
   text-shadow:none!important;
 }
+
+
+/* Final button legibility + prevent filter chips clipping on tap/hover */
+button{color:#fff}
+button span{color:inherit}
+.work-filter,
+.work-filter span{
+  color:#fff!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.55)!important;
+}
+.work-filter.active,
+.work-filter.active span{
+  color:#fff!important;
+  background:linear-gradient(135deg,rgba(132,105,255,.48),rgba(92,151,255,.30))!important;
+  border-color:rgba(218,208,255,.62)!important;
+}
+.work-filter:hover,
+.work-filter:focus-visible,
+.work-filter:active{
+  transform:none!important;
+}
+.work-filter-bar{
+  overflow-y:visible!important;
+  padding-top:5px!important;
+}
+@media(max-width:760px){
+  .work-filter-bar{
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    padding-top:7px!important;
+    padding-bottom:14px!important;
+  }
+  .work-filter{
+    transform:none!important;
+    min-height:44px;
+  }
+  .work-filter:hover,.work-filter:focus-visible,.work-filter:active{
+    transform:none!important;
+  }
+}
+/* Ensure text remains above the glass shine layer on every control */
+button > *,a > span{
+  position:relative;
+  z-index:3;
+}
+button::before{
+  z-index:0!important;
+}
+button:focus-visible{
+  outline:2px solid rgba(197,183,255,.95)!important;
+  outline-offset:2px;
+}
