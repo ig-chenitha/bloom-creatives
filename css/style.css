@@ -4352,3 +4352,81 @@ img,video,canvas,iframe{max-width:100%}
     max-width:100%!important;
   }
 }
+
+
+/* Main action buttons: remove liquid-glass blur and shine; keep the Contact CTA untouched. */
+.primary-btn,
+.text-link,
+.bloom-about-button,
+.about-work-btn,
+.pricing-button,
+.pricing-custom-link,
+.wp-view-button,
+.drive-gallery-action a,
+.project-detail-cta a{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  isolation:auto!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+.primary-btn,
+.bloom-about-button,
+.about-work-btn,
+.pricing-custom-link{
+  background:var(--violet)!important;
+  border:0!important;
+}
+.text-link{
+  background:var(--ink)!important;
+  border:0!important;
+}
+.pricing-button{
+  background:rgba(255,255,255,.08)!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+}
+.pricing-featured .pricing-button{
+  background:var(--violet)!important;
+  border-color:var(--violet)!important;
+}
+.wp-view-button{
+  background:#fff!important;
+  border:0!important;
+  color:#171322!important;
+}
+.primary-btn::before,
+.text-link::before,
+.bloom-about-button::before,
+.about-work-btn::before,
+.pricing-button::before,
+.pricing-custom-link::before,
+.wp-view-button::before,
+.drive-gallery-action a::before,
+.project-detail-cta a::before{
+  content:none!important;
+  display:none!important;
+}
+.primary-btn:hover,
+.bloom-about-button:hover,
+.about-work-btn:hover,
+.pricing-custom-link:hover{
+  background:var(--violet-hi)!important;
+  box-shadow:0 10px 26px rgba(86,59,212,.22)!important;
+}
+.text-link:hover{
+  background:var(--ink-3)!important;
+  box-shadow:none!important;
+}
+.pricing-button:hover{
+  background:#fff!important;
+  color:#21164f!important;
+  box-shadow:none!important;
+}
+.pricing-featured .pricing-button:hover{
+  background:#fff!important;
+}
+.wp-view-button:hover{
+  background:var(--violet)!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
