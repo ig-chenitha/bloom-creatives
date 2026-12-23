@@ -235,6 +235,29 @@ body:has(.project-detail-page) .bloom-snowfall span,body:has(.project-detail-pag
  .project-detail-page .project-detail-image-wrap.logo-project-slider{width:min(100%,400px)}
 }
 
+/* Desktop logo project images match the image scale and alignment on project.html. */
+@media(min-width:1025px){
+ .project-detail-page .project-detail-image-wrap.logo-project-slider{
+  justify-self:stretch;
+  width:100%;
+  height:min(72svh,720px);
+  aspect-ratio:auto;
+  max-height:none;
+  padding:10px;
+ }
+ .project-detail-page .logo-project-slide{
+  padding:0;
+ }
+ .project-detail-page .logo-project-slide img{
+  width:100%;
+  height:100%;
+  max-height:none;
+  object-fit:contain;
+  object-position:center top;
+ }
+}
+
+
 </style>
 </head>
 <body>
