@@ -4238,3 +4238,34 @@ img,video,canvas,iframe{max-width:100%}
     box-shadow:0 16px 42px rgba(0,0,0,.58),inset 0 1px 0 rgba(226,234,255,.14)!important;
   }
 }
+
+
+/* Desktop navbar refinement: plain logo, unchanged navigation appearance on scroll. */
+@media (min-width:1025px){
+  .site-header .brand{
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    box-shadow:none!important;
+  }
+  .site-header .brand img{
+    display:block!important;
+  }
+  .site-header .nav-shell,
+  .site-header.scrolled .nav-shell{
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  .site-header .navlinks,
+  .site-header.scrolled .navlinks{
+    background:rgba(7,10,25,.78)!important;
+    border:1px solid rgba(150,166,220,.22)!important;
+    box-shadow:0 12px 32px rgba(0,0,0,.28),inset 0 1px 0 rgba(220,230,255,.13)!important;
+  }
+}
