@@ -4221,3 +4221,20 @@ img,video,canvas,iframe{max-width:100%}
     font-size:11px!important;
   }
 }
+
+
+/* Desktop scrolled navbar: use an opaque glass surface so page artwork does not show through. */
+@media (min-width:1025px){
+  .site-header .nav-shell{
+    background:rgba(5,8,21,.94)!important;
+    -webkit-backdrop-filter:blur(30px) saturate(180%)!important;
+    backdrop-filter:blur(30px) saturate(180%)!important;
+    border-color:rgba(160,176,230,.27)!important;
+  }
+  .site-header.scrolled .nav-shell{
+    background:rgba(5,8,21,.985)!important;
+    -webkit-backdrop-filter:blur(32px) saturate(180%)!important;
+    backdrop-filter:blur(32px) saturate(180%)!important;
+    box-shadow:0 16px 42px rgba(0,0,0,.58),inset 0 1px 0 rgba(226,234,255,.14)!important;
+  }
+}
