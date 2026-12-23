@@ -158,6 +158,82 @@ body:has(.project-detail-page) .bloom-snowfall span,body:has(.project-detail-pag
  .project-detail-page .project-tag{font-size:10px;padding:7px 10px}
 }
 
+
+/* Poster-sized automatic logo gallery: no visible scrollbar or manual controls. */
+.project-detail-page .project-detail-image-wrap.logo-project-slider{
+  justify-self:center;
+  width:min(100%,520px,52svh);
+  height:auto;
+  aspect-ratio:4/5;
+  min-height:0;
+  max-height:none;
+  padding:10px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;
+  scroll-behavior:smooth;
+  border-radius:26px;
+}
+.project-detail-page .project-detail-image-wrap.logo-project-slider::-webkit-scrollbar{
+  display:none!important;
+  width:0!important;
+  height:0!important;
+}
+.project-detail-page .logo-project-slider-track{
+  display:flex;
+  width:100%;
+  height:100%;
+  align-items:stretch;
+}
+.project-detail-page .logo-project-slide{
+  flex:0 0 100%;
+  width:100%;
+  min-width:100%;
+  height:100%;
+  min-height:0;
+  padding:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  scroll-snap-align:start;
+}
+.project-detail-page .logo-project-slide img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  object-position:center;
+  border-radius:12px;
+  animation:none!important;
+  will-change:auto;
+}
+.project-detail-page .logo-project-slider-controls,
+.project-detail-page .logo-slider-hint{display:none!important}
+@media(max-width:1024px){
+ .project-detail-page .project-detail-image-wrap.logo-project-slider{width:min(100%,480px,54svh)}
+}
+@media(max-width:760px){
+ .project-detail-page .project-detail-image-wrap.logo-project-slider{
+  justify-self:center;
+  width:min(100%,420px,54svh);
+  height:auto;
+  aspect-ratio:4/5;
+  padding:8px;
+  border-radius:22px;
+  overflow-x:auto;
+  overflow-y:hidden;
+ }
+ .project-detail-page .logo-project-slide{padding:6px}
+}
+@media(max-width:420px){
+ .project-detail-page .project-detail-image-wrap.logo-project-slider{width:min(100%,360px,52svh)}
+}
+
 </style>
 </head>
 <body>
@@ -184,7 +260,7 @@ body:has(.project-detail-page) .bloom-snowfall span,body:has(.project-detail-pag
 </div>
 <div class="project-detail-image-wrap logo-project-slider" id="logo-project-slider" aria-label="Logo and brand identity image gallery" tabindex="0">
 <div class="logo-project-slider-track" id="logo-project-slider-track"></div>
-<div class="logo-project-slider-controls" aria-label="Image gallery controls"><button type="button" data-slider-prev aria-label="Previous image">←</button><span data-slider-count aria-live="polite">01 / 02</span><button type="button" data-slider-next aria-label="Next image">→</button></div><span class="logo-slider-hint" aria-hidden="true">SWIPE OR USE ARROWS</span>
+
 </div>
 </section>
 <section class="project-detail-bottom"><div><p class="eyebrow">THE CREATIVE APPROACH</p><h2 id="logo-project-approach-title">Building a recognisable <em>identity.</em></h2></div><p id="logo-project-approach"></p></section>
@@ -264,22 +340,18 @@ body:has(.project-detail-page) .bloom-snowfall span,body:has(.project-detail-pag
     '" decoding="async"></div>'
   ).join("");
 
-  // Accessible auto-advancing slider with swipe, keyboard and arrow controls.
+  // Automatic poster-style image slider; native swipe remains available without visible controls.
   let activeIndex = 0;
   let timer = null;
   let resumeTimer = null;
   let hovered = false;
   let interacting = false;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const counter = document.querySelector("[data-slider-count]");
-  const prevButton = document.querySelector("[data-slider-prev]");
-  const nextButton = document.querySelector("[data-slider-next]");
   const stopSlider = () => { if (timer) window.clearInterval(timer); timer = null; };
   const clearResume = () => { if (resumeTimer) window.clearTimeout(resumeTimer); resumeTimer = null; };
   const updateSlider = (index, behavior = "smooth") => {
     activeIndex = (index + project.images.length) % project.images.length;
     slider.scrollTo({ left: activeIndex * slider.clientWidth, behavior });
-    if (counter) counter.textContent = String(activeIndex + 1).padStart(2, "0") + " / " + String(project.images.length).padStart(2, "0");
   };
   const startSlider = () => {
     stopSlider();
@@ -288,28 +360,20 @@ body:has(.project-detail-page) .bloom-snowfall span,body:has(.project-detail-pag
   };
   const scheduleResume = () => {
     clearResume();
-    resumeTimer = window.setTimeout(() => { interacting = false; startSlider(); }, 5000);
+    resumeTimer = window.setTimeout(() => { interacting = false; startSlider(); }, 4500);
   };
-  prevButton?.addEventListener("click", () => { interacting = true; stopSlider(); updateSlider(activeIndex - 1); scheduleResume(); });
-  nextButton?.addEventListener("click", () => { interacting = true; stopSlider(); updateSlider(activeIndex + 1); scheduleResume(); });
   slider.addEventListener("mouseenter", () => { hovered = true; stopSlider(); });
   slider.addEventListener("mouseleave", () => { hovered = false; startSlider(); });
   slider.addEventListener("touchstart", () => { interacting = true; stopSlider(); clearResume(); }, { passive: true });
   slider.addEventListener("touchend", scheduleResume, { passive: true });
   slider.addEventListener("pointerdown", () => { interacting = true; stopSlider(); clearResume(); }, { passive: true });
   slider.addEventListener("pointerup", scheduleResume, { passive: true });
+  slider.addEventListener("pointercancel", scheduleResume, { passive: true });
   slider.addEventListener("scroll", () => {
     activeIndex = Math.max(0, Math.min(project.images.length - 1, Math.round(slider.scrollLeft / Math.max(slider.clientWidth, 1))));
-    if (counter) counter.textContent = String(activeIndex + 1).padStart(2, "0") + " / " + String(project.images.length).padStart(2, "0");
   }, { passive: true });
-  slider.addEventListener("keydown", event => {
-    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-    event.preventDefault(); interacting = true; stopSlider();
-    updateSlider(activeIndex + (event.key === "ArrowRight" ? 1 : -1)); scheduleResume();
-  });
   window.addEventListener("resize", () => updateSlider(activeIndex, "auto"));
   reducedMotion.addEventListener?.("change", startSlider);
-  if (counter) counter.textContent = "01 / " + String(project.images.length).padStart(2, "0");
   startSlider();
 })();
 </script>
