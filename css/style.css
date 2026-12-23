@@ -3998,3 +3998,16 @@ img,video,canvas,iframe{max-width:100%}
   letter-spacing:.18em!important;
   text-transform:uppercase!important;
 }
+
+
+/* Make service names in both pricing lists use the same text scale. */
+.pricing-page .template-price-row .individual-price-name{
+  font-size:clamp(22px,3vw,38px)!important;
+  font-weight:650!important;
+  letter-spacing:-.04em!important;
+}
+@media(max-width:760px){
+  .pricing-page .template-price-row .individual-price-name{
+    font-size:clamp(18px,5vw,24px)!important;
+  }
+}
