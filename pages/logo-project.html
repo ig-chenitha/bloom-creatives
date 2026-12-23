@@ -33,6 +33,56 @@
 .logo-slider-hint{position:absolute;right:22px;bottom:18px;z-index:2;padding:7px 11px;border:1px solid var(--ln);border-radius:999px;background:rgba(10,10,14,.72);color:var(--mut);font-size:10px;letter-spacing:.08em;pointer-events:none}
 @media(max-width:760px){.logo-project-slide{padding:8px}.logo-project-slide img{height:340px;max-height:340px}}
 @media(prefers-reduced-motion:reduce){.logo-project-slide img{animation:none!important}.logo-project-slider{scroll-behavior:auto}}
+
+
+/* Dedicated logo-project refinements. Navbar styles and markup remain untouched. */
+.project-detail-page{padding-top:clamp(132px,10vw,156px)!important}
+.project-detail-page .project-back-link{display:none!important}
+.project-detail-page .project-detail-hero{gap:clamp(30px,5vw,76px);align-items:center}
+.project-detail-page .project-detail-copy .eyebrow,
+.project-detail-page .project-detail-bottom .eyebrow,
+.project-detail-page .project-software-section .eyebrow{color:#fff!important}
+.project-detail-page .project-detail-description{max-width:560px;font-size:15px;line-height:1.75}
+.project-detail-page .project-detail-bottom{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:clamp(28px,5vw,72px);margin-top:clamp(42px,5vw,68px);padding-top:clamp(24px,2.6vw,36px)}
+.project-detail-page .project-detail-bottom h2,
+.project-detail-page .project-software-section h2{max-width:11ch;font-size:clamp(36px,4.4vw,64px);line-height:1.02;text-wrap:balance}
+.project-detail-page .project-detail-bottom>p{max-width:620px;margin:0;padding-top:2px;font-size:15px;line-height:1.8}
+.project-detail-page .project-detail-bottom h2 em,
+.project-detail-page .project-software-section h2 em{color:#fff!important;background:none!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#fff!important}
+.project-detail-page .project-software-section{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(28px,5vw,72px);margin-top:clamp(42px,5vw,68px);padding-top:clamp(24px,2.6vw,36px)}
+.project-detail-page .project-software-items{min-width:0}
+.project-detail-page .project-software-list{min-width:0;align-items:center;gap:18px;padding:clamp(18px,2vw,26px);border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.045);box-shadow:none}
+.project-detail-page .project-software-mark{width:58px;height:58px;border-radius:15px;background:#fff!important;color:#080808!important;font-weight:600}
+.project-detail-page .project-software-list strong{color:#fff;font-size:15.5px}
+.project-detail-page .project-software-list p{color:rgba(255,255,255,.68);font-size:13px;line-height:1.6}
+.project-detail-page .project-detail-image-wrap{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.16);box-shadow:none}
+.project-detail-page .logo-project-slider{scrollbar-color:rgba(255,255,255,.25) transparent}
+.project-detail-page .logo-slider-hint{border-color:rgba(255,255,255,.18);background:rgba(0,0,0,.78);color:rgba(255,255,255,.76)}
+.project-detail-page .project-detail-cta{margin-top:clamp(34px,4vw,54px);padding-top:0;align-items:center;gap:16px}
+.project-detail-page .project-detail-cta a{border-color:rgba(255,255,255,.24)!important;background:rgba(255,255,255,.075)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)!important}
+.project-detail-page .project-detail-cta a:hover{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.42)!important;box-shadow:0 10px 28px rgba(0,0,0,.22)!important}
+.project-detail-page .project-detail-cta a>span{background:#fff!important;color:#080808!important}
+.project-detail-page .project-detail-cta a::before{background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 48%)!important}
+body:has(.project-detail-page) .bloom-snowfall{opacity:.16!important}
+@media(max-width:900px){
+ .project-detail-page{padding-top:112px!important}
+ .project-detail-page .project-detail-bottom,.project-detail-page .project-software-section{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:44px;padding-top:26px}
+ .project-detail-page .project-detail-bottom h2,.project-detail-page .project-software-section h2{max-width:100%;font-size:clamp(34px,6.2vw,54px)}
+ .project-detail-page .project-detail-bottom>p{max-width:100%}
+}
+@media(max-width:760px){
+ .project-detail-page{padding-top:94px!important}
+ .project-detail-page .project-detail-bottom,.project-detail-page .project-software-section{gap:18px;margin-top:36px;padding-top:22px}
+ .project-detail-page .project-detail-bottom h2,.project-detail-page .project-software-section h2{font-size:clamp(32px,8.5vw,44px)}
+ .project-detail-page .project-software-list{padding:16px;gap:14px}
+ .project-detail-page .project-software-mark{width:48px;height:48px}
+ .project-detail-page .project-detail-cta{margin-top:30px;gap:12px}
+}
+@media(max-width:520px){
+ .project-detail-page{padding-top:86px!important}
+ .project-detail-page .project-detail-cta a{width:100%;justify-content:center}
+}
+
 </style>
 </head>
 <body>
@@ -44,7 +94,6 @@
     <a class="nav-cta" href="contact.html">LET'S CONNECT <span>↗</span></a>
   </header>
 <main class="project-detail-page section-wrap">
-<a class="project-back-link" href="gallery.html">← BACK TO SELECTED WORK</a>
 <section class="project-detail-hero">
 <div class="project-detail-copy">
 <div class="section-index">SELECTED WORK <span>— PROJECT DETAILS</span></div>
@@ -72,7 +121,7 @@
       id: "spyre-identity",
       title: "Spyre Brand Identity Design",
       category: "LOGO & BRAND IDENTITY",
-      description: "A visual identity concept for Spyre, built around a distinctive logo and a cohesive brand presentation. The design explores how a clear mark can give a brand a recognisable and consistent visual presence.",
+      description: "A considered brand identity for Spyre, centred on a distinctive logo mark and a consistent visual language. The project explores how clear typography, balanced proportions and adaptable vector artwork can create a recognisable identity across digital and print applications.",
       style: "Minimal • Modern • Bold • Brand-Focused",
       images: [
         { src: "../assets/logos/Spyre%20Logo.png", alt: "Spyre logo design" },
@@ -83,13 +132,13 @@
         ["Ai", "Adobe Illustrator", "Logo creation, vector artwork and brand identity development."]
       ],
       approachTitle: "Building a recognisable identity.",
-      approach: "The identity is centred on a distinctive logo mark and a consistent visual direction. The goal is to create a mark that feels clear, memorable and adaptable across different brand touchpoints. The logo artwork was developed in Adobe Illustrator, allowing the design to remain clean and scalable for different applications."
+      approach: "The Spyre identity is shaped around a distinctive logo mark that gives the brand a clear and memorable visual starting point. The design process focuses on proportion, simplicity and carefully considered lettering so the mark remains recognisable at different sizes. Adobe Illustrator was used to refine the artwork as clean, scalable vector graphics, making it suitable for both digital and print use. The wider visual direction is intended to stay consistent across brand touchpoints, creating a flexible identity system rather than a logo that only works in one presentation. Every detail supports clarity, recognition and a confident brand presence."
     },
     {
       id: "tobaco-identity",
       title: "Tobaco Brand Identity Design",
       category: "LOGO & BRAND IDENTITY",
-      description: "A playful visual identity for Tobaco, pairing a distinctive organic letterform logo with a rich green and warm cream colour palette. The identity is presented across packaging, apparel, signage and promotional applications.",
+      description: "A playful brand identity for Tobaco, built around a distinctive organic letterform logo and a rich green-and-cream palette. The visual system brings the custom lettering and supporting applications together to create a bold, cohesive and memorable brand presence.",
       style: "Organic • Playful • Bold • Nature-Inspired",
       images: [
         { src: "../assets/logos/Tobaco%20Logo.png", alt: "Tobaco logo design" },
@@ -99,8 +148,8 @@
       tools: [
         ["Ai", "Adobe Illustrator", "Logo creation, vector artwork and brand identity development."]
       ],
-      approachTitle: "Giving a brand a distinctive character.",
-      approach: "The visual direction brings together an expressive logo, a recognisable green-and-cream palette and consistent applications across packaging and brand touchpoints. The identity aims to feel memorable, cohesive and easy to recognise in both digital and physical settings."
+      approachTitle: "A distinctive mark with character.",
+      approach: "The Tobaco identity is built around a custom letterform logo designed to feel expressive, recognisable and full of personality. Its soft organic curves give the wordmark a playful character, while the deep green and warm cream palette creates a strong contrast that feels grounded and memorable. The logo is treated as the centre of the visual system, allowing its distinctive lettering to carry the brand across different applications. The presentation focuses on clarity, balance and consistency so the identity feels cohesive rather than like a standalone mark. Together, the typography, colour and overall art direction create a bold visual presence that can be carried into packaging, apparel, signage and promotional materials."
     }
   ];
 
