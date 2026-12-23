@@ -4659,3 +4659,13 @@ a.wp-view-button:hover > span,
     backdrop-filter:blur(24px) saturate(150%)!important;
   }
 }
+
+/* Ensure the desktop header Contact CTA receives pointer clicks. */
+@media (min-width:901px){
+  .site-header > .nav-cta{
+    pointer-events:auto!important;
+    position:relative;
+    z-index:61;
+    cursor:pointer;
+  }
+}
