@@ -690,6 +690,30 @@ body:has(.project-detail-page) .bloom-snowfall{opacity:.16!important}
  const projectImageWrap=document.getElementById("project-images");
  if(projectImages.length>1) projectImageWrap.classList.add("has-horizontal-gallery");
  projectImageWrap.innerHTML=projectImages.map((src,index)=>'<img class="project-gallery-image" src="'+escapeHtml(src)+'" alt="'+escapeHtml(project.alt||project.title)+'"'+(index===0?' loading="eager" fetchpriority="high"':' loading="lazy"')+' decoding="async">').join("");
+ if(projectImages.length>1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  let autoScrollTimer=null;
+  let paused=false;
+  const startAutoScroll=()=>{
+   if(autoScrollTimer || paused) return;
+   autoScrollTimer=window.setInterval(()=>{
+    const max=projectImageWrap.scrollWidth-projectImageWrap.clientWidth;
+    if(max<=0) return;
+    if(projectImageWrap.scrollLeft>=max-8){
+     projectImageWrap.scrollTo({left:0,behavior:"smooth"});
+    }else{
+     projectImageWrap.scrollBy({left:projectImageWrap.clientWidth*.78,behavior:"smooth"});
+    }
+   },3200);
+  };
+  const stopAutoScroll=()=>{if(autoScrollTimer){clearInterval(autoScrollTimer);autoScrollTimer=null;}};
+  projectImageWrap.addEventListener("mouseenter",()=>{paused=true;stopAutoScroll();});
+  projectImageWrap.addEventListener("mouseleave",()=>{paused=false;startAutoScroll();});
+  projectImageWrap.addEventListener("focusin",()=>{paused=true;stopAutoScroll();});
+  projectImageWrap.addEventListener("focusout",()=>{paused=false;startAutoScroll();});
+  projectImageWrap.addEventListener("touchstart",()=>{paused=true;stopAutoScroll();},{passive:true});
+  projectImageWrap.addEventListener("touchend",()=>{paused=false;window.setTimeout(startAutoScroll,1800);},{passive:true});
+  startAutoScroll();
+ }
  document.getElementById("project-software-list").innerHTML=project.tools.map(tool=>'<div class="project-software-list"><span class="project-software-mark">'+escapeHtml(tool[0])+'</span><div><strong>'+escapeHtml(tool[1])+'</strong><p>'+escapeHtml(tool[2])+'</p></div></div>').join("");
 
 })();
