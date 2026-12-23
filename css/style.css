@@ -4430,3 +4430,78 @@ img,video,canvas,iframe{max-width:100%}
   color:#fff!important;
   box-shadow:none!important;
 }
+
+
+/* Restore visible arrow glyphs inside the circular button indicators. */
+a.nav-cta > span,
+a.primary-btn > span,
+a.text-link > span,
+a.bloom-about-button > span,
+a.about-work-btn > span,
+a.pricing-button > span,
+a.pricing-custom-link > span,
+a.wp-view-button > span,
+a.mobile-contact-button > b,
+.contact-send > span,
+.feedback-submit > span,
+.admin-primary > span,
+.drive-gallery-action a > span,
+.project-detail-cta a > span{
+  display:inline-grid!important;
+  place-items:center!important;
+  flex:0 0 34px!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  padding:0!important;
+  margin:0!important;
+  border-radius:50%!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:18px!important;
+  font-style:normal!important;
+  font-weight:700!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+  text-indent:0!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  overflow:visible!important;
+  transform:none;
+}
+a.nav-cta > span,
+a.mobile-contact-button > b{
+  background:#fff!important;
+  color:var(--violet-deep,#5542bd)!important;
+}
+a.primary-btn > span,
+a.bloom-about-button > span,
+a.about-work-btn > span,
+a.pricing-custom-link > span,
+.contact-send > span,
+.feedback-submit > span,
+.admin-primary > span,
+.drive-gallery-action a > span,
+.project-detail-cta a > span{
+  background:var(--violet)!important;
+  color:#fff!important;
+}
+a.text-link > span,
+a.pricing-button > span,
+a.wp-view-button > span{
+  background:#fff!important;
+  color:var(--violet-deep,#5542bd)!important;
+}
+a.nav-cta:hover > span,
+a.primary-btn:hover > span,
+a.text-link:hover > span,
+a.bloom-about-button:hover > span,
+a.about-work-btn:hover > span,
+a.pricing-button:hover > span,
+a.pricing-custom-link:hover > span,
+a.wp-view-button:hover > span,
+.contact-send:hover > span,
+.feedback-submit:hover > span,
+.admin-primary:hover > span{
+  transform:rotate(45deg)!important;
+}
