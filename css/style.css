@@ -4626,3 +4626,22 @@ a.wp-view-button:hover > span,
     backdrop-filter:blur(24px) saturate(150%)!important;
   }
 }
+
+
+/* Slightly reduce navbar Bloom logo size consistently across desktop and mobile. */
+.site-header .brand img{
+  width:112px!important;
+  max-height:27px!important;
+}
+@media(max-width:900px){
+  .site-header .brand img{
+    width:104px!important;
+    max-height:25px!important;
+  }
+}
+@media(max-width:420px){
+  .site-header .brand img{
+    width:98px!important;
+    max-height:24px!important;
+  }
+}
