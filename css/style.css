@@ -3986,3 +3986,15 @@ img,video,canvas,iframe{max-width:100%}
     margin:0!important;
   }
 }
+
+
+/* Match the two pricing section eyebrow labels across every viewport. */
+.pricing-page .individual-pricing-heading > .eyebrow{
+  display:flex;
+  align-items:center;
+  font-size:12px!important;
+  line-height:1.35!important;
+  font-weight:600!important;
+  letter-spacing:.18em!important;
+  text-transform:uppercase!important;
+}
