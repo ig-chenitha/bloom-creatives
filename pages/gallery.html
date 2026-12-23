@@ -56,7 +56,11 @@
 <button class="work-filter" type="button" data-filter="other" aria-pressed="false">Other Designs <span>00</span></button>
 </div>
 <div class="work-gallery-grid">
-<article class="work-card"><button class="work-image-button" type="button" data-full="../assets/posters/Lewis%20Hamilton%2007.png" data-category="visual" aria-label="View Lewis Hamilton poster full size"><img src="../assets/posters/Lewis%20Hamilton%2007.png" alt="Lewis Hamilton poster" decoding="async" loading="lazy"></button><div class="work-card-meta"><span>01 / SPORTS POSTER</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Lewis Hamilton </h3><a class="project-details-link" href="project.html?project=lewis-hamilton-07">VIEW DETAILS ↗</a></div></article>
+<article class="work-card"><div class="gallery-theme-slider" data-auto-scroll="true" aria-label="Lewis Hamilton poster variations">
+<button class="work-image-button gallery-slide" type="button" data-full="../assets/posters/Lewis%20Hamilton%2007.png" data-category="visual" aria-label="View Lewis Hamilton 07 poster full size"><img src="../assets/posters/Lewis%20Hamilton%2007.png" alt="Lewis Hamilton poster variation 07" decoding="async" loading="lazy"></button>
+<button class="work-image-button gallery-slide" type="button" data-full="../assets/posters/Lewis%20Hamilton%2005.png" data-category="visual" aria-label="View Lewis Hamilton 05 poster full size"><img src="../assets/posters/Lewis%20Hamilton%2005.png" alt="Lewis Hamilton poster variation 05" decoding="async" loading="lazy"></button>
+<button class="work-image-button gallery-slide" type="button" data-full="../assets/posters/Lewis%20Hamilton%2008.png" data-category="visual" aria-label="View Lewis Hamilton 08 poster full size"><img src="../assets/posters/Lewis%20Hamilton%2008.png" alt="Lewis Hamilton poster variation 08" decoding="async" loading="lazy"></button>
+</div><div class="work-card-meta"><span>01 / SPORTS POSTER</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Lewis Hamilton</h3><a class="project-details-link" href="project.html?project=lewis-hamilton-07">VIEW DETAILS ↗</a></div></article>
 <article class="work-card"><button class="work-image-button" type="button" data-full="../assets/posters/Billie%20Eilish%2004.webp" data-category="visual" aria-label="View Billie Eilish design full size"><img src="../assets/posters/Billie%20Eilish%2004.webp" alt="Billie Eilish design" decoding="async" loading="lazy"></button><div class="work-card-meta"><span>02 / MUSIC POSTER</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Billie Eilish Music-Inspired Design</h3><a class="project-details-link" href="project.html?project=billie-eilish">VIEW DETAILS ↗</a></div></article>
 <article class="work-card"><button class="work-image-button" type="button" data-full="../assets/posters/Hamburger%20Designs%2002.png" data-category="advertising" aria-label="View Hamburger promotion design full size"><img src="../assets/posters/Hamburger%20Designs%2002.png" alt="Hamburger promotion design" decoding="async" loading="lazy"></button><div class="work-card-meta"><span>15 / ADVERTISING POSTER</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Hamburger Promotion</h3><a class="project-details-link" href="project.html?project=hamburger-promotion">VIEW DETAILS ↗</a></div></article>
 <article class="work-card"><button class="work-image-button" type="button" data-full="../assets/posters/Coffee%20Poster.webp" data-category="advertising" aria-label="View Oreo Shake design full size"><img src="../assets/posters/Coffee%20Poster.webp" alt="Oreo Shake design" decoding="async" loading="lazy"></button><div class="work-card-meta"><span>04 / ADVERTISING POSTER</span><span>SELECTED WORK</span></div><div class="work-card-bottom"><h3>Oreo Shake Promotion</h3><a class="project-details-link" href="project.html?project=oreo-shake">VIEW DETAILS ↗</a></div></article>
@@ -112,6 +116,20 @@
  if(mobileView.addEventListener)mobileView.addEventListener("change",()=>{expanded=false;updateGallery();});
  else mobileView.addListener(()=>{expanded=false;updateGallery();});
  updateGallery();
+ document.querySelectorAll(".gallery-theme-slider[data-auto-scroll='true']").forEach(slider=>{
+  let timer=null,paused=false;
+  const start=()=>{if(timer||paused)return;timer=setInterval(()=>{
+   const max=slider.scrollWidth-slider.clientWidth;if(max<=4)return;
+   if(slider.scrollLeft>=max-8)slider.scrollTo({left:0,behavior:"smooth"});
+   else slider.scrollBy({left:slider.clientWidth*.88,behavior:"smooth"});
+  },3000);};
+  const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
+  slider.addEventListener("mouseenter",()=>{paused=true;stop();});
+  slider.addEventListener("mouseleave",()=>{paused=false;start();});
+  slider.addEventListener("touchstart",()=>{paused=true;stop();},{passive:true});
+  slider.addEventListener("touchend",()=>{paused=false;setTimeout(start,1500);},{passive:true});
+  start();
+ });
  box.addEventListener("click",event=>{if(event.target===box||event.target.closest(".work-lightbox-close"))close();});
  document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
 })();
