@@ -245,7 +245,7 @@ body:has(.project-detail-page) .bloom-snowfall{opacity:.16!important}
 <main class="project-detail-page section-wrap">
 <section class="project-detail-hero">
 <div class="project-detail-copy"><div class="section-index">SELECTED WORK <span>— PROJECT DETAILS</span></div><p class="eyebrow" id="project-category">CREATIVE PROJECT</p><h1 id="project-title">Ideas made <em>visible.</em></h1><p class="project-detail-description" id="project-description"></p><div class="project-style-wrap"><span class="project-detail-label">STYLE</span><p id="project-style"></p></div><div class="project-tags-wrap"><span class="project-detail-label">TAGS</span><div id="project-tags"></div></div></div>
-<div class="project-detail-image-wrap"><img id="project-image" src="" alt="" loading="eager" decoding="async" fetchpriority="high"></div>
+<div class="project-detail-image-wrap" id="project-images" aria-label="Project poster gallery"></div>
 </section>
 
 
@@ -605,6 +605,11 @@ body:has(.project-detail-page) .bloom-snowfall{opacity:.16!important}
        "description": "A motorsport-inspired sports poster celebrating Lewis Hamilton, built around a bold athlete-focused composition and a strong visual atmosphere.",
        "style": "Motorsport • Sports Editorial • Bold • Cinematic",
        "image": "../assets/posters/Lewis%20Hamilton%2007.png",
+       "images": [
+         "../assets/posters/Lewis%20Hamilton%2007.png",
+         "../assets/posters/Lewis%20Hamilton%2005.png",
+         "../assets/posters/Lewis%20Hamilton%2008.png"
+       ],
        "alt": "Lewis Hamilton 07 motorsport-inspired sports poster.",
        "tags": [
          "Poster Design",
@@ -645,8 +650,8 @@ body:has(.project-detail-page) .bloom-snowfall{opacity:.16!important}
  document.getElementById("project-approach").textContent=project.approach||"";
  const escapeHtml=value=>String(value).replace(/[&<>]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[char]));
  document.getElementById("project-tags").innerHTML=project.tags.map(tag=>"<span class=\"project-tag\">"+escapeHtml(tag)+"</span>").join("");
- const image=document.getElementById("project-image");image.loading="eager";image.decoding="async";image.fetchPriority="high";image.src=project.image;image.alt=project.title;
- image.alt=project.alt;
+ const projectImages=project.images||[project.image];
+ document.getElementById("project-images").innerHTML=projectImages.map((src,index)=>'<img class="project-gallery-image" src="'+escapeHtml(src)+'" alt="'+escapeHtml(project.alt||project.title)+'"'+(index===0?' loading="eager" fetchpriority="high"':' loading="lazy"')+' decoding="async">').join("");
  document.getElementById("project-software-list").innerHTML=project.tools.map(tool=>'<div class="project-software-list"><span class="project-software-mark">'+escapeHtml(tool[0])+'</span><div><strong>'+escapeHtml(tool[1])+'</strong><p>'+escapeHtml(tool[2])+'</p></div></div>').join("");
 
 })();
