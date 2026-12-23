@@ -4056,3 +4056,135 @@ img,video,canvas,iframe{max-width:100%}
     max-width:calc(100vw - 480px)!important;
   }
 }
+
+
+/* Desktop first-screen layout: consistent viewport-fit hero sections across public pages. */
+@media (min-width:1025px){
+  /* Home */
+  body:not(.bloom-digital-page) main > .hero{
+    margin-top:14px;
+    margin-bottom:14px;
+  }
+  body:not(.bloom-digital-page) main > .hero .hero-stage{
+    min-height:calc(100svh - 28px);
+    height:calc(100svh - 28px);
+  }
+
+  /* Inner-page first sections */
+  main.gallery-page > .gallery-hero,
+  main.designer-page > .designer-hero,
+  main.contact-page > .contact-hero,
+  main > .feedback,
+  main.pricing-page > .pricing-hero,
+  main.digital-store-main > .digital-store-hero{
+    min-height:calc(100svh - 18px);
+    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding-top:112px!important;
+    padding-bottom:34px!important;
+  }
+
+  main.gallery-page > .gallery-hero h1,
+  main.designer-page > .designer-hero h1,
+  main.contact-page > .contact-hero h1,
+  main > .feedback h2,
+  main.pricing-page > .pricing-hero h1,
+  main.digital-store-main > .digital-store-hero h1{
+    font-size:clamp(48px,6.2vw,96px);
+    line-height:.98;
+    margin-top:12px;
+    margin-bottom:12px;
+  }
+
+  main.gallery-page > .gallery-hero .gallery-intro,
+  main.contact-page > .contact-hero .contact-page-intro,
+  main.pricing-page > .pricing-hero .gallery-intro,
+  main.digital-store-main > .digital-store-hero .gallery-intro{
+    margin-top:12px;
+    margin-bottom:12px;
+    max-width:680px;
+    font-size:15px;
+    line-height:1.5;
+  }
+
+  main.gallery-page > .gallery-hero .gallery-hero-foot,
+  main.pricing-page > .pricing-hero .gallery-hero-foot{
+    margin-top:auto;
+    padding-top:28px;
+  }
+
+  main.digital-store-main > .digital-store-hero .digital-store-search{
+    margin-top:22px;
+    margin-bottom:14px;
+  }
+  main.digital-store-main > .digital-store-hero .digital-store-filters{
+    gap:8px;
+  }
+  main.digital-store-main > .digital-store-hero .digital-store-filters button{
+    padding:9px 13px;
+    font-size:11px;
+  }
+
+  main.contact-page > .contact-hero .contact-page-heading{
+    margin:14px 0 22px;
+    gap:36px;
+  }
+  main.contact-page > .contact-hero .contact-page-grid{
+    gap:14px;
+  }
+  main.contact-page > .contact-hero .contact-info,
+  main.contact-page > .contact-hero .contact-form{
+    padding:22px 26px;
+  }
+  main.contact-page > .contact-hero .contact-info h2{
+    margin:18px 0 10px;
+    font-size:clamp(26px,2.5vw,38px);
+  }
+  main.contact-page > .contact-hero .contact-info>p{
+    margin-bottom:12px;
+    font-size:13px;
+  }
+  main.contact-page > .contact-hero .contact-method{
+    padding:9px 12px;
+    margin-top:7px;
+  }
+  main.contact-page > .contact-hero .contact-method-icon{
+    width:34px;
+    height:34px;
+  }
+  main.contact-page > .contact-hero .contact-field>span{
+    margin:10px 0 6px;
+  }
+  main.contact-page > .contact-hero .contact-field input,
+  main.contact-page > .contact-hero .contact-field select,
+  main.contact-page > .contact-hero .contact-field textarea{
+    padding:9px 12px;
+    font-size:13px;
+  }
+  main.contact-page > .contact-hero .contact-field textarea{
+    min-height:64px;
+    max-height:82px;
+  }
+
+  main > .feedback{
+    padding-top:112px!important;
+  }
+  main > .feedback .section-heading{
+    margin-bottom:20px;
+  }
+  main > .feedback .feedback-layout{
+    gap:28px;
+  }
+  main > .feedback .feedback-mark{
+    font-size:clamp(76px,8vw,120px);
+  }
+  main > .feedback .feedback-intro h3{
+    margin:16px 0 10px;
+    font-size:clamp(28px,3vw,42px);
+  }
+  main > .feedback .feedback-form{
+    padding:22px 26px;
+  }
+}
