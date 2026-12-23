@@ -4315,3 +4315,40 @@ img,video,canvas,iframe{max-width:100%}
     margin-left:clamp(8px,1.2vw,18px)!important;
   }
 }
+
+
+/* Desktop Digital Store: move the template search field into the open right-hand hero area. */
+@media (min-width:1025px){
+  body.bloom-digital-page main.digital-store-main > .digital-store-hero{
+    position:relative!important;
+  }
+  body.bloom-digital-page main.digital-store-main > .digital-store-hero .digital-store-search{
+    position:absolute!important;
+    top:43%!important;
+    right:5.5%!important;
+    width:min(34%,500px)!important;
+    max-width:500px!important;
+    margin:0!important;
+    z-index:2!important;
+  }
+  body.bloom-digital-page main.digital-store-main > .digital-store-hero .digital-store-search label{
+    display:block!important;
+    position:static!important;
+    width:auto!important;
+    height:auto!important;
+    margin:0 0 10px!important;
+    overflow:visible!important;
+    clip:auto!important;
+    white-space:normal!important;
+    color:rgba(255,255,255,.88)!important;
+    font-size:15px!important;
+    font-weight:600!important;
+  }
+  body.bloom-digital-page main.digital-store-main > .digital-store-hero .digital-store-search input{
+    width:100%!important;
+  }
+  body.bloom-digital-page main.digital-store-main > .digital-store-hero .digital-template-filter-bar{
+    margin-top:30px!important;
+    max-width:100%!important;
+  }
+}
