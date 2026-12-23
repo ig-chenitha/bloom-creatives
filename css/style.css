@@ -337,9 +337,8 @@ main.gallery-page,main.designer-page,main.contact-page{display:block}
 .work-image-button{position:relative;display:block;width:100%;padding:0;border:0;border-radius:var(--r-md);overflow:hidden;background:var(--ink-2);cursor:zoom-in;aspect-ratio:4/5}
 .gallery-theme-slider{display:flex;gap:12px;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:var(--r-md)}
 .gallery-theme-slider::-webkit-scrollbar{display:none}
-.gallery-theme-slider .work-image-button.gallery-slide{flex:0 0 86%;width:86%;aspect-ratio:4/5;scroll-snap-align:start}
+.gallery-theme-slider .work-image-button.gallery-slide{flex:0 0 100%;width:100%;min-width:100%;aspect-ratio:4/5;scroll-snap-align:start}
 .gallery-theme-slider .gallery-slide img{width:100%;height:100%;object-fit:cover}
-@media(max-width:760px){.gallery-theme-slider .work-image-button.gallery-slide{flex-basis:88%;width:88%}}
 
 .work-image-button img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .work-image-button:hover img{transform:scale(1.06)}
