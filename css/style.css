@@ -4635,3 +4635,13 @@ a.wp-view-button:hover > span,
     max-height:23px!important;
   }
 }
+
+/* Final desktop logo size override: beats the later desktop navbar width rule. */
+@media (min-width:1025px){
+  .site-header > .nav-shell .brand img{
+    width:94px!important;
+    max-width:94px!important;
+    max-height:23px!important;
+    height:auto!important;
+  }
+}
