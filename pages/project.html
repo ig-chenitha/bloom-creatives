@@ -176,11 +176,6 @@ body:has(.project-detail-page) footer.section-wrap{
   .project-detail-page{
     padding-top:88px;
   }
-  .project-back-link{
-    margin-bottom:22px;
-    padding:10px 14px;
-    font-size:10px;
-  }
   .project-detail-copy h1{
     font-size:clamp(32px,9vw,42px);
   }
@@ -602,7 +597,7 @@ body:has(.project-detail-page) .bloom-snowfall{opacity:.16!important}
    ];
  const id=new URLSearchParams(window.location.search).get("project");
  const project=projects.find(item=>item.id===id);
- if(!project){document.querySelector(".project-detail-page").innerHTML='<div class="project-not-found"><p class="eyebrow">PROJECT NOT FOUND</p><h1>This work is not <em>available.</em></h1><a class="primary-btn" href="gallery.html">BACK TO SELECTED WORK ↗</a></div>';return;}
+ if(!project){document.querySelector(".project-detail-page").innerHTML='<div class="project-not-found"><p class="eyebrow">PROJECT NOT FOUND</p><h1>This work is not <em>available.</em></h1></div>';return;}
  document.title=project.title+" | BLOOM CREATIVES";
  const pageUrl=window.location.origin+window.location.pathname+"?project="+encodeURIComponent(project.id);
  document.querySelector('link[rel="canonical"]')?.setAttribute("href",pageUrl);
