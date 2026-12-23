@@ -216,15 +216,3 @@ if (feedbackForm && window.supabase) {
 
   ctaObserver.observe(pageCta);
 })();
-
-
-// Keep the desktop navigation visually solid while the page scrolls.
-(() => {
-  const header = document.querySelector(".site-header");
-  if (!header) return;
-  const updateHeaderScrollState = () => {
-    header.classList.toggle("scrolled", window.scrollY > 24);
-  };
-  updateHeaderScrollState();
-  window.addEventListener("scroll", updateHeaderScrollState, { passive: true });
-})();
