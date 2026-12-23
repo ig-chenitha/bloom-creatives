@@ -89,14 +89,16 @@
  const grid=document.querySelector(".work-gallery-grid");
  const moreWrap=document.querySelector(".gallery-see-more-wrap");
  const moreButton=document.getElementById("gallery-see-more");
- // Newest additions are written at the end of the HTML; move them to the front automatically.
- const cards=[...grid.querySelectorAll(".work-card")].reverse();
- cards.forEach(card=>grid.appendChild(card));
- // Keep the visible sequence numbers correct after automatic sorting.
+ // Newest additions are placed at the end of the HTML.
+ // Prepending each card in source order automatically reverses the display order.
+ const cards=[...grid.querySelectorAll(".work-card")];
+ cards.forEach(card=>grid.prepend(card));
+ cards.reverse();
+ // Re-number cards to match their displayed order.
  cards.forEach((card,index)=>{
   const number=String(index+1).padStart(2,"0");
   const meta=card.querySelector(".work-card-meta span");
-  if(meta)meta.textContent=meta.textContent.replace(/^\\d+\\s*\\//,number+" /");
+  if(meta)meta.textContent=meta.textContent.replace(/^\d+\s*\//,number+" /");
  });
  let selectedCategory="all",expanded=false;
  const mobileView=window.matchMedia("(max-width:760px)");
