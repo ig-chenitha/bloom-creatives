@@ -4043,3 +4043,16 @@ img,video,canvas,iframe{max-width:100%}
     line-height:1.5;
   }
 }
+
+
+/* Desktop-only layout corrections: prevent the hero wrapper adding empty height
+   and keep the centered navigation inside compact laptop widths. */
+@media (min-width:1025px){
+  body:not(.private-page) main > .hero{
+    padding-top:0!important;
+    padding-bottom:0!important;
+  }
+  .site-header .navlinks{
+    max-width:calc(100vw - 480px)!important;
+  }
+}
