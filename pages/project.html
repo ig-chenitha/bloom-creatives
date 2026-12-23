@@ -227,6 +227,13 @@ body:has(.project-detail-page) .bloom-snowfall{opacity:.16!important}
 }
 @media(max-width:520px){.project-detail-page .project-detail-cta a{width:100%;justify-content:center}}
 
+
+/* Add breathing room below the fixed navbar on desktop project pages. */
+@media (min-width:1025px){
+  main.project-detail-page.section-wrap{
+    padding-top:clamp(112px,8.5vw,144px)!important;
+  }
+}
 </style></head>
 <body>
 <header class="site-header"><div class="nav-shell">
