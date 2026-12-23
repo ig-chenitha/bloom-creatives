@@ -4188,3 +4188,36 @@ img,video,canvas,iframe{max-width:100%}
     padding:22px 26px;
   }
 }
+
+
+/* Digital Store desktop hero: keep its search and all category filters within the first screen. */
+@media (min-width:1025px){
+  body.bloom-digital-page main.digital-store-main > .digital-store-hero{
+    min-height:calc(100svh - 150px)!important;
+    height:auto!important;
+    box-sizing:border-box!important;
+    padding-top:34px!important;
+    padding-bottom:28px!important;
+    justify-content:center!important;
+  }
+  body.bloom-digital-page main.digital-store-main > .digital-store-hero h1{
+    font-size:clamp(58px,6.2vw,100px)!important;
+    line-height:.98!important;
+    margin:12px 0!important;
+  }
+  body.bloom-digital-page main.digital-store-main > .digital-store-hero > .gallery-intro{
+    margin:10px 0 0!important;
+    line-height:1.5!important;
+  }
+  body.bloom-digital-page main.digital-store-main > .digital-store-hero .digital-store-search{
+    margin:20px 0 14px!important;
+  }
+  body.bloom-digital-page main.digital-store-main > .digital-store-hero .digital-template-filter-bar{
+    gap:8px!important;
+    margin:16px 0 0!important;
+  }
+  body.bloom-digital-page main.digital-store-main > .digital-store-hero .digital-template-filter-bar .work-filter{
+    padding:10px 14px!important;
+    font-size:11px!important;
+  }
+}
