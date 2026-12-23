@@ -19,15 +19,15 @@
 </div></header>
   <a class="mobile-contact-button" href="contact.html"><span>LET’S CONNECT</span><b>↗</b></a>
 
-<main class="digital-store-main">
+<main class="digital-store-main" id="top">
   <section class="digital-store-hero section-wrap"><div class="section-index">BLOOM CREATIVES <span>— DIGITAL PRODUCTS</span></div><p class="eyebrow">DESIGNED TO MAKE YOUR NEXT IDEA EASIER</p><h1>Find it. Edit it.<br><em>Make it yours.</em></h1><p class="gallery-intro">Explore ready-to-customize Canva templates for business, events, personal branding and everyday creative projects.</p>
     <div class="digital-store-search"><label class="sr-only" for="template-search">Search templates</label><input id="template-search" type="search" placeholder="Search templates..." autocomplete="off"><span>⌕</span></div>
     <div class="work-filter-bar digital-template-filter-bar" role="group" aria-label="Filter templates">
       <button class="work-filter active" type="button" data-template-filter="all" aria-pressed="true">All Templates</button>
-      <button class="work-filter" type="button" data-template-filter="cv" aria-pressed="false">CV Templates</button>
-      <button class="work-filter" type="button" data-template-filter="proposal" aria-pressed="false">Proposal Templates</button>
+      <button class="work-filter" type="button" id="cv" data-template-filter="cv" aria-pressed="false">CV Templates</button>
+      <button class="work-filter" type="button" id="proposal" data-template-filter="proposal" aria-pressed="false">Proposal Templates</button>
       <button class="work-filter" type="button" data-template-filter="presentation" aria-pressed="false">Presentation Templates</button>
-      <button class="work-filter" type="button" data-template-filter="social" aria-pressed="false">Social Media Templates</button>
+      <button class="work-filter" type="button" id="social" data-template-filter="social" aria-pressed="false">Social Media Templates</button>
       <button class="work-filter" type="button" data-template-filter="event" aria-pressed="false">Event Templates</button>
       <button class="work-filter" type="button" data-template-filter="brand" aria-pressed="false">Brand Templates</button>
     </div>
@@ -56,7 +56,7 @@
    let shown=0;
    cards.forEach(item=>{
      const category=item.dataset.templateCategory || item.dataset.category || '';
-     const categoryMatch=active==='all'||category.split(/\\s+/).includes(active);
+     const categoryMatch=active==='all'||category.split(/\s+/).includes(active);
      const textMatch=item.textContent.toLowerCase().includes(q);
      const visible=categoryMatch&&textMatch;
      item.hidden=!visible;
@@ -76,6 +76,8 @@
  }));
  search.addEventListener('input',filter);
  filter();
+ const initialFilter=buttons.find(button=>button.dataset.templateFilter===window.location.hash.slice(1));
+ if(initialFilter) initialFilter.click();
 })();
 </script>
 <script src="../js/script.js" defer></script><script src="../js/fx.js" defer></script>
