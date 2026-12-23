@@ -4505,3 +4505,66 @@ a.wp-view-button:hover > span,
 .admin-primary:hover > span{
   transform:rotate(45deg)!important;
 }
+
+
+/* Desktop layout: one capsule for logo + pages, separate Contact button. */
+@media (min-width:1025px){
+  .site-header{
+    display:block!important;
+    padding-left:28px!important;
+    padding-right:28px!important;
+  }
+  .site-header > .nav-shell{
+    width:calc(100% - 285px)!important;
+    max-width:1260px!important;
+    min-width:0!important;
+    height:68px!important;
+    margin:0!important;
+    padding:0 24px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:clamp(22px,3vw,54px)!important;
+    border:1px solid rgba(194,180,255,.22)!important;
+    border-radius:999px!important;
+    background:rgba(9,7,17,.78)!important;
+    box-shadow:0 14px 40px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.09)!important;
+    -webkit-backdrop-filter:blur(22px) saturate(160%)!important;
+    backdrop-filter:blur(22px) saturate(160%)!important;
+  }
+  .site-header > .nav-shell .brand{
+    flex:0 0 auto!important;
+    min-width:clamp(150px,14vw,210px)!important;
+  }
+  .site-header > .nav-shell .brand img{
+    width:clamp(150px,13vw,190px)!important;
+    max-height:38px!important;
+  }
+  .site-header > .nav-shell .navlinks{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    justify-content:center!important;
+    gap:clamp(0px,.35vw,6px)!important;
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  .site-header > .nav-shell .navlinks a{
+    padding:9px clamp(8px,.85vw,15px)!important;
+    white-space:nowrap!important;
+  }
+  .site-header > .nav-cta{
+    position:absolute!important;
+    top:0!important;
+    right:28px!important;
+    height:68px!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    margin:0!important;
+    padding:13px 14px 13px 22px!important;
+    z-index:2!important;
+  }
+}
