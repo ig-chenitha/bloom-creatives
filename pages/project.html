@@ -231,6 +231,40 @@ body:has(.project-detail-page) .bloom-snowfall{opacity:.16!important}
     padding-top:clamp(112px,8.5vw,144px)!important;
   }
 }
+
+/* Horizontal swipe gallery for projects with multiple images. */
+.project-detail-image-wrap.has-horizontal-gallery{
+  flex-direction:row;
+  justify-content:flex-start;
+  align-items:stretch;
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.project-detail-image-wrap.has-horizontal-gallery::-webkit-scrollbar{display:none}
+.project-detail-image-wrap.has-horizontal-gallery .project-gallery-image{
+  flex:0 0 78%;
+  width:78%;
+  height:min(72svh,720px);
+  scroll-snap-align:start;
+}
+@media(max-width:760px){
+  .project-detail-image-wrap.has-horizontal-gallery{
+    width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+  }
+  .project-detail-image-wrap.has-horizontal-gallery .project-gallery-image{
+    flex:0 0 82%;
+    width:82%;
+    height:auto;
+    max-height:none;
+  }
+}
+
 </style></head>
 <body>
 <header class="site-header">
@@ -653,7 +687,9 @@ body:has(.project-detail-page) .bloom-snowfall{opacity:.16!important}
  const escapeHtml=value=>String(value).replace(/[&<>]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[char]));
  document.getElementById("project-tags").innerHTML=project.tags.map(tag=>"<span class=\"project-tag\">"+escapeHtml(tag)+"</span>").join("");
  const projectImages=project.images||[project.image];
- document.getElementById("project-images").innerHTML=projectImages.map((src,index)=>'<img class="project-gallery-image" src="'+escapeHtml(src)+'" alt="'+escapeHtml(project.alt||project.title)+'"'+(index===0?' loading="eager" fetchpriority="high"':' loading="lazy"')+' decoding="async">').join("");
+ const projectImageWrap=document.getElementById("project-images");
+ if(projectImages.length>1) projectImageWrap.classList.add("has-horizontal-gallery");
+ projectImageWrap.innerHTML=projectImages.map((src,index)=>'<img class="project-gallery-image" src="'+escapeHtml(src)+'" alt="'+escapeHtml(project.alt||project.title)+'"'+(index===0?' loading="eager" fetchpriority="high"':' loading="lazy"')+' decoding="async">').join("");
  document.getElementById("project-software-list").innerHTML=project.tools.map(tool=>'<div class="project-software-list"><span class="project-software-mark">'+escapeHtml(tool[0])+'</span><div><strong>'+escapeHtml(tool[1])+'</strong><p>'+escapeHtml(tool[2])+'</p></div></div>').join("");
 
 })();
