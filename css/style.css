@@ -4568,3 +4568,35 @@ a.wp-view-button:hover > span,
     z-index:2!important;
   }
 }
+
+
+/* Keep the separate Contact button on the exact same horizontal navbar row. */
+@media (min-width:1025px){
+  .site-header{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:clamp(16px,2vw,30px)!important;
+    width:100%!important;
+  }
+  .site-header > .nav-shell{
+    position:relative!important;
+    flex:1 1 auto!important;
+    width:auto!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  .site-header > .nav-cta{
+    position:relative!important;
+    inset:auto!important;
+    top:auto!important;
+    right:auto!important;
+    flex:0 0 auto!important;
+    height:68px!important;
+    margin:0!important;
+    align-self:center!important;
+    white-space:nowrap!important;
+  }
+}
