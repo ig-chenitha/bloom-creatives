@@ -45,7 +45,7 @@ $("project-form").addEventListener("submit",async e=>{
  if(!error){$("project-form").reset();await loadClients();await loadProjects(true);}
 });
 async function loadProjects(isAdmin){
- let q=supabase.from("client_projects").select("id,title,service,description,status,progress,due_date,created_at").order("created_at",{ascending:false});
+ let q=supabase.from("client_projects").select("id,title,service,description,status,progress,start_date,due_date,created_at").order("created_at",{ascending:false});
  const {data,error}=await q;
  if(error){$("projects-list").innerHTML='<div class="empty glass">'+esc(error.message)+'</div>';return;}
  const projects=data||[];
@@ -53,7 +53,7 @@ async function loadProjects(isAdmin){
  $("review-count").textContent=projects.filter(p=>p.status==="Review").length;
  $("complete-count").textContent=projects.filter(p=>p.status==="Completed").length;
  $("project-total").textContent=projects.length+" PROJECT"+(projects.length===1?"":"S");
- $("projects-list").innerHTML=projects.length?projects.map(p=>'<article class="glass project-card"><div><p class="eyebrow">'+esc(p.service||"CREATIVE PROJECT")+'</p><h3>'+esc(p.title)+'</h3><p>'+(p.due_date?"Target delivery: "+esc(p.due_date):"Your project details and progress.")+'</p></div><span class="status">'+esc(p.status)+'</span><div class="progress-wrap"><div class="progress-label"><span>PROJECT PROGRESS</span><span>'+Number(p.progress||0)+'%</span></div><div class="progress"><i style="width:'+Math.max(0,Math.min(100,Number(p.progress||0)))+'%"></i></div></div></article>').join(""):'<div class="empty glass">No projects yet. Your creative journey will appear here once a project is added.</div>';
+ $("projects-list").innerHTML=projects.length?projects.map(p=>'<article class="glass project-card"><div><p class="eyebrow">'+esc(p.service||"CREATIVE PROJECT")+'</p><h3>'+esc(p.title)+'</h3><p>'+((p.start_date?"Starts: "+esc(p.start_date)+" · ":"")+(p.due_date?"Due: "+esc(p.due_date):"Your project details and progress."))+'</p></div><span class="status">'+esc(p.status)+'</span><div class="progress-wrap"><div class="progress-label"><span>PROJECT PROGRESS</span><span>'+Number(p.progress||0)+'%</span></div><div class="progress"><i style="width:'+Math.max(0,Math.min(100,Number(p.progress||0)))+'%"></i></div></div></article>').join(""):'<div class="empty glass">No projects yet. Your creative journey will appear here once a project is added.</div>';
 }
 const {data:{user}}=await supabase.auth.getUser();if(user)await loadPortal(user);
 supabase.auth.onAuthStateChange((_event,session)=>{if(!session){currentUser=null;$("dashboard").classList.add("hidden");$("login-view").classList.remove("hidden");$("logout").classList.add("hidden");}});
