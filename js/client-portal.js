@@ -31,9 +31,16 @@ $("client-form").addEventListener("submit",async e=>{
  $("client-result").textContent=error?(error.message||"Could not create account"):data?.error||"Client account created successfully.";
  if(!error&&!data?.error){$("client-form").reset();await loadClients();}
 });
+$("project-start").addEventListener("change",()=>{
+ const start=$("project-start").value; $("project-due").min=start;
+ if(start && $("project-due").value && $("project-due").value<start){$("project-due").value="";$("project-result").textContent="Please choose a due date on or after the start date.";}
+});
 $("project-form").addEventListener("submit",async e=>{
- e.preventDefault();$("project-result").textContent="Saving project…";
- const {error}=await supabase.from("client_projects").insert({client_id:$("project-client").value,title:$("project-title").value.trim(),service:$("project-service").value.trim(),due_date:$("project-due").value||null});
+ e.preventDefault();
+ const startDate=$("project-start").value, dueDate=$("project-due").value;
+ if(startDate && dueDate && dueDate<startDate){$("project-result").textContent="Due date must be on or after the start date.";return;}
+ $("project-result").textContent="Saving project…";
+ const {error}=await supabase.from("client_projects").insert({client_id:$("project-client").value,title:$("project-title").value.trim(),service:$("project-service").value.trim(),start_date:startDate||null,due_date:dueDate||null});
  $("project-result").textContent=error?error.message:"Project created.";
  if(!error){$("project-form").reset();await loadClients();await loadProjects(true);}
 });
