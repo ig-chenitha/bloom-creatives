@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08080b"><meta name="robots" content="noindex,nofollow">
+<title>Client Portal | BLOOM CREATIVES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/client-portal.css">
+</head>
+<body>
+<div class="ambient"></div>
+<header class="portal-nav"><a class="wordmark" href="../index.html"><span class="mark">B.</span><span>BLOOM <i>CREATIVES</i></span></a><div class="nav-right"><span class="secure"><b></b> SECURE CLIENT SPACE</span><button id="logout" class="ghost hidden">Sign out ↗</button></div></header>
+<main>
+<section id="login-view" class="login-layout">
+ <div class="intro"><p class="eyebrow">A PRIVATE SPACE FOR YOUR PROJECT</p><h1>Your ideas.<br><em>In progress.</em></h1><p class="muted">A dedicated space to follow your project, review updates and access your final creative files.</p><div class="intro-foot"><span>DESIGNED WITH INTENTION</span><span>✳</span><span>MADE TO BLOOM</span></div></div>
+ <form id="login-form" class="glass login-card"><div class="mini-mark">B.</div><p class="eyebrow">CLIENT ACCESS</p><h2>Welcome back.</h2><p class="muted small">Sign in using the details shared by BLOOM CREATIVES.</p>
+ <label>Email address<input id="email" type="email" autocomplete="username" placeholder="you@example.com" required></label>
+ <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="8"></label>
+ <button class="primary" type="submit">Sign in <span>↗</span></button><p id="login-error" class="error" role="alert"></p><p class="hint">Client accounts are created privately by the BLOOM CREATIVES admin.</p></form>
+</section>
+<section id="dashboard" class="hidden">
+ <div class="welcome-row"><div><p class="eyebrow">YOUR CREATIVE SPACE</p><h1>Good to see you, <em id="client-name">there.</em></h1><p class="muted">Here’s what’s happening with your projects.</p></div><div class="welcome-mark">B.</div></div>
+ <div class="stats"><article class="glass stat"><span>ACTIVE PROJECTS</span><strong id="active-count">0</strong></article><article class="glass stat"><span>IN REVIEW</span><strong id="review-count">0</strong></article><article class="glass stat"><span>COMPLETED</span><strong id="complete-count">0</strong></article></div>
+ <div id="admin-panel" class="glass admin-panel hidden"><div class="section-head"><div><p class="eyebrow">WORKSPACE MANAGEMENT</p><h2>Admin studio</h2></div><span class="admin-tag">ADMIN</span></div>
+ <div class="admin-grid"><form id="client-form"><h3>Create client account</h3><label>Client name<input id="new-client-name" required></label><label>Client email<input id="new-client-email" type="email" required></label><label>Temporary password<input id="new-client-password" type="password" minlength="8" required></label><button class="primary" type="submit">Create account ↗</button><p id="client-result" class="form-result"></p></form>
+ <form id="project-form"><h3>Start a project</h3><label>Client<select id="project-client" required><option value="">Select a client</option></select></label><label>Project title<input id="project-title" required></label><label>Service<input id="project-service" placeholder="e.g. Brand identity"></label><label>Due date<input id="project-due" type="date"></label><button class="primary" type="submit">Create project ↗</button><p id="project-result" class="form-result"></p></form></div></div>
+ <div class="section-head projects-heading"><div><p class="eyebrow">YOUR WORK, IN ONE PLACE</p><h2>My projects<span>.</span></h2></div><span id="project-total" class="muted small"></span></div>
+ <div id="projects-list" class="projects-list"><div class="empty glass">Your projects will appear here.</div></div>
+ <footer class="portal-footer"><span>© BLOOM CREATIVES</span><span>THOUGHTFUL DESIGN. CLEAR PROGRESS.</span><a href="mailto:bloom.creativesss@gmail.com">NEED HELP? CONTACT US ↗</a></footer>
+</section>
+</main>
+<script type="module" src="../js/client-portal.js"></script>
+</body></html>
