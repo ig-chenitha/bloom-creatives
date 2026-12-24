@@ -3,6 +3,8 @@ const supabase = createClient("https://qenobhmetbarxepggocx.supabase.co","sb_pub
 const $ = (id) => document.getElementById(id);
 const ADMIN = "chenithakodithuwakku444@gmail.com";
 const ADMIN_WORKSPACE = new URLSearchParams(location.search).get("embedded") === "admin";
+$("email").value = "";
+$("password").value = "";
 let currentUser = null;
 const esc = (v="") => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("login-form").addEventListener("submit", async e => {
