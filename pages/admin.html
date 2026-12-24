@@ -26,17 +26,23 @@
 <body class="admin-body">
   <main class="admin-shell">
     <a class="admin-brand" href="../index.html"><img src="../assets/bloom-logo.svg" alt="BLOOM CREATIVES"><span>PRIVATE AREA</span></a>
-    <section class="admin-login" id="admin-login">
-      <p class="admin-kicker">BLOOM CREATIVES / SECURE ACCESS</p>
+    <section class="admin-login bloom-auth" id="admin-login">
+      <div class="bloom-auth-logo"><img src="../assets/bloom-logo.svg" alt="BLOOM CREATIVES"></div>
+      <p class="bloom-auth-eyebrow">YOUR CREATIVE SPACE</p>
       <h1>Welcome <em>back.</em></h1>
-      <p class="admin-muted">Sign in with your authorised administrator account to manage enquiries and client feedback.</p>
+      <p class="bloom-auth-subtitle">Sign in to access your account</p>
+      <nav class="bloom-auth-switch" aria-label="Choose sign in area">
+        <a href="client-portal.html" class="bloom-auth-role"><span>♧</span> Client Portal</a>
+        <a href="admin.html" class="bloom-auth-role active" aria-current="page"><span>♙</span> Admin Panel</a>
+      </nav>
       <form id="admin-login-form" autocomplete="off">
-        <label class="admin-field"><span>ADMIN EMAIL</span><input type="email" id="admin-email" placeholder="Your email" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
-        <label class="admin-field"><span>PASSWORD</span><input type="password" id="admin-password" placeholder="Enter your password" autocomplete="new-password" required></label>
+        <label class="admin-field bloom-auth-field"><span>EMAIL ADDRESS</span><input type="email" id="admin-email" placeholder="Your email address" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+        <label class="admin-field bloom-auth-field"><span>PASSWORD</span><input type="password" id="admin-password" placeholder="Enter your password" autocomplete="new-password" required></label>
         <p class="admin-message" id="login-message" role="status" aria-live="polite"></p>
-        <button class="admin-primary" id="login-button" type="submit">SIGN IN <span>↗</span></button>
+        <button class="admin-primary bloom-auth-submit" id="login-button" type="submit">Sign in <span>→</span></button>
       </form>
-      <a class="admin-back" href="../index.html">← Back to website</a>
+      <p class="bloom-auth-foot">Need assistance? <a href="contact.html">Contact us</a></p>
+      <a class="admin-back bloom-auth-back" href="../index.html">← Back to website</a>
     </section>
 
     <section class="admin-dashboard" id="admin-dashboard" hidden>
