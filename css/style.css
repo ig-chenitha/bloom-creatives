@@ -4757,3 +4757,20 @@ body{background:#000!important;color:#fff}
 body:not(.admin-body)::after{content:"";position:fixed;inset:-120px 0 0;z-index:999;pointer-events:none;opacity:.48;background-image:radial-gradient(2px 2px at 20px 30px,rgba(255,255,255,.8) 99%,transparent),radial-gradient(1.5px 1.5px at 90px 140px,rgba(255,255,255,.72) 99%,transparent),radial-gradient(2.5px 2.5px at 180px 80px,rgba(255,255,255,.62) 99%,transparent),radial-gradient(1.5px 1.5px at 260px 190px,rgba(255,255,255,.78) 99%,transparent),radial-gradient(2px 2px at 330px 45px,rgba(255,255,255,.65) 99%,transparent);background-size:380px 240px;animation:bloomSnowFall 18s linear infinite}
 @keyframes bloomSnowFall{from{transform:translate3d(0,-100px,0)}to{transform:translate3d(24px,calc(100vh + 140px),0)}}
 @media(prefers-reduced-motion:reduce){body:not(.admin-body)::after{animation:none;opacity:.2}}
+
+
+/* Meet the Designer — in-page development notice modal */
+.designer-notice-overlay{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:22px;background:rgba(0,0,0,.46);backdrop-filter:blur(13px) saturate(75%);-webkit-backdrop-filter:blur(13px) saturate(75%);opacity:0;visibility:hidden;transition:opacity .32s ease,visibility .32s ease}
+.designer-notice-overlay.is-visible{opacity:1;visibility:visible}
+.designer-notice-card{position:relative;width:min(100%,520px);padding:clamp(30px,6vw,54px) clamp(23px,5vw,48px);overflow:hidden;text-align:center;border:1px solid rgba(255,255,255,.2);border-radius:27px;background:linear-gradient(135deg,rgba(37,37,42,.78),rgba(12,12,16,.73) 58%,rgba(67,51,117,.43));box-shadow:0 28px 100px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%);transform:translateY(18px) scale(.97);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.designer-notice-overlay.is-visible .designer-notice-card{transform:translateY(0) scale(1)}
+.designer-notice-symbol{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 22px;border:1px solid rgba(255,255,255,.2);border-radius:19px;background:rgba(255,255,255,.075);color:#c5b8ff;font-size:25px}
+.designer-notice-kicker{margin:0 0 13px;color:#c5b8ff;font-size:10px;font-weight:600;letter-spacing:.2em}
+.designer-notice-card h2{margin:0;color:#fff;font-size:clamp(29px,6vw,43px);line-height:1.08;letter-spacing:-.045em}
+.designer-notice-card h2 span{color:#b9adff}
+.designer-notice-card p:not(.designer-notice-kicker){max-width:390px;margin:17px auto 25px;color:rgba(255,255,255,.72);font-size:14px;line-height:1.75}
+.designer-notice-ok{min-width:118px;min-height:43px;padding:0 25px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:linear-gradient(120deg,#8068ed,#5d45c5);box-shadow:0 8px 28px rgba(91,67,193,.3);color:#fff;font:600 11px 'Outfit',sans-serif;letter-spacing:.16em;cursor:pointer;transition:transform .2s,filter .2s}
+.designer-notice-ok:hover{transform:translateY(-2px);filter:brightness(1.12)}
+body.designer-notice-open{overflow:hidden}
+@media(max-width:480px){.designer-notice-overlay{padding:18px}.designer-notice-card{border-radius:23px}.designer-notice-card p:not(.designer-notice-kicker){font-size:13px}}
+@media(prefers-reduced-motion:reduce){.designer-notice-overlay,.designer-notice-card{transition:none}}
