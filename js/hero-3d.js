@@ -155,7 +155,7 @@ if (host && canvas) {
       frame = requestAnimationFrame(animate);
       // The hero sculpture is the heaviest part of the phone homepage.
       // Keep the 3D animation running while the page scrolls.
-      const minFrameTime = 1000 / (isLowPower ? 30 : 60);
+      const minFrameTime = 1000 / 60;
       if (now - lastRender < minFrameTime) return;
       lastRender = now;
       const t = clock.getElapsedTime();
