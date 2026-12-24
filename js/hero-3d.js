@@ -6,7 +6,7 @@ const canvas = host?.querySelector('canvas');
 if (host && canvas) {
   let renderer, frame = 0, visible = true;
   const isMobile = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
-  const isLowPower = isMobile || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+  const isLowPower = false; // Keep the same high-fidelity 3D materials and geometry on mobile and desktop.
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lastRender = 0;
   try {
@@ -17,7 +17,7 @@ if (host && canvas) {
     renderer = new THREE.WebGLRenderer({
       canvas, antialias: true, alpha: true, powerPreference: 'high-performance'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isLowPower ? 2 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(host.clientWidth, host.clientHeight, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -110,7 +110,7 @@ if (host && canvas) {
     ];
     strands.forEach(([p,q,scale,phase,freq,amp,wave,radius,flatten,twists,color,attenuation,opacity,ior]) => {
       const curve = makeCurve(p,q,scale,phase,freq,amp,wave);
-      const geometry = makeRibbon(curve, isLowPower ? 200 : 280, isLowPower ? 20 : 28, radius, flatten, twists);
+      const geometry = makeRibbon(curve, 280, 28, radius, flatten, twists);
       const material = isLowPower
         ? new THREE.MeshStandardMaterial({
             color, emissive: 0x120826, emissiveIntensity: .32,
