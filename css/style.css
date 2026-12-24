@@ -4689,3 +4689,36 @@ a.wp-view-button:hover > span,
 @media(max-width:760px){
   .pricing-page .individual-price-row strong .usd-price{font-size:11px;margin-left:5px}
 }
+
+/* Gallery closing note: keep the disclaimer balanced across desktop, tablet and mobile. */
+.gallery-page .gallery-disclaimer{
+  width:min(100% - 40px, 760px);
+  margin:clamp(28px,4vw,48px) auto 0;
+  padding:0 12px;
+  color:rgba(255,255,255,.58);
+  font-size:clamp(12px,1.05vw,14px);
+  line-height:1.7;
+  letter-spacing:.025em;
+  text-align:center;
+  text-wrap:pretty;
+}
+@media (max-width:900px){
+  .gallery-page .gallery-disclaimer{
+    width:min(100% - 32px, 620px);
+    margin-top:32px;
+    padding:0 8px;
+    font-size:13px;
+    line-height:1.65;
+  }
+}
+@media (max-width:600px){
+  .gallery-page .gallery-disclaimer{
+    width:100%;
+    max-width:420px;
+    margin:26px auto 0;
+    padding:0 18px;
+    font-size:12px;
+    line-height:1.7;
+    letter-spacing:.015em;
+  }
+}
