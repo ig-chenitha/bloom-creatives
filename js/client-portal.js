@@ -50,7 +50,7 @@ async function loadClients(){
 $("client-form").addEventListener("submit",async e=>{
  e.preventDefault();$("client-result").textContent="Creating account…";
  const {data:{session}}=await supabase.auth.getSession();
- const {data,error}=await supabase.functions.invoke("admin-create-client",{body:{full_name:$("new-client-name").value.trim(),email:$("new-client-email").value.trim(),password:$("new-client-password").value},headers:{Authorization:"Bearer "+session.access_token}});
+ const {data,error}=await supabase.functions.invoke("admin-create-client-for-admins",{body:{full_name:$("new-client-name").value.trim(),email:$("new-client-email").value.trim(),password:$("new-client-password").value},headers:{Authorization:"Bearer "+session.access_token}});
  $("client-result").textContent=error?(error.message||"Could not create account"):data?.error||"Client account created successfully.";
  if(!error&&!data?.error){$("client-form").reset();await loadClients();}
 });
