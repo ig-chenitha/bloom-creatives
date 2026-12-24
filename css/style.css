@@ -4722,3 +4722,19 @@ a.wp-view-button:hover > span,
     letter-spacing:.015em;
   }
 }
+
+
+/* Compact pricing list spacing on tablet and mobile only. */
+@media (max-width: 760px){
+  .pricing-page .individual-price-row{
+    min-height: 70px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    row-gap: 4px;
+  }
+  .pricing-page .individual-price-row strong{margin-top: 0;}
+  .pricing-page .individual-pricing-heading{margin-bottom: 20px;}
+}
+@media (max-width: 480px){
+  .pricing-page .individual-price-row{min-height: 66px;padding-top: 9px;padding-bottom: 9px;}
+}
