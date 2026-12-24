@@ -52,7 +52,8 @@
         <article class="admin-stat"><span>AWAITING REVIEW</span><strong id="stat-pending">—</strong></article>
       </div>
       <nav class="admin-section-tabs" aria-label="Dashboard sections">
-        <button type="button" class="admin-section-tab" data-panel="clients">CLIENT PORTAL ADMIN <span>↗</span></button>
+        <button type="button" class="admin-section-tab" data-panel="clients">CLIENT WORKSPACE <span>↗</span></button>
+        <button type="button" class="admin-section-tab" id="team-access-tab" data-panel="team" hidden>TEAM ACCESS <span>+</span></button>
         <button type="button" class="admin-section-tab active" data-panel="inquiries">ENQUIRIES <span id="inquiry-tab-count">0</span></button>
         <button type="button" class="admin-section-tab" data-panel="feedback">FEEDBACK APPROVAL <span id="feedback-tab-count">0</span></button>
       </nav>
@@ -60,6 +61,17 @@
       <section class="admin-panel" id="clients-panel" hidden>
         <div class="admin-list-head"><div><p class="admin-kicker">CLIENT WORKSPACE</p><h2>Client portal <em>admin.</em></h2><p class="admin-muted">Create client accounts, manage projects and deliver files from the existing portal workspace.</p></div></div>
         <div class="admin-portal-frame"><iframe title="Client Portal Admin Workspace" src="client-portal.html?embedded=admin" loading="lazy"></iframe></div>
+      </section>
+
+      <section class="admin-panel" id="team-panel" hidden>
+        <div class="admin-list-head"><div><p class="admin-kicker">STUDIO TEAM</p><h2>Create an <em>admin account.</em></h2><p class="admin-muted">Add a trusted team member who can sign in to the admin area using their own email and password.</p></div></div>
+        <form id="admin-create-form" class="admin-create-form">
+          <label class="admin-field"><span>FULL NAME</span><input id="new-admin-name" type="text" placeholder="Team member name" maxlength="100" required></label>
+          <label class="admin-field"><span>EMAIL ADDRESS</span><input id="new-admin-email" type="email" placeholder="name@example.com" autocomplete="off" required></label>
+          <label class="admin-field"><span>TEMPORARY PASSWORD</span><input id="new-admin-password" type="password" placeholder="At least 8 characters" minlength="8" required></label>
+          <p class="admin-message" id="admin-create-message" role="status" aria-live="polite"></p>
+          <button class="admin-primary" id="admin-create-button" type="submit">CREATE ADMIN ACCOUNT <span>↗</span></button>
+        </form>
       </section>
 
       <section class="admin-panel" id="inquiries-panel">
