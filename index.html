@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#7457ff">
   <meta name="description" content="Explore BLOOM CREATIVES by Chenitha Kodithuwakku — graphic design, poster design, brand identity, social media visuals and creative web design.">
   <title>BLOOM CREATIVES | Graphic Designer & Visual Design Portfolio</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon-large.svg?v=20261224">
+  <link rel="icon" type="image/png" href="assets/Orginal%20Logo%20Symbol%2004.png?v=20261225">
 <script type="importmap">
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}
 </script>
@@ -285,7 +285,20 @@
     })();
   </script>
 
-  <script type="module" src="js/hero-3d.js?v=20261224-mobile-performance-fix2"></script>
+  <script type="module">
+  // Load the detailed 3D hero after the page's critical resources have finished.
+  // This keeps the initial page responsive without reducing the 3D render quality.
+  window.addEventListener("load", () => {
+    const startHero3D = () => import("./js/hero-3d.js").catch((error) => {
+      console.error("BLOOM hero 3D could not be loaded:", error);
+    });
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(startHero3D, { timeout: 1600 });
+    } else {
+      window.setTimeout(startHero3D, 450);
+    }
+  }, { once: true });
+</script>
   <script src="js/script.js" defer></script><script src="js/fx.js?v=20261224-performance" defer></script>
 
 </body>
