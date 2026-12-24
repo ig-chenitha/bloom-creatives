@@ -72,6 +72,8 @@
   });
 
   async function verifySession() {
+    $("admin-email").value = "";
+    $("admin-password").value = "";
     const { data: { user }, error } = await client.auth.getUser();
     if (error || !user) return;
     if ((user.email || "").toLowerCase() !== ADMIN_EMAIL) {
