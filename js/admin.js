@@ -3,6 +3,8 @@
   const SUPABASE_URL = "https://qenobhmetbarxepggocx.supabase.co";
   const SUPABASE_KEY = "sb_publishable_U3jXC6vggzC_bqHJxmAoEA_riJcQh29";
   const ADMIN_EMAIL = "chenithakodithuwakku444@gmail.com";
+  const isAdminUser = (user) => !!user && ((user.email || "").toLowerCase() === ADMIN_EMAIL || user.app_metadata?.role === "admin");
+  const isOwner = (user) => !!user && (user.email || "").toLowerCase() === ADMIN_EMAIL;
   const $ = (id) => document.getElementById(id);
   const loginSection = $("admin-login");
   const dashboard = $("admin-dashboard");
@@ -31,9 +33,10 @@
     dashboard.hidden = true;
     loginSection.hidden = false;
   }
-  function showDashboard() {
+  function showDashboard(user) {
     loginSection.hidden = true;
     dashboard.hidden = false;
+    $("team-access-tab").hidden = !isOwner(user);
     refreshAll();
   }
   function formatDate(value) {
@@ -55,20 +58,15 @@
     loginMessage.textContent = "Verifying your account…";
     const email = $("admin-email").value.trim().toLowerCase();
     const password = $("admin-password").value;
-    if (email !== ADMIN_EMAIL) {
-      loginMessage.textContent = "Please use the authorised administrator email address.";
-      loginButton.disabled = false;
-      return;
-    }
     const { data, error } = await client.auth.signInWithPassword({ email, password });
     loginButton.disabled = false;
-    if (error || (data.user?.email || "").toLowerCase() !== ADMIN_EMAIL) {
+    if (error || !isAdminUser(data.user)) {
       if (data.session) await client.auth.signOut();
-      loginMessage.textContent = "Sign-in failed. Check your administrator email and password.";
+      loginMessage.textContent = "Sign-in failed. Check your email and password, or contact the studio owner for admin access.";
       return;
     }
     $("admin-password").value = "";
-    showDashboard();
+    showDashboard(data.user);
   });
 
   async function verifySession() {
@@ -76,12 +74,12 @@
     $("admin-password").value = "";
     const { data: { user }, error } = await client.auth.getUser();
     if (error || !user) return;
-    if ((user.email || "").toLowerCase() !== ADMIN_EMAIL) {
+    if (!isAdminUser(user)) {
       await client.auth.signOut();
       loginMessage.textContent = "This account is not authorised to access the dashboard.";
       return;
     }
-    showDashboard();
+    showDashboard(user);
   }
 
   async function refreshAll() {
@@ -225,6 +223,7 @@
     $("clients-panel").hidden = panel !== "clients";
     $("inquiries-panel").hidden = panel !== "inquiries";
     $("feedback-panel").hidden = panel !== "feedback";
+    $("team-panel").hidden = panel !== "team";
   }));
   document.querySelectorAll("[data-inquiry-filter]").forEach(button => button.addEventListener("click", () => {
     inquiryFilter = button.dataset.inquiryFilter;
@@ -236,6 +235,32 @@
     setActive("[data-feedback-filter]", "feedbackFilter", feedbackFilter);
     renderFeedback();
   }));
+
+  $("admin-create-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = $("admin-create-button");
+    const message = $("admin-create-message");
+    button.disabled = true;
+    message.textContent = "Creating secure admin account…";
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) { message.textContent = "Your session expired. Please sign in again."; button.disabled = false; return; }
+    const { data, error } = await client.functions.invoke("admin-create-admin", {
+      body: {
+        full_name: $("new-admin-name").value.trim(),
+        email: $("new-admin-email").value.trim().toLowerCase(),
+        password: $("new-admin-password").value
+      },
+      headers: { Authorization: "Bearer " + session.access_token }
+    });
+    button.disabled = false;
+    if (error || data?.error) {
+      message.textContent = data?.error || error?.message || "Could not create the admin account.";
+      return;
+    }
+    $("admin-create-form").reset();
+    message.textContent = "Admin account created. They can now sign in with their email and password.";
+  });
+
   $("admin-logout").addEventListener("click", async () => {
     await client.auth.signOut();
     inquiries = [];
