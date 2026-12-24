@@ -272,17 +272,15 @@
 }
 
 
-/* Tighten the space between the category filters and the template cards. */
+/* Give the category filters clear breathing room before the template cards. */
 .digital-template-filter-bar{
-  margin-bottom:0;
-  padding-bottom:0;
+  margin-bottom:30px;
+  padding-bottom:4px;
 }
-.digital-product-grid{
-  margin-top:0;
-}
+.digital-product-grid{margin-top:0}
 @media(max-width:760px){
   .digital-template-filter-bar{
-    margin-bottom:0;
-    padding-bottom:5px;
+    margin-bottom:26px;
+    padding-bottom:8px;
   }
 }
