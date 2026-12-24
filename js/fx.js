@@ -120,19 +120,25 @@
       const resizeSnow = () => {
         snowWidth = window.innerWidth;
         snowHeight = window.innerHeight;
-        snowDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        snowDpr = Math.min(window.devicePixelRatio || 1, 1.25);
         snowCanvas.width = Math.round(snowWidth * snowDpr);
         snowCanvas.height = Math.round(snowHeight * snowDpr);
         snowContext.setTransform(snowDpr, 0, 0, snowDpr, 0, 0);
-        const count = snowWidth < 700 ? 30 : Math.min(76, Math.round(snowWidth / 17));
+        const count = snowWidth < 700 ? 18 : Math.min(48, Math.round(snowWidth / 26));
         flakes = Array.from({ length: count }, () => makeFlake(true));
       };
       resizeSnow();
       window.addEventListener("resize", resizeSnow, { passive: true });
 
-      let snowFrame = 0;
-      const drawSnow = () => {
+      let snowFrame = 0, lastSnowFrame = 0;
+      const snowInterval = snowWidth < 700 ? 1000 / 30 : 1000 / 45;
+      const drawSnow = (now = performance.now()) => {
         if (document.hidden) { snowFrame = 0; return; }
+        if (now - lastSnowFrame < snowInterval) {
+          snowFrame = window.requestAnimationFrame(drawSnow);
+          return;
+        }
+        lastSnowFrame = now;
         snowContext.clearRect(0, 0, snowWidth, snowHeight);
         for (const flake of flakes) {
           flake.sway += flake.swaySpeed;
