@@ -123,3 +123,7 @@
 .admin-brand{display:none!important}.admin-login{z-index:1}
 @media(max-width:600px){.bloom-auth{padding:30px 22px!important;border-radius:26px!important}.bloom-auth-logo img{width:165px}.bloom-auth-role{font-size:12px;gap:7px;min-height:46px}.bloom-auth-subtitle{font-size:13px!important}}
 @media(prefers-reduced-motion:reduce){.bloom-auth-layout:before,.admin-shell:before{animation:none!important}}
+
+/* Keep the dashboard layout unchanged after successful authentication */
+.admin-shell{display:block!important}
+.admin-shell:has(#admin-login:not([hidden])){display:flex!important;align-items:center!important;justify-content:center!important}
