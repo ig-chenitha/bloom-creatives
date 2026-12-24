@@ -2743,7 +2743,7 @@ canvas {
 .mobile-announcement-overlay { display:flex; }
 
  html.mobile-announcement-active,html.mobile-announcement-active body {overflow:hidden!important;height:100%;overscroll-behavior:none}
- html.mobile-announcement-active body>*:not(.mobile-announcement-overlay) {filter:blur(8px);pointer-events:none;user-select:none;transition:filter .7s ease,opacity .7s ease,transform .7s ease}
+ html.mobile-announcement-active body>*:not(.mobile-announcement-overlay) {pointer-events:none;user-select:none}
  html.mobile-announcement-active .mobile-announcement-overlay {position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(5,5,9,.34);-webkit-backdrop-filter:blur(14px) saturate(135%);backdrop-filter:blur(14px) saturate(135%);opacity:1;transition:opacity .7s ease,backdrop-filter .7s ease}
  .mobile-announcement-card {width:min(100%,390px);padding:clamp(28px,8vw,38px) clamp(22px,6vw,30px);border:1px solid rgba(255,255,255,.24);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.055));color:#fff;text-align:center;-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);box-shadow:0 24px 80px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18);animation:bloomNoticeIn .55s cubic-bezier(.2,.8,.2,1) both}
  .mobile-announcement-kicker {display:block;margin-bottom:18px;color:rgba(255,255,255,.7);font-size:10px;font-weight:600;letter-spacing:.24em}
