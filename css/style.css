@@ -4842,29 +4842,33 @@ body.designer-notice-open{overflow:hidden}
   }
   .hero-stage > .hero-copy .hero-actions > a.primary-btn,
   .hero-stage > .hero-copy .hero-actions > a.text-link {
+    position: relative !important;
     box-sizing: border-box !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
     min-height: 58px !important;
-    padding: 8px 18px !important;
+    padding: 8px 58px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 12px !important;
+    text-align: center !important;
+    gap: 0 !important;
     overflow: hidden !important;
     white-space: nowrap !important;
   }
   .hero-stage > .hero-copy .hero-actions > a.primary-btn > span,
   .hero-stage > .hero-copy .hero-actions > a.text-link > span {
-    position: static !important;
-    inset: auto !important;
+    position: absolute !important;
+    top: 50% !important;
+    right: 10px !important;
+    left: auto !important;
     flex: 0 0 40px !important;
     width: 40px !important;
     min-width: 40px !important;
     height: 40px !important;
     margin: 0 !important;
-    transform: none !important;
+    transform: translateY(-50%) !important;
     display: grid !important;
     place-items: center !important;
     border-radius: 50% !important;
