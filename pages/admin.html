@@ -41,7 +41,7 @@
 
     <section class="admin-dashboard" id="admin-dashboard" hidden>
       <header class="admin-topbar">
-        <div><p class="admin-kicker">BLOOM CREATIVES / CONTROL CENTRE</p><h1>Studio <em>overview.</em></h1><p class="admin-muted">A private space to manage client enquiries and feedback.</p></div>
+        <div><p class="admin-kicker">BLOOM CREATIVES / CONTROL CENTRE</p><h1>Studio <em>overview.</em></h1><p class="admin-muted">One secure workspace for clients, projects, enquiries and feedback.</p></div>
         <button class="admin-logout" id="admin-logout" type="button">LOG OUT ↗</button>
       </header>
       <div class="admin-stats">
@@ -51,9 +51,15 @@
         <article class="admin-stat"><span>AWAITING REVIEW</span><strong id="stat-pending">—</strong></article>
       </div>
       <nav class="admin-section-tabs" aria-label="Dashboard sections">
-        <button type="button" class="admin-section-tab active" data-panel="inquiries">CLIENT ENQUIRIES <span id="inquiry-tab-count">0</span></button>
-        <button type="button" class="admin-section-tab" data-panel="feedback">CLIENT FEEDBACK <span id="feedback-tab-count">0</span></button>
+        <button type="button" class="admin-section-tab" data-panel="clients">CLIENT PORTAL ADMIN <span>↗</span></button>
+        <button type="button" class="admin-section-tab active" data-panel="inquiries">ENQUIRIES <span id="inquiry-tab-count">0</span></button>
+        <button type="button" class="admin-section-tab" data-panel="feedback">FEEDBACK APPROVAL <span id="feedback-tab-count">0</span></button>
       </nav>
+
+      <section class="admin-panel" id="clients-panel" hidden>
+        <div class="admin-list-head"><div><p class="admin-kicker">CLIENT WORKSPACE</p><h2>Client portal <em>admin.</em></h2><p class="admin-muted">Create client accounts, manage projects and deliver files from the existing portal workspace.</p></div></div>
+        <div class="admin-portal-frame"><iframe title="Client Portal Admin Workspace" src="client-portal.html?embedded=admin" loading="lazy"></iframe></div>
+      </section>
 
       <section class="admin-panel" id="inquiries-panel">
         <div class="admin-list-head">
