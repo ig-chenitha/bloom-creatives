@@ -4940,3 +4940,55 @@ body.designer-notice-open{overflow:hidden}
 .footer-bottom>a:hover{background:#fff;color:var(--ink)}
 @media(max-width:760px){.site-footer.section-wrap{width:calc(100% - 16px);padding:34px 22px 20px;border-radius:24px}.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 22px}.footer-about{grid-column:1/-1;max-width:100%}.footer-about>p{max-width:420px}.site-footer .footer-mega{font-size:clamp(64px,19vw,140px);margin-bottom:30px}.footer-bottom{align-items:flex-start;flex-direction:column;gap:14px}}
 @media(max-width:380px){.footer-main{grid-template-columns:1fr 1fr;gap:28px 14px}.footer-column>a{font-size:13px}.footer-bottom{font-size:9px}}
+
+
+/* Mobile 3D hero: restore the original high-detail WebGL sculpture below the copy. */
+@media (max-width: 767px) {
+  body:not(.private-page) main > .hero .hero-stage {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 24px !important;
+    overflow: hidden !important;
+  }
+  body:not(.private-page) main > .hero .hero-stage > #hero-3d,
+  body:not(.private-page) main > .hero .hero-stage > .hero-3d {
+    display: block !important;
+    visibility: visible !important;
+    position: relative !important;
+    order: 2 !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: clamp(300px, 88vw, 420px) !important;
+    max-width: 460px !important;
+    margin: 10px auto 0 !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+  }
+  body:not(.private-page) main > .hero .hero-stage > #hero-3d canvas,
+  body:not(.private-page) main > .hero .hero-stage > .hero-3d canvas {
+    display: block !important;
+    visibility: visible !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  body:not(.private-page) main > .hero .hero-stage > .hero-copy {
+    order: 1 !important;
+    position: relative !important;
+    z-index: 3 !important;
+  }
+  body:not(.private-page) main > .hero .hero-stage > .hero-social {
+    order: 3 !important;
+    position: relative !important;
+    z-index: 3 !important;
+    margin: 0 !important;
+  }
+}
+@media (max-width: 380px) {
+  body:not(.private-page) main > .hero .hero-stage > #hero-3d,
+  body:not(.private-page) main > .hero .hero-stage > .hero-3d {
+    height: 300px !important;
+  }
+}
