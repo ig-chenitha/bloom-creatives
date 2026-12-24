@@ -2,6 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const supabase = createClient("https://qenobhmetbarxepggocx.supabase.co","sb_publishable_U3jXC6vggzC_bqHJxmAoEA_riJcQh29");
 const $ = (id) => document.getElementById(id);
 const ADMIN = "chenithakodithuwakku444@gmail.com";
+const isAdminUser = user => !!user && ((user.email||"").toLowerCase()===ADMIN || user.app_metadata?.role==="admin");
 const ADMIN_WORKSPACE = new URLSearchParams(location.search).get("embedded") === "admin";
 $("email").value = "";
 $("password").value = "";
@@ -14,7 +15,7 @@ $("login-form").addEventListener("submit", async e => {
 });
 $("logout").addEventListener("click",async()=>{await supabase.auth.signOut();location.reload();});
 async function loadPortal(user){
- const isAdmin=(user.email||"").toLowerCase()===ADMIN;
+ const isAdmin=isAdminUser(user);
  if(isAdmin&&!ADMIN_WORKSPACE){
   await supabase.auth.signOut();
   $("login-error").textContent="Admin access is available only through the Central Admin Dashboard.";
@@ -37,7 +38,7 @@ async function loadPortal(user){
  }
  currentUser=user;
  $("login-view").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logout").classList.remove("hidden");
- $("client-name").textContent=isAdmin?"Chenitha":(profile?.full_name||user.user_metadata?.full_name||"there");
+ $("client-name").textContent=isAdmin?(user.user_metadata?.full_name||"Admin"):(profile?.full_name||user.user_metadata?.full_name||"there");
  if(isAdmin){$("admin-panel").classList.remove("hidden");await loadClients();}
  await loadProjects(isAdmin);
 }
