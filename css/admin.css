@@ -133,3 +133,5 @@
 .admin-create-form .admin-field{margin-top:18px}
 .admin-create-form .admin-primary{display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px 20px;border:0;border-radius:999px;background:var(--violet);color:#fff;cursor:pointer;font:600 11px var(--body);letter-spacing:.1em}
 .admin-create-form .admin-primary:disabled{opacity:.55;cursor:wait}
+
+#team-access-tab[hidden]{display:none!important}
