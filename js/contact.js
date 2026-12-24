@@ -43,29 +43,38 @@ if (contactForm) {
     submitButton.textContent = "SENDING...";
     status.textContent = "Sending your message securely...";
 
-    let savedToDashboard = false;
     try {
-      if (db) {
-        const { error } = await db.from("contact_messages").insert(contact);
-        if (error) throw error;
-        savedToDashboard = true;
+      const [databaseResult, emailResult] = await Promise.allSettled([
+        db ? db.from("contact_messages").insert(contact) : Promise.reject(new Error("Dashboard database unavailable")),
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(emailPayload)
+        }).then(async response => {
+          const result = await response.json();
+          if (!response.ok || !result.success) throw new Error(result.message || "Message delivery failed");
+          return result;
+        })
+      ]);
+      const savedToDashboard = databaseResult.status === "fulfilled" && !databaseResult.value?.error;
+      const emailSent = emailResult.status === "fulfilled";
+      if (databaseResult.status === "rejected" || databaseResult.value?.error) {
+        console.error("BLOOM enquiry database save:", databaseResult.reason || databaseResult.value?.error);
       }
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(emailPayload)
-      });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message || "Message delivery failed");
-      contactForm.reset();
-      status.textContent = savedToDashboard
-        ? "Thank you! Your message has been sent successfully."
-        : "Your email was sent, but the dashboard copy could not be saved. Please try again later.";
+      if (emailResult.status === "rejected") console.error("BLOOM enquiry email:", emailResult.reason);
+      if (savedToDashboard || emailSent) {
+        contactForm.reset();
+        status.textContent = savedToDashboard && emailSent
+          ? "Thank you! Your message has been sent successfully."
+          : savedToDashboard
+            ? "Your enquiry is saved in the dashboard, but email delivery failed. I'll still be able to review it."
+            : "Your email was sent, but the dashboard copy could not be saved. Please try again later.";
+      } else {
+        status.textContent = "Sorry, your message could not be sent right now. Please try again or email bloom.creativesss@gmail.com.";
+      }
     } catch (error) {
       console.error("BLOOM contact form:", error);
-      status.textContent = savedToDashboard
-        ? "Your enquiry was saved, but email delivery failed. Please try again or email bloom.creativesss@gmail.com."
-        : "Sorry, your message could not be sent right now. Please try again or email bloom.creativesss@gmail.com.";
+      status.textContent = "Sorry, your message could not be sent right now. Please try again or email bloom.creativesss@gmail.com.";
     } finally {
       submitButton.disabled = false;
       submitButton.innerHTML = 'SEND MESSAGE <span>↗</span>';
