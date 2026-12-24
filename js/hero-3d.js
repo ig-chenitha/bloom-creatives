@@ -4,11 +4,13 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.169.0/exam
 const host = document.getElementById('hero-3d');
 const canvas = host?.querySelector('canvas');
 if (host && canvas) {
-  let renderer, frame = 0, visible = true;
+  let renderer, frame = 0, visible = true, disposed = false;
   const isMobile = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
   const isLowPower = false; // Keep the same high-fidelity 3D materials and geometry on mobile and desktop.
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lastRender = 0;
+  let lastLightUpdate = 0;
+  let previousFrame = 0;
   try {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
@@ -17,7 +19,8 @@ if (host && canvas) {
     renderer = new THREE.WebGLRenderer({
       canvas, antialias: !isMobile, alpha: true, powerPreference: 'high-performance'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 2));
+    // Restore a little more mobile detail without forcing full device-native DPR.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2));
     renderer.setSize(host.clientWidth, host.clientHeight, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -141,36 +144,56 @@ if (host && canvas) {
     observer.observe(host);
     const visibility = new IntersectionObserver(entries => {
       visible = entries[0]?.isIntersecting ?? true;
-      if (visible && !frame && !reduceMotion) animate();
-      if (!visible && frame) { cancelAnimationFrame(frame); frame = 0; }
+      if (visible && !document.hidden && !frame && !reduceMotion) animate();
+      if (!visible && frame) { cancelAnimationFrame(frame); frame = 0; previousFrame = 0; }
     });
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        previousFrame = 0;
+      } else if (visible && !reduceMotion && !frame) {
+        animate();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     visibility.observe(host);
 
     function animate(now = performance.now()) {
-      if (!visible) {
-        renderer.render(scene, camera);
+      if (disposed || !visible || document.hidden) {
         frame = 0;
+        previousFrame = 0;
         return;
       }
       frame = requestAnimationFrame(animate);
-      // The hero sculpture is the heaviest part of the phone homepage.
-      // Keep the 3D animation running while the page scrolls.
-      const minFrameTime = 1000 / 60;
-      if (now - lastRender < minFrameTime) return;
+      // Keep a stable 60 Hz render cadence when the device can sustain it.
+      if (now - lastRender < 1000 / 60) return;
+      const delta = previousFrame ? Math.min((now - previousFrame) / 1000, 0.05) : 1 / 60;
+      previousFrame = now;
       lastRender = now;
       const t = clock.getElapsedTime();
-      sculpture.rotation.y += .0065;
+
+      // Time-based rotation avoids speed jumps when a phone briefly misses a frame.
+      sculpture.rotation.y += .39 * delta;
       sculpture.rotation.x = .35 + Math.sin(t * .45) * .12;
-      violet.position.x = Math.cos(t * .6) * 4.2;
-      violet.position.y = Math.sin(t * .5) * 3;
-      cyan.position.x = Math.sin(t * .55) * 4;
+
+      // Moving lights update at 30 Hz; the sculpture still renders at up to 60 Hz.
+      // Their paths, colours, intensity and the glass materials remain unchanged.
+      if (now - lastLightUpdate >= 1000 / 30) {
+        lastLightUpdate = now;
+        violet.position.x = Math.cos(t * .6) * 4.2;
+        violet.position.y = Math.sin(t * .5) * 3;
+        cyan.position.x = Math.sin(t * .55) * 4;
+      }
       renderer.render(scene, camera);
     }
     resize();
     if (reduceMotion) renderer.render(scene, camera);
     else animate();
     window.addEventListener('pagehide', () => {
+      disposed = true;
       observer.disconnect(); visibility.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (frame) cancelAnimationFrame(frame);
       renderer.dispose(); if (env) env.dispose();
     }, { once: true });
