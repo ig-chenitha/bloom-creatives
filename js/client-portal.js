@@ -2,6 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const supabase = createClient("https://qenobhmetbarxepggocx.supabase.co","sb_publishable_U3jXC6vggzC_bqHJxmAoEA_riJcQh29");
 const $ = (id) => document.getElementById(id);
 const ADMIN = "chenithakodithuwakku444@gmail.com";
+const ADMIN_WORKSPACE = new URLSearchParams(location.search).get("embedded") === "admin";
 let currentUser = null;
 const esc = (v="") => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("login-form").addEventListener("submit", async e => {
@@ -11,10 +12,29 @@ $("login-form").addEventListener("submit", async e => {
 });
 $("logout").addEventListener("click",async()=>{await supabase.auth.signOut();location.reload();});
 async function loadPortal(user){
- currentUser=user;$("login-view").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logout").classList.remove("hidden");
  const isAdmin=(user.email||"").toLowerCase()===ADMIN;
+ if(isAdmin&&!ADMIN_WORKSPACE){
+  await supabase.auth.signOut();
+  $("login-error").textContent="Admin access is available only through the Central Admin Dashboard.";
+  return;
+ }
+ if(ADMIN_WORKSPACE&&!isAdmin){
+  await supabase.auth.signOut();
+  $("login-error").textContent="This area is reserved for BLOOM CREATIVES administrators.";
+  return;
+ }
  let profile=null;
- if(!isAdmin){const {data}=await supabase.from("client_profiles").select("full_name").eq("user_id",user.id).maybeSingle();profile=data;}
+ if(!isAdmin){
+  const {data,error}=await supabase.from("client_profiles").select("full_name").eq("user_id",user.id).maybeSingle();
+  if(error||!data){
+   await supabase.auth.signOut();
+   $("login-error").textContent="This account is not registered as a BLOOM CREATIVES client. Please contact us for access.";
+   return;
+  }
+  profile=data;
+ }
+ currentUser=user;
+ $("login-view").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logout").classList.remove("hidden");
  $("client-name").textContent=isAdmin?"Chenitha":(profile?.full_name||user.user_metadata?.full_name||"there");
  if(isAdmin){$("admin-panel").classList.remove("hidden");await loadClients();}
  await loadProjects(isAdmin);
