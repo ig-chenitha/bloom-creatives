@@ -30,9 +30,9 @@
       <p class="admin-kicker">BLOOM CREATIVES / SECURE ACCESS</p>
       <h1>Welcome <em>back.</em></h1>
       <p class="admin-muted">Sign in with your authorised administrator account to manage enquiries and client feedback.</p>
-      <form id="admin-login-form">
-        <label class="admin-field"><span>ADMIN EMAIL</span><input type="email" id="admin-email" autocomplete="username" required></label>
-        <label class="admin-field"><span>PASSWORD</span><input type="password" id="admin-password" placeholder="Enter your password" autocomplete="current-password" required></label>
+      <form id="admin-login-form" autocomplete="off">
+        <label class="admin-field"><span>ADMIN EMAIL</span><input type="email" id="admin-email" placeholder="Your email" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+        <label class="admin-field"><span>PASSWORD</span><input type="password" id="admin-password" placeholder="Enter your password" autocomplete="new-password" required></label>
         <p class="admin-message" id="login-message" role="status" aria-live="polite"></p>
         <button class="admin-primary" id="login-button" type="submit">SIGN IN <span>↗</span></button>
       </form>
