@@ -4772,9 +4772,9 @@ body.designer-notice-open{overflow:hidden}
 @media(max-width:480px){.designer-notice-overlay{padding:18px}.designer-notice-card{border-radius:23px}.designer-notice-card p:not(.designer-notice-kicker){font-size:13px}}
 @media(prefers-reduced-motion:reduce){.designer-notice-overlay,.designer-notice-card{transition:none}}
 
-/* Mobile homepage: match the compact top spacing used by the other pages. */
+/* Final mobile homepage spacing override: beat older !important hero margins. */
 @media (max-width: 900px) {
   body > main > .hero {
-    margin-top: 18px;
+    margin-top: 8px !important;
   }
 }
