@@ -6,6 +6,7 @@ const canvas = host?.querySelector('canvas');
 if (host && canvas) {
   let renderer, frame = 0, visible = true;
   const isMobile = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  const isLowPower = isMobile || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lastRender = 0;
   try {
@@ -14,19 +15,23 @@ if (host && canvas) {
     camera.position.set(0, 0.25, 6.2);
 
     renderer = new THREE.WebGLRenderer({
-      canvas, antialias: true, alpha: true, powerPreference: 'high-performance'
+      canvas, antialias: !isLowPower, alpha: true, powerPreference: 'high-performance'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isLowPower ? 1.15 : 1.5));
     renderer.setSize(host.clientWidth, host.clientHeight, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const env = pmrem.fromScene(new RoomEnvironment(), 0.04);
-    scene.environment = env.texture;
-    scene.environmentIntensity = 1.35;
-    pmrem.dispose();
+    let env = null;
+    // Environment-map generation is expensive on phones; desktop keeps the full glass finish.
+    if (!isLowPower) {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      env = pmrem.fromScene(new RoomEnvironment(), 0.04);
+      scene.environment = env.texture;
+      scene.environmentIntensity = 1.35;
+      pmrem.dispose();
+    }
 
     scene.add(new THREE.AmbientLight(0x231942, 0.7));
     const key = new THREE.DirectionalLight(0xa5b4fc, 3.2);
@@ -105,16 +110,22 @@ if (host && canvas) {
     ];
     strands.forEach(([p,q,scale,phase,freq,amp,wave,radius,flatten,twists,color,attenuation,opacity,ior]) => {
       const curve = makeCurve(p,q,scale,phase,freq,amp,wave);
-      const geometry = makeRibbon(curve, isMobile ? 132 : 280, isMobile ? 16 : 28, radius, flatten, twists);
-      const material = new THREE.MeshPhysicalMaterial({
-        color, emissive: 0x120826, emissiveIntensity: .25,
-        roughness: .06, metalness: .02, transmission: .84,
-        transparent: true, opacity, ior, thickness: 1.35,
-        attenuationColor: attenuation, attenuationDistance: 1.6,
-        clearcoat: 1, clearcoatRoughness: .04,
-        specularIntensity: 1, specularColor: 0xe0e7ff,
-        envMapIntensity: 1.85, side: THREE.DoubleSide
-      });
+      const geometry = makeRibbon(curve, isLowPower ? 104 : 280, isLowPower ? 12 : 28, radius, flatten, twists);
+      const material = isLowPower
+        ? new THREE.MeshStandardMaterial({
+            color, emissive: 0x120826, emissiveIntensity: .32,
+            roughness: .2, metalness: .28, transparent: true, opacity,
+            side: THREE.DoubleSide
+          })
+        : new THREE.MeshPhysicalMaterial({
+            color, emissive: 0x120826, emissiveIntensity: .25,
+            roughness: .06, metalness: .02, transmission: .84,
+            transparent: true, opacity, ior, thickness: 1.35,
+            attenuationColor: attenuation, attenuationDistance: 1.6,
+            clearcoat: 1, clearcoatRoughness: .04,
+            specularIntensity: 1, specularColor: 0xe0e7ff,
+            envMapIntensity: 1.85, side: THREE.DoubleSide
+          });
       sculpture.add(new THREE.Mesh(geometry, material));
     });
 
@@ -144,7 +155,7 @@ if (host && canvas) {
       frame = requestAnimationFrame(animate);
       // The hero sculpture is the heaviest part of the phone homepage.
       // Keep the 3D animation running while the page scrolls.
-      const minFrameTime = 1000 / (isMobile ? 20 : 60);
+      const minFrameTime = 1000 / (isLowPower ? 30 : 60);
       if (now - lastRender < minFrameTime) return;
       lastRender = now;
       const t = clock.getElapsedTime();
@@ -161,7 +172,7 @@ if (host && canvas) {
     window.addEventListener('pagehide', () => {
       observer.disconnect(); visibility.disconnect();
       if (frame) cancelAnimationFrame(frame);
-      renderer.dispose(); env.dispose();
+      renderer.dispose(); if (env) env.dispose();
     }, { once: true });
   } catch (error) {
     console.error('BLOOM hero 3D could not initialize:', error);
