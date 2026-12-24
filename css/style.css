@@ -4781,3 +4781,44 @@ body.designer-notice-open{overflow:hidden}
     margin-top: 0 !important;
   }
 }
+
+
+/* Final mobile hero interaction fix: keep both CTA links above the 3D canvas. */
+@media (max-width: 900px) {
+  .hero-stage > .hero-copy {
+    position: relative !important;
+    z-index: 8 !important;
+    pointer-events: auto !important;
+  }
+  .hero-stage > .hero-copy .hero-actions {
+    position: relative !important;
+    z-index: 12 !important;
+    display: flex !important;
+    pointer-events: auto !important;
+  }
+  .hero-stage > .hero-copy .hero-actions > a {
+    position: relative !important;
+    z-index: 13 !important;
+    display: inline-flex !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    cursor: pointer !important;
+  }
+  .hero-stage > #hero-3d,
+  .hero-stage > #hero-3d canvas {
+    pointer-events: none !important;
+  }
+}
+@media (max-width: 520px) {
+  .hero-stage > .hero-copy .hero-actions {
+    width: 100% !important;
+    max-width: 360px !important;
+    margin: 22px auto 0 !important;
+    gap: 10px !important;
+  }
+  .hero-stage > .hero-copy .hero-actions > a {
+    width: 100% !important;
+    min-height: 52px !important;
+    justify-content: center !important;
+  }
+}
