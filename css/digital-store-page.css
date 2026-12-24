@@ -270,3 +270,19 @@
  .digital-template-filter-bar::-webkit-scrollbar{height:3px}
  .digital-template-filter-bar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:99px}
 }
+
+
+/* Tighten the space between the category filters and the template cards. */
+.digital-template-filter-bar{
+  margin-bottom:0;
+  padding-bottom:0;
+}
+.digital-product-grid{
+  margin-top:0;
+}
+@media(max-width:760px){
+  .digital-template-filter-bar{
+    margin-bottom:0;
+    padding-bottom:5px;
+  }
+}
