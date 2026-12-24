@@ -15,9 +15,9 @@ if (host && canvas) {
     camera.position.set(0, 0.25, 6.2);
 
     renderer = new THREE.WebGLRenderer({
-      canvas, antialias: !isLowPower, alpha: true, powerPreference: 'high-performance'
+      canvas, antialias: true, alpha: true, powerPreference: 'high-performance'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isLowPower ? 1.15 : 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isLowPower ? 2 : 2));
     renderer.setSize(host.clientWidth, host.clientHeight, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -110,7 +110,7 @@ if (host && canvas) {
     ];
     strands.forEach(([p,q,scale,phase,freq,amp,wave,radius,flatten,twists,color,attenuation,opacity,ior]) => {
       const curve = makeCurve(p,q,scale,phase,freq,amp,wave);
-      const geometry = makeRibbon(curve, isLowPower ? 104 : 280, isLowPower ? 12 : 28, radius, flatten, twists);
+      const geometry = makeRibbon(curve, isLowPower ? 200 : 280, isLowPower ? 20 : 28, radius, flatten, twists);
       const material = isLowPower
         ? new THREE.MeshStandardMaterial({
             color, emissive: 0x120826, emissiveIntensity: .32,
