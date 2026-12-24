@@ -17,10 +17,10 @@ if (host && canvas) {
     camera.position.set(0, 0.25, 6.2);
 
     renderer = new THREE.WebGLRenderer({
-      canvas, antialias: !isMobile, alpha: true, powerPreference: 'high-performance'
+      canvas, antialias: true, alpha: true, powerPreference: 'high-performance'
     });
-    // Restore a little more mobile detail without forcing full device-native DPR.
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2));
+    // Keep crisp geometry and materials on phones while avoiding excessive GPU fill-rate.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     renderer.setSize(host.clientWidth, host.clientHeight, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -166,8 +166,9 @@ if (host && canvas) {
         return;
       }
       frame = requestAnimationFrame(animate);
-      // Keep a stable 60 Hz render cadence when the device can sustain it.
-      if (now - lastRender < 1000 / 60) return;
+      // A steady mobile render cadence prevents thermal/GPU overload without reducing scene detail.
+      const targetFrameInterval = 1000 / (isMobile ? 30 : 60);
+      if (now - lastRender < targetFrameInterval) return;
       const delta = previousFrame ? Math.min((now - previousFrame) / 1000, 0.05) : 1 / 60;
       previousFrame = now;
       lastRender = now;
