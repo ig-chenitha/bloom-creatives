@@ -4829,3 +4829,44 @@ body.designer-notice-open{overflow:hidden}
 .portal-entry span{color:#a998ff}
 .portal-entry:hover{background:rgba(116,87,255,.14);border-color:rgba(143,120,255,.75);transform:translateY(-1px)}
 @media(max-width:900px){.portal-entry{margin-left:8px;padding:8px 10px;font-size:9px}}
+
+
+/* Mobile hero CTA fix: keep the circular arrow indicators inside each pill. */
+@media (max-width: 520px) {
+  .hero-stage > .hero-copy .hero-actions {
+    width: 100% !important;
+    max-width: 360px !important;
+    box-sizing: border-box !important;
+    align-items: stretch !important;
+    overflow: visible !important;
+  }
+  .hero-stage > .hero-copy .hero-actions > a.primary-btn,
+  .hero-stage > .hero-copy .hero-actions > a.text-link {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 58px !important;
+    padding: 8px 10px 8px 18px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+  }
+  .hero-stage > .hero-copy .hero-actions > a.primary-btn > span,
+  .hero-stage > .hero-copy .hero-actions > a.text-link > span {
+    position: static !important;
+    inset: auto !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    margin: 0 !important;
+    transform: none !important;
+    display: grid !important;
+    place-items: center !important;
+    border-radius: 50% !important;
+  }
+}
