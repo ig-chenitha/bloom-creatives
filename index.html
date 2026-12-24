@@ -221,6 +221,50 @@
 
 
 
+
+  <div class="designer-notice-overlay" id="designer-notice" aria-hidden="true">
+    <section class="designer-notice-card" role="dialog" aria-modal="true" aria-labelledby="designer-notice-title" aria-describedby="designer-notice-copy">
+      <div class="designer-notice-symbol" aria-hidden="true">✳</div>
+      <p class="designer-notice-kicker">BLOOM CREATIVES · MEET THE DESIGNER</p>
+      <h2 id="designer-notice-title">Something is <span>in the works.</span></h2>
+      <p id="designer-notice-copy">This page is currently in development. The designer's story and creative journey will be available here soon. Thank you for your patience.</p>
+      <button class="designer-notice-ok" id="designer-notice-ok" type="button">OK</button>
+    </section>
+  </div>
+  <script>
+    (() => {
+      const trigger = document.querySelector(".bloom-about-button");
+      const overlay = document.getElementById("designer-notice");
+      const ok = document.getElementById("designer-notice-ok");
+      if (!trigger || !overlay || !ok) return;
+      let previousFocus = null;
+      const openNotice = (event) => {
+        event.preventDefault();
+        previousFocus = document.activeElement;
+        overlay.classList.add("is-visible");
+        overlay.setAttribute("aria-hidden", "false");
+        document.body.classList.add("designer-notice-open");
+        window.setTimeout(() => ok.focus(), 80);
+      };
+      const closeNotice = () => {
+        overlay.classList.remove("is-visible");
+        overlay.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("designer-notice-open");
+        if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+      };
+      trigger.addEventListener("click", openNotice);
+      ok.addEventListener("click", closeNotice);
+      document.addEventListener("keydown", (event) => {
+        if (!overlay.classList.contains("is-visible")) return;
+        if (event.key === "Escape") closeNotice();
+        if (event.key === "Tab") {
+          event.preventDefault();
+          ok.focus();
+        }
+      });
+    })();
+  </script>
+
   <script type="module" src="js/hero-3d.js"></script>
   <script src="js/script.js" defer></script><script src="js/fx.js" defer></script>
 
