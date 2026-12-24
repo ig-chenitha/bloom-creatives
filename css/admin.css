@@ -127,3 +127,9 @@
 /* Keep the dashboard layout unchanged after successful authentication */
 .admin-shell{display:block!important}
 .admin-shell:has(#admin-login:not([hidden])){display:flex!important;align-items:center!important;justify-content:center!important}
+
+/* Admin account creation panel */
+.admin-create-form{width:min(560px,100%);padding:clamp(20px,3vw,30px);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-md);background:rgba(255,255,255,.035)}
+.admin-create-form .admin-field{margin-top:18px}
+.admin-create-form .admin-primary{display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px 20px;border:0;border-radius:999px;background:var(--violet);color:#fff;cursor:pointer;font:600 11px var(--body);letter-spacing:.1em}
+.admin-create-form .admin-primary:disabled{opacity:.55;cursor:wait}
