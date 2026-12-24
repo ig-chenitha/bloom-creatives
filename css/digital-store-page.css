@@ -285,3 +285,11 @@
     padding-bottom:8px;
   }
 }
+
+
+/* Remove excess blank space below the search field on mobile. */
+@media(max-width:760px){
+  .digital-store-hero{padding-bottom:12px !important}
+  .digital-store-search{margin-bottom:8px !important}
+  .digital-store-products{padding-top:18px !important}
+}
