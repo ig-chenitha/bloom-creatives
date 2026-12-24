@@ -4738,3 +4738,22 @@ a.wp-view-button:hover > span,
 @media (max-width: 480px){
   .pricing-page .individual-price-row{min-height: 66px;padding-top: 9px;padding-bottom: 9px;}
 }
+
+
+/* BLOOM CREATIVES — unified monochrome theme + subtle snowfall */
+:root{
+  --violet:#7457ff;--violet-hi:#927dff;--violet-deep:#4c35c8;
+  --lilac:#101010;--ink:#000;--ink-2:#090909;--ink-3:#171717;
+  --iri:linear-gradient(100deg,#fff 0%,#e7e7e7 38%,#b9adff 70%,#fff 100%);
+}
+body{background:#000!important;color:#fff}
+.section-wrap.is-light,.section-wrap.process,.section-wrap.gallery-end,.section-wrap.designer-note,.section-wrap.cta-band,
+.is-light,.gallery-end,.designer-note,.cta-band{background:#101010!important;color:#fff!important;--fg:#fff;--mut:rgba(255,255,255,.68);--ln:rgba(255,255,255,.14);--card:rgba(255,255,255,.045);--chip:rgba(255,255,255,.08);--accent:#b9adff}
+.is-light:before,.gallery-end:before,.designer-note:before,.cta-band:before{background:radial-gradient(55% 60% at 100% 0%,rgba(116,87,255,.13),transparent 70%),radial-gradient(40% 45% at 0% 100%,rgba(255,255,255,.035),transparent 70%)}
+.hero-violet{background:radial-gradient(70% 60% at 20% 20%,#262626 0%,transparent 70%),#080808!important}
+.bloom-impact{background:linear-gradient(135deg,#181818,#080808 60%,#000)!important}
+.bloom-impact:before{background:radial-gradient(45% 60% at 90% 10%,rgba(116,87,255,.14),transparent 70%),radial-gradient(45% 55% at 10% 100%,rgba(255,255,255,.035),transparent 70%)!important}
+/* Low-contrast falling snow across public pages; never blocks interaction. */
+body:not(.admin-body)::after{content:"";position:fixed;inset:-120px 0 0;z-index:999;pointer-events:none;opacity:.48;background-image:radial-gradient(2px 2px at 20px 30px,rgba(255,255,255,.8) 99%,transparent),radial-gradient(1.5px 1.5px at 90px 140px,rgba(255,255,255,.72) 99%,transparent),radial-gradient(2.5px 2.5px at 180px 80px,rgba(255,255,255,.62) 99%,transparent),radial-gradient(1.5px 1.5px at 260px 190px,rgba(255,255,255,.78) 99%,transparent),radial-gradient(2px 2px at 330px 45px,rgba(255,255,255,.65) 99%,transparent);background-size:380px 240px;animation:bloomSnowFall 18s linear infinite}
+@keyframes bloomSnowFall{from{transform:translate3d(0,-100px,0)}to{transform:translate3d(24px,calc(100vh + 140px),0)}}
+@media(prefers-reduced-motion:reduce){body:not(.admin-body)::after{animation:none;opacity:.2}}
