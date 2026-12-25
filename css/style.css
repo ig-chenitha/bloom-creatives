@@ -5378,3 +5378,70 @@ main .section-wrap{
 @media (max-width:900px){
   body:not(.private-page) main > .hero .hero-stage > .hero-social{margin-top:18px!important}
 }
+
+/* Pricing list — mobile rows follow the compact Services section layout. */
+@media (max-width: 700px) {
+  .pricing-page .individual-pricing {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .pricing-page .individual-pricing-heading {
+    padding: 0 2px;
+    margin-bottom: 24px;
+  }
+  .pricing-page .individual-pricing-list {
+    border-top-color: var(--ln);
+  }
+  .pricing-page .individual-price-row {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 74px;
+    padding: 16px 2px;
+    border-bottom-color: var(--ln);
+    transition: none;
+  }
+  .pricing-page .individual-price-number {
+    font-size: 11px;
+  }
+  .pricing-page .individual-price-name {
+    min-width: 0;
+    font-size: clamp(15px, 4.2vw, 19px);
+    line-height: 1.25;
+    letter-spacing: -.025em;
+  }
+  .pricing-page .individual-price-row strong {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .pricing-page .individual-price-row strong .usd-price {
+    display: block;
+    margin: 2px 0 0;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  .pricing-page .individual-price-row:hover {
+    padding-left: 2px;
+    background: transparent;
+  }
+}
+@media (max-width: 380px) {
+  .pricing-page .individual-price-row {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+  .pricing-page .individual-price-name {
+    font-size: 14px;
+  }
+  .pricing-page .individual-price-row strong {
+    font-size: 12px;
+  }
+}
