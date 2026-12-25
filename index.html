@@ -290,7 +290,7 @@
   // Load the detailed 3D hero after the page's critical resources have finished.
   // This keeps the initial page responsive without reducing the 3D render quality.
   window.addEventListener("load", () => {
-    const startHero3D = () => import("./js/hero-3d.js?v=20261225-realistic-bloom").catch((error) => {
+    const startHero3D = () => import("./js/hero-3d.js?v=20261225-bloom-fix").catch((error) => {
       console.error("BLOOM hero 3D could not be loaded:", error);
     });
     if ("requestIdleCallback" in window) {
