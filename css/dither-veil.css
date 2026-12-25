@@ -1,0 +1,13 @@
+/* Dithered artwork in the home hero. */
+.hero-stage > .dither-veil{position:absolute;z-index:2;right:clamp(84px,9vw,150px);top:54%;transform:translateY(-50%);
+  height:min(68%,600px);aspect-ratio:1080/1350;overflow:hidden;border-radius:22px;background:#120f17;touch-action:pan-y;
+  box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.dither-veil img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){
+  body:not(.private-page) main > .hero .hero-stage > .dither-veil{position:relative;right:auto;top:auto;transform:none;
+    order:2;flex:0 0 auto;width:min(78%,340px);height:auto;margin:26px auto 0}
+}
+/* Narrower screens: size by width so the picture stays clear of the text. */
+@media (min-width:901px) and (max-width:1180px){
+  .hero-stage > .dither-veil{height:auto;width:33%;right:76px}
+}
