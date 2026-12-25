@@ -309,6 +309,22 @@
     message.textContent = "Admin account created. They can now sign in with their email and password.";
   });
 
+  // Size the project workspace to its content so it reads as part of this page.
+  const workspace = document.querySelector(".admin-portal-frame iframe");
+  let workspaceWatcher;
+  function fitWorkspace() {
+    const content = workspace.contentDocument?.querySelector("main");
+    if (!content) return;
+    workspaceWatcher?.disconnect();
+    workspaceWatcher = new ResizeObserver(() => {
+      const bottom = content.getBoundingClientRect().bottom + workspace.contentWindow.scrollY;
+      if (content.offsetHeight) workspace.style.height = Math.ceil(bottom) + 8 + "px";
+    });
+    workspaceWatcher.observe(content);
+  }
+  workspace.addEventListener("load", fitWorkspace);
+  if (workspace.contentDocument?.readyState === "complete") fitWorkspace();
+
   $("studio-client-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const button = $("studio-button");

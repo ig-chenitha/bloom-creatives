@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://bloom-creatives.pages.dev/assets/Orginal%20Logo%20Symbol%2004.png">
 <link rel="stylesheet" href="../css/dark-veil.css">
 <link rel="stylesheet" href="../css/auth-split.css?v=responsive1">
-<link rel="stylesheet" href="../css/dashboard.css?v=7">
+<link rel="stylesheet" href="../css/dashboard.css?v=8">
 </head>
 <body class="admin-body">
   <main class="admin-shell">
@@ -54,7 +54,7 @@
       <aside class="dash-side"><a class="dash-brand" href="../index.html" target="_top"><img src="../assets/bloom-logo.svg" alt="BLOOM CREATIVES"><small>Studio admin</small></a>
         <nav aria-label="Dashboard sections">
           <button type="button" class="admin-section-tab active" data-panel="inquiries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Enquiries<span id="inquiry-tab-count">0</span></button>
-          <button type="button" class="admin-section-tab" data-panel="clients"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>Clients & projects</button>
+          <button type="button" class="admin-section-tab" data-panel="clients"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>Project management</button>
           <button type="button" class="admin-section-tab" data-panel="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l3 7 4-14 3 7h2"/></svg>Active projects<span id="active-tab-count">0</span></button>
           <button type="button" class="admin-section-tab" data-panel="studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 100 8 4 4 0 000-8zM5 20c0-4 3-6 7-6s7 2 7 6"/></svg>Admin studio</button>
           <button type="button" class="admin-section-tab" data-panel="feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Feedback<span id="feedback-tab-count">0</span></button>
@@ -71,8 +71,8 @@
         </div>
 
       <section class="admin-panel" id="clients-panel" hidden>
-        <div class="admin-list-head"><div><p class="admin-kicker">CLIENT WORKSPACE</p><h2>Client portal <em>admin.</em></h2><p class="admin-muted">Start projects, update progress and deliver files to your clients.</p></div></div>
-        <div class="admin-portal-frame"><iframe title="Client Portal Admin Workspace" src="client-portal.html?embedded=admin" loading="lazy"></iframe></div>
+        <div class="admin-list-head"><div><p class="admin-kicker">PROJECT MANAGEMENT</p><h2>Manage <em>projects.</em></h2><p class="admin-muted">Start projects, update status and progress, and deliver files.</p></div></div>
+        <div class="admin-portal-frame"><iframe title="Project management" src="client-portal.html?embedded=admin" scrolling="no"></iframe></div>
       </section>
 
       <section class="admin-panel" id="active-panel" hidden>
@@ -137,9 +137,9 @@
     </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
-  <script src="../js/admin.js?v=studio1" defer></script>
+  <script src="../js/admin.js?v=pm1" defer></script>
 <script src="../js/dark-veil.js" defer></script>
 <script src="../js/auth-toggle.js" defer></script>
-<script src="../js/dashboard.js?v=1" defer></script>
+<script src="../js/dashboard.js?v=2" defer></script>
 </body>
 </html>

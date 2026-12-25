@@ -181,3 +181,22 @@ body.is-embedded .admin-grid{grid-template-columns:minmax(0,1fr)!important}
 @media(min-width:2500px) and (min-height:1300px){.dash:not([hidden]):not(.hidden){zoom:1.55;min-height:calc((100vh - 56px)/1.55)}}
 @media(min-width:3600px) and (min-height:1900px){.dash:not([hidden]):not(.hidden){zoom:2.3;min-height:calc((100vh - 56px)/2.3)}}
 body.is-embedded .dash:not(.hidden){zoom:1;min-height:0}
+/* Project management: the workspace sits directly in the page, with no inner box or scrollbar */
+.dash .admin-portal-frame{height:auto!important;min-height:0!important;width:100%!important;margin:0!important;border:0!important;border-radius:0;background:none;overflow:visible}
+.dash .admin-portal-frame iframe{display:block;width:100%;height:700px;background:transparent;color-scheme:dark}
+html:has(body.is-embedded),body.is-embedded{min-height:0!important;background:transparent!important}
+body.is-embedded main,body.is-embedded main:has(>#dashboard:not(.hidden)){min-height:0!important}
+body.is-embedded .dash .dash-main{padding:0!important}
+body.is-embedded #admin-panel>.section-head{display:none}
+body.is-embedded #admin-panel{margin-top:0}
+body.is-embedded main,body.is-embedded .dash,body.is-embedded .dash .dash-main,body.is-embedded #dashboard{background:none!important}
+body.is-embedded .ambient{display:none!important}
+body.is-embedded .dash .dash-main{padding:0 1px 12px!important}
+body.is-embedded #project-form{display:grid!important;gap:12px;align-content:start}
+@media(min-width:540px){
+  body.is-embedded #project-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.is-embedded #project-form h3,body.is-embedded #project-form .form-result{grid-column:1/-1}
+  body.is-embedded .dash .project-admin-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+.dash .admin-portal-frame iframe{color-scheme:normal}
+html:has(body.is-embedded):has(.dash:not([hidden]):not(.hidden)),body.is-embedded:has(.dash:not([hidden]):not(.hidden)){background:transparent!important}
