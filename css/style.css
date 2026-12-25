@@ -5445,3 +5445,48 @@ main .section-wrap{
     font-size: 12px;
   }
 }
+
+/* Mobile pricing lists: use the full available section width, like Services. */
+@media (max-width: 700px) {
+  .pricing-page .individual-pricing.section-wrap {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    box-sizing: border-box;
+  }
+  .pricing-page .individual-pricing-heading {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .pricing-page .individual-pricing-list {
+    width: 100%;
+  }
+  .pricing-page .individual-price-row {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    gap: 10px 14px;
+    min-height: 82px;
+    padding: 18px 4px;
+  }
+  .pricing-page .individual-price-name {
+    font-size: clamp(18px, 4.8vw, 22px);
+    line-height: 1.2;
+  }
+  .pricing-page .individual-price-row strong {
+    font-size: 16px;
+  }
+  .pricing-page .individual-price-row strong .usd-price {
+    font-size: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .pricing-page .individual-price-row {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .pricing-page .individual-price-name {
+    font-size: 17px;
+  }
+}
