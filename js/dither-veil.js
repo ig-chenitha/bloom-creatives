@@ -4,8 +4,8 @@
 import { Renderer, Program, Mesh, Triangle, Texture, RenderTarget } from 'https://cdn.jsdelivr.net/npm/ogl@1.0.11/+esm';
 
 const settings = {
-  fit: 'contain', pattern: 'floyd', pixelSize: 2, levels: 2, palette: 'duotone',
-  inkColor: '#120f17', paperColor: '#f4f1ea', contrast: 1.15, brightness: 0,
+  fit: 'contain', pattern: 'floyd', pixelSize: 1, levels: 3, palette: 'duotone',
+  inkColor: '#120f17', paperColor: '#f4f1ea', contrast: 1.15, brightness: 0.16,
   revealRadius: 200, softness: 0.6, linger: 1, rimColor: '#a78bfa', rim: 0,
   reverse: false, wander: false, clickBurst: true
 };
@@ -622,7 +622,7 @@ const mount = container => {
       maskUniforms.tPrev.value = masks[0].texture;
       maskUniforms.uFrom.value = [brush.px, brush.py];
       maskUniforms.uTo.value = [brush.x, brush.y];
-      maskUniforms.uRadius.value = s.revealRadius * (0.45 + 0.55 * presence);
+      maskUniforms.uRadius.value = Math.min(s.revealRadius, width * 0.45) * (0.45 + 0.55 * presence);
       maskUniforms.uSoftness.value = s.softness;
       maskUniforms.uStrength.value = presence;
       maskUniforms.uFade.value = Math.max(fade, minFade);
