@@ -93,3 +93,48 @@ body:has(.dash:not([hidden]):not(.hidden)),html:has(.dash:not([hidden]):not(.hid
 body.is-embedded .dash .dash-folders{display:none!important}
 body.is-embedded .dash .dash-main{padding:16px}
 @media(max-width:780px){.dash .dash-side nav>*{flex:none!important;width:auto!important}.dash .dash-folder h3{margin-top:76px}.dash .dash-folder{min-height:166px}}
+
+/* ---------- Website colours: black and violet, DarkVeil backdrop and snow ---------- */
+.dash-backdrop,.dash-snow{display:none}
+.dash-backdrop[data-dark-veil]:has(~.dash:not([hidden]):not(.hidden)){display:block;position:fixed;inset:0;z-index:0;background:#000;pointer-events:none}
+.dash-snow:has(~.dash:not([hidden]):not(.hidden)){display:block;position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+.dash-snow::before,.dash-snow::after{content:"";position:absolute;left:0;right:0;top:-600px;bottom:0;background-image:radial-gradient(2px 2px at 40px 60px,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 180px 220px,#fff 99%,transparent),radial-gradient(2.5px 2.5px at 300px 130px,#d8d0ff 99%,transparent),radial-gradient(1.5px 1.5px at 90px 420px,#fff 99%,transparent),radial-gradient(2px 2px at 260px 510px,#fff 99%,transparent);background-size:360px 600px;opacity:.55;animation:dashSnow 14s linear infinite}
+.dash-snow::after{background-size:260px 600px;opacity:.3;animation-duration:24s}
+@keyframes dashSnow{to{transform:translateY(600px)}}
+@media(prefers-reduced-motion:reduce){.dash-snow::before,.dash-snow::after{animation:none}}
+body:has(.dash:not([hidden]):not(.hidden)),html:has(.dash:not([hidden]):not(.hidden)){background:#000!important;color:#fff}
+.dash:not([hidden]):not(.hidden){position:relative;z-index:1;background:rgba(10,7,22,.55);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 90px rgba(0,0,0,.5);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);color:#fff}
+.dash .dash-side,.dash .dash-info{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.12)}
+.dash .dash-side-end{border-color:rgba(255,255,255,.12)}
+.dash .dash-brand img{filter:none}
+.dash h1,.dash h2,.dash h3,.dash .dash-head h1,.dash .admin-panel,.dash #projects-list{color:#fff!important}
+.dash .dash-head em,.dash .admin-kicker,.dash .eyebrow,.dash .admin-list-head h2 em,.dash .admin-inquiry-service,.dash .admin-client-email,.dash .project-file b{color:#b9aaff!important;-webkit-text-fill-color:currentColor}
+.dash .dash-brand small,.dash .dash-crumb,.dash .admin-muted,.dash .muted,.dash .admin-date,.dash .admin-client small,.dash .dash-info dt,.dash .dash-meter span{color:rgba(255,255,255,.65)!important}
+.dash .dash-side nav>*,.dash .dash-side-end>*,.dash .dash-side button{color:rgba(255,255,255,.8)!important}
+.dash .dash-side nav>:hover,.dash .dash-side-end>:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}
+.dash .dash-side nav>.active,.dash .dash-side nav>.on,.dash .dash-side button.active{background:rgba(116,87,255,.28)!important;border-color:rgba(169,154,255,.45)!important;color:#fff!important}
+.dash .dash-side nav button span{background:rgba(255,255,255,.14);color:#fff!important}
+.dash .dash-folder{background:rgba(255,255,255,.07)!important;color:#fff!important}
+.dash .dash-folder::before{background:rgba(255,255,255,.2)}
+.dash .dash-folder::after{background:linear-gradient(#2a2442,#14101f)}
+.dash .dash-folder.active{background:#7457ff!important}
+.dash .dash-folder.active::after{background:linear-gradient(#8f78ff,#5b3cf0)}
+.dash .admin-feedback-card,.dash .project-card,.dash .glass,.dash .admin-create-form,.dash .admin-empty,.dash .dash-meter,.dash .project-files,.dash .project-file{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#fff}
+.dash .admin-inquiry-card.is-unread{background:rgba(116,87,255,.14);border-color:rgba(169,154,255,.5)}
+.dash .admin-feedback-card>p,.dash .project-card p,.dash label,.dash .admin-field>span,.dash .project-admin-actions label,.dash .progress-label,.dash .admin-message,.dash .form-result,.dash .project-action-message{color:rgba(255,255,255,.78)!important}
+.dash .admin-status,.dash .status,.dash .admin-tag{background:rgba(116,87,255,.22);border-color:rgba(169,154,255,.4);color:#e9e4ff}
+.dash .admin-card-bottom,.dash .project-admin-actions{border-color:rgba(255,255,255,.12)}
+.dash .dash-meter i,.dash .progress{background:rgba(255,255,255,.12)}
+.dash input.dash-search,.dash input:not([type=range]):not([type=file]),.dash select{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.18)!important;color:#fff!important;color-scheme:dark}
+.dash input::placeholder{color:rgba(255,255,255,.5)!important;-webkit-text-fill-color:rgba(255,255,255,.5)}
+.dash option{background:#14101f;color:#fff}
+.dash .admin-tab,.dash .admin-action{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.2)!important;color:#fff!important}
+.dash .admin-tab.active,.dash .admin-action.approve,.dash .primary,.dash .admin-primary,.dash .project-save,.dash .project-send,.dash .project-upload-button{background:#7457ff!important;border-color:#8f78ff!important;color:#fff!important}
+.dash .admin-action.reject,.dash .danger{background:rgba(255,126,153,.12)!important;border-color:rgba(255,126,153,.45)!important;color:#ffc0ce!important}
+.dash .admin-portal-frame,.dash .admin-portal-frame iframe{background:transparent;border-color:rgba(255,255,255,.12)}
+.dash .admin-footer,.dash .portal-footer{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+/* Inside the admin's project workspace: no second backdrop or snow */
+html:has(body.is-embedded),body.is-embedded{background:#0e0b1a!important}
+body.is-embedded .dash-backdrop,body.is-embedded .dash-snow{display:none!important}
+body.is-embedded .dash:not(.hidden){background:none;border:0;backdrop-filter:none}
+@media(max-width:780px){.dash:not([hidden]):not(.hidden){border:0}}
