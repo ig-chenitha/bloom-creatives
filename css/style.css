@@ -5490,3 +5490,21 @@ main .section-wrap{
     font-size: 17px;
   }
 }
+
+/* Slightly enlarge prices in both mobile pricing lists for readability. */
+@media (max-width: 700px) {
+  .pricing-page .individual-price-row strong {
+    font-size: 18px;
+  }
+  .pricing-page .individual-price-row strong .usd-price {
+    font-size: 11px;
+  }
+  .pricing-page .individual-price-row strong small:not(.usd-price) {
+    font-size: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .pricing-page .individual-price-row strong {
+    font-size: 16px;
+  }
+}
