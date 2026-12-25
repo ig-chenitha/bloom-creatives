@@ -198,7 +198,7 @@ h1 em,h2 em,h3 em{font-style:normal;font-weight:400;background:var(--iri);backgr
 @keyframes floatY2{0%,100%{transform:translate3d(0,0,0) rotateY(-12deg) rotateX(8deg)}50%{transform:translate3d(-8px,-18px,22px) rotateY(18deg) rotateX(-8deg)}}
 .bloom-about-copy .eyebrow{margin-bottom:6px}
 .bloom-about-copy h2{margin-bottom:28px}
-.bloom-about-copy p:not(.eyebrow){max-width:560px;color:var(--mut);font-size:17px;line-height:1.75}
+.bloom-about-copy p:not(.eyebrow){max-width:420px;color:var(--mut);font-size:16px;line-height:1.7}
 .bloom-about-button,.about-work-btn{display:inline-flex;align-items:center;gap:16px;margin-top:14px;padding:10px 10px 10px 26px;border-radius:999px;background:#fff;color:var(--ink);font:600 12px/1 var(--body);letter-spacing:.07em;transition:background .25s,color .25s,transform .25s var(--ease)}
 .bloom-about-button span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--violet);color:#fff;transition:transform .35s var(--ease)}
 .bloom-about-button:hover{background:var(--violet);color:#fff;transform:translateY(-3px)}
