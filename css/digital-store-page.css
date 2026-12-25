@@ -293,3 +293,48 @@
   .digital-store-search{margin-bottom:8px !important}
   .digital-store-products{padding-top:18px !important}
 }
+
+
+/* BLOOM CREATIVES — monochrome Digital Store refinement.
+   Keep the existing layout and artwork; use the site's neutral premium palette. */
+.bloom-digital-page{background:#050505;color:#fff}
+.digital-store-hero,.digital-store-products,.digital-store-note{background-color:#050505}
+.digital-store-hero h1 em,.digital-store-results h2 em,.digital-store-note h2 em{
+  background:linear-gradient(100deg,#fff 0%,#cfcfcf 55%,#888 100%);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+.digital-store-search input{border-color:rgba(255,255,255,.2);background:#101010}
+.digital-store-search input:focus{border-color:rgba(255,255,255,.75);box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.digital-store-search>span,.digital-product-category,.digital-store-results>span{color:rgba(255,255,255,.72)}
+.digital-store-filters button:hover,.digital-store-filters button.is-active,
+.digital-template-filter-bar .work-filter:hover,.digital-template-filter-bar .work-filter.active{
+  border-color:rgba(255,255,255,.72);background:rgba(255,255,255,.1);color:#fff;box-shadow:none;
+}
+.digital-product-card{border-color:rgba(255,255,255,.14);background:linear-gradient(145deg,#171717,#080808)}
+.digital-product-card:hover{border-color:rgba(255,255,255,.42)}
+.digital-product-art,.art-cv,.art-presentation,.art-social,.art-event,.art-brand{
+  background:radial-gradient(circle at 90% 8%,rgba(255,255,255,.16),transparent 40%),linear-gradient(135deg,#292929,#090909 72%);
+}
+.digital-product-buy a{background:#fff;color:#080808}
+.digital-product-buy a:hover{background:#d8d8d8}
+.digital-store-entry{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.06)}
+.digital-store-entry:hover{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.12);box-shadow:0 10px 32px rgba(255,255,255,.06)}
+.digital-store-mini-grid a{border-color:rgba(255,255,255,.16);background:linear-gradient(145deg,#171717,#080808)}
+.digital-store-mini-grid span,.digital-store-mini-grid i{color:rgba(255,255,255,.72)}
+.digital-store-access-filters button,.digital-store-category-filters button,
+.digital-template-filter-bar .work-filter{border-color:rgba(255,255,255,.18);background:#111;color:rgba(255,255,255,.78)}
+.digital-store-access-filters button.is-active,.digital-store-category-filters button.is-active{
+  color:#fff;border-color:rgba(255,255,255,.72);background:rgba(255,255,255,.1);box-shadow:none;
+}
+.digital-store-access-filters button:hover,.digital-store-category-filters button:hover{border-color:rgba(255,255,255,.7);color:#fff}
+
+/* The mobile search belongs to the first section; don't force that section to viewport height. */
+@media(max-width:760px){
+  body.bloom-digital-page main.digital-store-main>.digital-store-hero{
+    min-height:0!important;height:auto!important;
+    padding-top:clamp(22px,4svh,38px)!important;
+    padding-bottom:12px!important;
+  }
+  body.bloom-digital-page .digital-store-search{margin-top:22px!important;margin-bottom:8px!important}
+  body.bloom-digital-page .digital-store-products{padding-top:18px!important}
+}
