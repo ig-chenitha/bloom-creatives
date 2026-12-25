@@ -88,7 +88,7 @@
     const [inquiryResult, feedbackResult, projectResult] = await Promise.all([
       client.from("contact_messages").select("id,name,email,service,message,is_read,created_at").order("created_at", { ascending: false }),
       client.from("client_feedback").select("id,name,email,rating,feedback,approved,created_at").order("created_at", { ascending: false }),
-      client.from("client_projects").select("id,status")
+      client.from("client_projects").select("id,client_id,title,service,status,progress,due_date").order("due_date", { ascending: true })
     ]);
     if (inquiryResult.error) {
       inquiries = [];
@@ -118,6 +118,47 @@
     $("feedback-tab-count").textContent = feedbackRows.length;
     renderInquiries();
     renderFeedback();
+    await renderStudio(projectResult);
+  }
+
+  async function renderStudio(projectResult) {
+    const activeList = $("active-list");
+    const clientList = $("studio-clients");
+    const { data: clients, error } = await client.from("client_profiles").select("user_id,full_name,email").order("created_at", { ascending: false });
+    if (error) clientList.replaceChildren(makeText("p", "admin-empty", "Could not load clients. " + error.message));
+    else if (!clients.length) clientList.replaceChildren(makeText("p", "admin-empty", "No client accounts yet."));
+    else clientList.replaceChildren(...clients.map(row => {
+      const card = makeText("article", "admin-feedback-card admin-client", "");
+      card.append(makeText("strong", "", row.full_name), makeText("small", "", row.email));
+      return card;
+    }));
+
+    if (projectResult.error) {
+      $("active-tab-count").textContent = "—";
+      activeList.replaceChildren(makeText("p", "admin-empty", "Could not load projects. " + projectResult.error.message));
+      return;
+    }
+    const names = new Map((clients || []).map(row => [row.user_id, row.full_name]));
+    const active = (projectResult.data || []).filter(project => ["Pending", "In Progress", "On Hold", "Review"].includes(project.status));
+    $("active-tab-count").textContent = active.length;
+    if (!active.length) { activeList.replaceChildren(makeText("p", "admin-empty", "No active projects.")); return; }
+    activeList.replaceChildren(...active.map(project => {
+      const percent = Math.max(0, Math.min(100, Number(project.progress) || 0));
+      const card = makeText("article", "admin-feedback-card", "");
+      const top = makeText("div", "admin-card-top", "");
+      top.append(makeText("span", "admin-inquiry-service", project.service || "Creative project"), makeText("span", "admin-status", project.status));
+      const bar = makeText("div", "admin-progress", "");
+      const fill = document.createElement("b");
+      fill.style.width = percent + "%";
+      bar.append(fill);
+      const bottom = makeText("div", "admin-card-bottom", "");
+      const manage = makeText("button", "admin-action", "MANAGE");
+      manage.type = "button";
+      manage.addEventListener("click", () => document.querySelector('.dash-side [data-panel="clients"]').click());
+      bottom.append(makeText("span", "admin-date", (project.due_date ? "Due " + project.due_date : "No due date") + " · " + percent + "% complete"), manage);
+      card.append(top, makeText("p", "", project.title), makeText("strong", "", names.get(project.client_id) || "Unknown client"), bar, bottom);
+      return card;
+    }));
   }
 
   function renderInquiries() {
@@ -229,6 +270,8 @@
     $("inquiries-panel").hidden = panel !== "inquiries";
     $("feedback-panel").hidden = panel !== "feedback";
     $("team-panel").hidden = panel !== "team";
+    $("active-panel").hidden = panel !== "active";
+    $("studio-panel").hidden = panel !== "studio";
   }));
   document.querySelectorAll("[data-inquiry-filter]").forEach(button => button.addEventListener("click", () => {
     inquiryFilter = button.dataset.inquiryFilter;
@@ -264,6 +307,35 @@
     }
     $("admin-create-form").reset();
     message.textContent = "Admin account created. They can now sign in with their email and password.";
+  });
+
+  $("studio-client-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = $("studio-button");
+    const message = $("studio-message");
+    button.disabled = true;
+    message.textContent = "Creating client account…";
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) { message.textContent = "Your session expired. Please sign in again."; button.disabled = false; return; }
+    const { data, error } = await client.functions.invoke("admin-create-client-for-admins", {
+      body: {
+        full_name: $("studio-name").value.trim(),
+        email: $("studio-email").value.trim().toLowerCase(),
+        password: $("studio-password").value
+      },
+      headers: { Authorization: "Bearer " + session.access_token }
+    });
+    button.disabled = false;
+    if (error || data?.error) {
+      message.textContent = data?.error || error?.message || "Could not create the client account.";
+      return;
+    }
+    $("studio-client-form").reset();
+    message.textContent = "Client account created. They can now sign in to the client portal.";
+    // Reload the project workspace so the new client appears in its client list.
+    const frame = document.querySelector(".admin-portal-frame iframe");
+    frame.src = frame.getAttribute("src");
+    await refreshAll();
   });
 
   $("admin-logout").addEventListener("click", async () => {

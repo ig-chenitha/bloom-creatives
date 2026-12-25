@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://bloom-creatives.pages.dev/assets/Orginal%20Logo%20Symbol%2004.png">
 <link rel="stylesheet" href="../css/dark-veil.css">
 <link rel="stylesheet" href="../css/auth-split.css?v=responsive1">
-<link rel="stylesheet" href="../css/dashboard.css?v=5">
+<link rel="stylesheet" href="../css/dashboard.css?v=6">
 </head>
 <body class="admin-body">
   <main class="admin-shell">
@@ -55,6 +55,8 @@
         <nav aria-label="Dashboard sections">
           <button type="button" class="admin-section-tab active" data-panel="inquiries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Enquiries<span id="inquiry-tab-count">0</span></button>
           <button type="button" class="admin-section-tab" data-panel="clients"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>Clients & projects</button>
+          <button type="button" class="admin-section-tab" data-panel="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l3 7 4-14 3 7h2"/></svg>Active projects<span id="active-tab-count">0</span></button>
+          <button type="button" class="admin-section-tab" data-panel="studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 100 8 4 4 0 000-8zM5 20c0-4 3-6 7-6s7 2 7 6"/></svg>Admin studio</button>
           <button type="button" class="admin-section-tab" data-panel="feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Feedback<span id="feedback-tab-count">0</span></button>
           <button type="button" class="admin-section-tab" data-panel="team" id="team-access-tab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-4 3-6 6-6s6 2 6 6M17 8v6M14 11h6"/></svg>Team access</button>
         </nav>
@@ -71,6 +73,24 @@
       <section class="admin-panel" id="clients-panel" hidden>
         <div class="admin-list-head"><div><p class="admin-kicker">CLIENT WORKSPACE</p><h2>Client portal <em>admin.</em></h2><p class="admin-muted">Create client accounts, manage projects and deliver files from the existing portal workspace.</p></div></div>
         <div class="admin-portal-frame"><iframe title="Client Portal Admin Workspace" src="client-portal.html?embedded=admin" loading="lazy"></iframe></div>
+      </section>
+
+      <section class="admin-panel" id="active-panel" hidden>
+        <div class="admin-list-head"><div><p class="admin-kicker">WORK IN PROGRESS</p><h2>Active <em>projects.</em></h2><p class="admin-muted">Pending, in progress, on hold and in review.</p></div></div>
+        <div class="admin-feedback-list" id="active-list"><p class="admin-muted">Loading projects…</p></div>
+      </section>
+
+      <section class="admin-panel" id="studio-panel" hidden>
+        <div class="admin-list-head"><div><p class="admin-kicker">ADMIN STUDIO</p><h2>Create a <em>client login.</em></h2><p class="admin-muted">The client signs in to the client portal with this email and password.</p></div></div>
+        <form id="studio-client-form" class="admin-create-form">
+          <label class="admin-field"><span>CLIENT NAME</span><input id="studio-name" type="text" maxlength="100" placeholder="Client name" required></label>
+          <label class="admin-field"><span>CLIENT EMAIL</span><input id="studio-email" type="email" autocomplete="off" placeholder="client@example.com" required></label>
+          <label class="admin-field"><span>TEMPORARY PASSWORD</span><input id="studio-password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label>
+          <p class="admin-message" id="studio-message" role="status" aria-live="polite"></p>
+          <button class="admin-primary" id="studio-button" type="submit">Create client account</button>
+        </form>
+        <div class="admin-list-head"><div><h2>Client <em>accounts.</em></h2></div></div>
+        <div class="admin-feedback-list" id="studio-clients"><p class="admin-muted">Loading clients…</p></div>
       </section>
 
       <section class="admin-panel" id="team-panel" hidden>
@@ -117,7 +137,7 @@
     </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
-  <script src="../js/admin.js?v=dash1" defer></script>
+  <script src="../js/admin.js?v=studio1" defer></script>
 <script src="../js/dark-veil.js" defer></script>
 <script src="../js/auth-toggle.js" defer></script>
 <script src="../js/dashboard.js?v=1" defer></script>

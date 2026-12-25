@@ -138,3 +138,11 @@ html:has(body.is-embedded),body.is-embedded{background:#0e0b1a!important}
 body.is-embedded .dash-backdrop,body.is-embedded .dash-snow{display:none!important}
 body.is-embedded .dash:not(.hidden){background:none;border:0;backdrop-filter:none}
 @media(max-width:780px){.dash:not([hidden]):not(.hidden){border:0}}
+/* Active projects and Admin studio */
+.dash #studio-client-form{max-width:560px;margin-bottom:32px}
+.dash .admin-progress{height:6px;margin-top:14px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.dash .admin-progress b{display:block;height:100%;background:linear-gradient(90deg,#a99aff,#5b3cf0)}
+/* Client accounts are now created in Admin studio, not inside the project workspace */
+body.is-embedded #client-form{display:none!important}
+body.is-embedded .admin-grid{grid-template-columns:minmax(0,1fr)!important}
+.dash .dash-side nav button{white-space:nowrap;gap:10px!important}
