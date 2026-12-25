@@ -5508,3 +5508,21 @@ main .section-wrap{
     font-size: 16px;
   }
 }
+
+/* Keep the “(FROM)” label beside the amount; USD stays on the next line. */
+@media (max-width: 700px) {
+  .pricing-page .individual-price-row strong {
+    display: block;
+    text-align: right;
+    white-space: nowrap;
+    line-height: 1.35;
+  }
+  .pricing-page .individual-price-row strong .individual-price-currency,
+  .pricing-page .individual-price-row strong small:not(.usd-price) {
+    display: inline;
+  }
+  .pricing-page .individual-price-row strong .usd-price {
+    display: block;
+    text-align: right;
+  }
+}
