@@ -4992,3 +4992,135 @@ body.designer-notice-open{overflow:hidden}
     height: 300px !important;
   }
 }
+
+
+/* ================================================================
+   BLOOM CREATIVES — site-wide layout balance pass
+   Preserve the existing colours, typography, artwork and motion.
+   Normalize content widths, paired columns and section alignment.
+   ================================================================ */
+:root{
+  --bloom-content-max:1480px;
+  --bloom-section-gutter:clamp(22px,4vw,64px);
+  --bloom-section-pad:clamp(26px,4.8vw,72px);
+  --bloom-column-gap:clamp(26px,4vw,64px);
+}
+
+/* Give every main content panel the same centered outer frame. */
+main > .section-wrap,
+main .section-wrap{
+  width:min(var(--bloom-content-max),calc(100% - var(--bloom-section-gutter)))!important;
+  margin-inline:auto!important;
+}
+.section-wrap > *{min-width:0}
+
+/* Shared section headings should sit on one balanced baseline. */
+.section-heading,
+.gallery-collection-head,
+.designer-focus-heading,
+.bloom-impact-heading{
+  width:100%;
+  padding-inline:0!important;
+  column-gap:var(--bloom-column-gap);
+}
+.work-preview .section-heading{padding-right:0!important}
+
+/* Paired content blocks: equal visual weight instead of a narrow/wide split. */
+.bloom-about-intro,
+.designer-story,
+.contact-page-grid,
+.feedback-layout,
+.project-detail-page .project-detail-hero,
+.project-detail-page .project-detail-bottom,
+.project-detail-page .project-software-section{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:var(--bloom-column-gap);
+  align-items:center;
+}
+.bloom-about-mark,
+.designer-photo,
+.contact-info,
+.contact-form,
+.feedback-intro,
+.feedback-form,
+.project-detail-image-wrap,
+.project-detail-copy{
+  min-width:0;
+}
+.contact-info,.contact-form{height:100%}
+.feedback-layout{align-items:stretch}
+
+/* Equal card rhythm across galleries, services and pricing. */
+.work-gallery-grid,
+.pricing-grid,
+.digital-product-grid,
+.process-grid{
+  align-items:stretch;
+  grid-auto-rows:1fr;
+}
+.work-card,.pricing-card,.digital-product-card,.process-card{
+  min-width:0;
+  height:100%;
+}
+.work-image-button,.digital-product-art{width:100%}
+.pricing-card{align-self:stretch}
+.bloom-impact-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bloom-impact-stats article{min-width:0}
+
+/* Keep horizontal portfolio rails visually centered within their section. */
+.work-preview .wp-marquee,
+.work-preview .wp-track{max-width:100%}
+.work-preview .wp-track{padding-left:0;padding-right:0}
+
+/* Laptop/tablet: use two columns only where each card still has room. */
+@media (min-width:761px) and (max-width:1100px){
+  .section-wrap{padding-inline:clamp(24px,4vw,48px)}
+  .work-gallery-grid,.pricing-grid,.digital-product-grid,.process-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .bloom-about-intro,.designer-story,.contact-page-grid,.feedback-layout,
+  .project-detail-page .project-detail-hero,
+  .project-detail-page .project-detail-bottom,
+  .project-detail-page .project-software-section{
+    column-gap:clamp(22px,3vw,36px);
+  }
+}
+
+/* Mobile: one clear reading column, even gutters and no side-heavy layouts. */
+@media (max-width:760px){
+  main > .section-wrap,
+  main .section-wrap{
+    width:calc(100% - 24px)!important;
+    padding-inline:clamp(16px,4.5vw,24px)!important;
+  }
+  .section-heading,.gallery-collection-head,.designer-focus-heading,.bloom-impact-heading{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:16px;
+    margin-bottom:clamp(26px,6vw,42px);
+  }
+  .bloom-about-intro,.designer-story,.contact-page-grid,.feedback-layout,
+  .project-detail-page .project-detail-hero,
+  .project-detail-page .project-detail-bottom,
+  .project-detail-page .project-software-section{
+    grid-template-columns:minmax(0,1fr)!important;
+    row-gap:24px;
+  }
+  .bloom-about-mark{width:min(72%,340px);margin-inline:auto}
+  .designer-photo{min-height:clamp(320px,92vw,480px)}
+  .contact-info,.contact-form,.feedback-form{height:auto;padding:clamp(20px,5vw,28px)}
+  .work-gallery-grid,.pricing-grid,.digital-product-grid,.process-grid,
+  .bloom-impact-stats{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-auto-rows:auto;
+  }
+  .work-card,.pricing-card,.digital-product-card,.process-card,
+  .bloom-impact-stats article{height:auto}
+  .work-preview .wp-track{padding-inline:0}
+}
+
+/* Reduced motion users retain the same balanced static layout. */
+@media(prefers-reduced-motion:reduce){
+  .work-card,.pricing-card,.digital-product-card,.process-card{transition:none}
+}
