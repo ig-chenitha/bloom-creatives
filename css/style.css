@@ -5559,6 +5559,24 @@ main .section-wrap{
   }
 }
 
+/* Desktop and tablet pricing: keep the same established visual design.
+   Mobile rules below remain untouched. */
+@media (min-width: 701px) {
+  .pricing-page .individual-price-row strong {
+    display: block;
+    text-align: right;
+    white-space: nowrap;
+    line-height: 1.25;
+  }
+  .pricing-page .individual-price-row strong .individual-price-currency {
+    display: inline;
+  }
+  .pricing-page .individual-price-row strong .usd-price {
+    display: block;
+    margin-top: 3px;
+    text-align: right;
+  }
+}
 /* Keep currency + amount together, with the USD equivalent directly underneath. */
 @media (max-width: 700px) {
   .pricing-page .individual-price-row strong {
