@@ -1,13 +1,17 @@
-/* Dithered artwork in the home hero. */
-.hero-stage > .dither-veil{position:absolute;z-index:2;right:clamp(84px,9vw,150px);top:54%;transform:translateY(-50%);
-  height:min(68%,600px);aspect-ratio:1080/1350;overflow:hidden;border-radius:22px;background:#120f17;touch-action:pan-y;
-  box-shadow:0 30px 80px rgba(0,0,0,.45)}
+/* Three dithered posters, fanned out in the home hero. */
+.hero-stage > .hero-fan{position:absolute;z-index:2;right:clamp(76px,7vw,130px);top:52%;transform:translateY(-50%);
+  width:38%;max-width:680px;aspect-ratio:1.45/1}
+.hero-fan .dither-veil{position:absolute;width:48%;aspect-ratio:4/5;overflow:hidden;border-radius:18px;background:#120f17;
+  touch-action:pan-y;box-shadow:0 24px 60px rgba(0,0,0,.5);transition:translate .35s ease}
+.hero-fan .fan-left{left:0;top:9%;rotate:-7deg}
+.hero-fan .fan-middle{left:26%;top:3%;z-index:2}
+.hero-fan .fan-right{right:0;top:9%;rotate:7deg}
+/* The poster being explored lifts above the others. */
+.hero-fan .dither-veil:hover,.hero-fan .dither-veil:active{z-index:3;translate:0 -8px}
 .dither-veil img{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:900px){
-  body:not(.private-page) main > .hero .hero-stage > .dither-veil{position:relative;right:auto;top:auto;transform:none;
-    order:2;flex:0 0 auto;width:min(78%,340px);height:auto;margin:26px auto 0}
+  body:not(.private-page) main > .hero .hero-stage > .hero-fan{position:relative;right:auto;top:auto;transform:none;
+    order:2;flex:0 0 auto;width:min(96%,460px);margin:28px auto 0}
+  .hero-fan .dither-veil{border-radius:12px}
 }
-/* Narrower screens: size by width so the picture stays clear of the text. */
-@media (min-width:901px) and (max-width:1180px){
-  .hero-stage > .dither-veil{height:auto;width:33%;right:76px}
-}
+@media (prefers-reduced-motion:reduce){.hero-fan .dither-veil{transition:none}}
