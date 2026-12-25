@@ -206,3 +206,72 @@
  .admin-login{margin:18px auto!important}
  .admin-shell:has(#admin-login:not([hidden])){align-items:flex-start!important}
 }
+
+
+/* BLOOM ADMIN — premium studio control centre refresh */
+.admin-body{background:#050505!important;color:#f7f7f7}
+.admin-shell{max-width:none!important;padding:clamp(18px,3.2vw,54px)!important;background:#050505!important}
+.admin-shell:before{background:radial-gradient(ellipse 55% 32% at 88% 0%,rgba(128,83,255,.13),transparent 72%),radial-gradient(ellipse 38% 30% at 0% 48%,rgba(255,255,255,.035),transparent 75%)!important}
+.admin-dashboard{width:min(100%,1500px)!important;padding-top:clamp(34px,5vw,72px)!important}
+.admin-topbar{align-items:center!important;padding:clamp(22px,3vw,38px)!important;border:1px solid rgba(255,255,255,.11);border-radius:26px;background:linear-gradient(125deg,rgba(255,255,255,.065),rgba(255,255,255,.018));box-shadow:0 22px 70px rgba(0,0,0,.22)}
+.admin-kicker{display:flex;align-items:center;gap:10px;color:#b8a7ff!important;letter-spacing:.2em!important}
+.admin-topbar h1{margin:15px 0 12px!important;font-weight:500;letter-spacing:-.055em}
+.admin-topbar h1 em,.admin-list-head h2 em{color:#b8a7ff!important}
+.admin-muted{color:rgba(255,255,255,.58)!important}
+.admin-logout{border-color:rgba(255,255,255,.22)!important;background:rgba(255,255,255,.035)!important;backdrop-filter:blur(12px);white-space:nowrap}
+.admin-logout:hover{background:#fff!important;color:#080808!important}
+.admin-stats{gap:12px!important;margin:18px 0 34px!important}
+.admin-stat{position:relative;overflow:hidden;min-height:132px;padding:clamp(18px,2vw,26px)!important;border:1px solid rgba(255,255,255,.105)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018))!important;box-shadow:0 12px 34px rgba(0,0,0,.16);transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.admin-stat:after{content:"";position:absolute;right:-38px;top:-48px;width:120px;height:120px;border-radius:50%;background:rgba(161,132,255,.08);filter:blur(2px);pointer-events:none}
+.admin-stat:hover{transform:translateY(-3px);border-color:rgba(184,167,255,.38)!important;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025))!important}
+.admin-stat span{color:rgba(255,255,255,.58)!important;letter-spacing:.16em!important}
+.admin-stat strong{position:relative;z-index:1;margin-top:18px!important;font-weight:500!important;letter-spacing:-.06em!important}
+.admin-section-tabs{gap:8px!important;margin:0 0 30px!important;padding:9px!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:18px!important;background:rgba(255,255,255,.025)!important}
+.admin-section-tab{flex:0 1 auto;min-height:46px;padding:12px 18px!important;border-color:transparent!important;border-radius:12px!important;color:rgba(255,255,255,.62)!important;letter-spacing:.09em!important}
+.admin-section-tab.active{background:#f4f2fa!important;color:#090909!important;border-color:#f4f2fa!important;box-shadow:0 5px 18px rgba(255,255,255,.08)}
+.admin-section-tab:hover:not(.active){background:rgba(255,255,255,.07)!important;color:#fff!important}
+.admin-section-tab span{background:rgba(255,255,255,.09)!important}
+.admin-section-tab.active span{background:rgba(0,0,0,.08)!important}
+.admin-panel{padding:clamp(20px,3vw,34px)!important;border:1px solid rgba(255,255,255,.1);border-radius:24px;background:rgba(255,255,255,.018);box-shadow:0 18px 55px rgba(0,0,0,.16)}
+.admin-panel .admin-list-head{margin-bottom:28px!important}
+.admin-list-head h2{font-weight:500;letter-spacing:-.045em}
+.admin-tabs{padding:5px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.025)}
+.admin-tab{border-color:transparent!important}
+.admin-tab.active{background:#f4f2fa!important;color:#090909!important}
+.admin-feedback-list{gap:14px!important}
+.admin-feedback-card{border-color:rgba(255,255,255,.1)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018))!important;transition:border-color .2s ease,transform .2s ease}
+.admin-feedback-card:hover{border-color:rgba(184,167,255,.3)!important;transform:translateY(-2px)}
+.admin-status{background:rgba(255,255,255,.035);font-size:9px!important}
+.admin-inquiry-card.is-unread{border-color:rgba(184,167,255,.35)!important;background:linear-gradient(145deg,rgba(139,108,255,.09),rgba(255,255,255,.018))!important}
+.admin-action{border-radius:10px!important}
+.admin-action.approve{background:#8063ef!important;border-color:#8063ef!important}
+.admin-action.reject{border-color:rgba(255,130,153,.35)!important}
+.admin-empty{border-color:rgba(255,255,255,.16)!important;border-radius:16px!important;background:rgba(255,255,255,.018)}
+.admin-portal-frame{border-color:rgba(255,255,255,.12)!important;border-radius:20px!important}
+.admin-footer{margin-top:34px!important;padding:22px 4px 8px!important;border-color:rgba(255,255,255,.1)!important}
+@media(min-width:1100px){.admin-topbar{padding:38px 42px!important}.admin-panel{padding:36px!important}.admin-stat{min-height:146px}}
+@media(max-width:760px){
+ .admin-dashboard{padding-top:24px!important}
+ .admin-topbar{padding:22px 18px!important;border-radius:20px}
+ .admin-topbar h1{font-size:clamp(2.15rem,9vw,3.3rem)!important}
+ .admin-logout{margin-top:18px}
+ .admin-stats{margin:14px 0 24px!important}
+ .admin-stat{min-height:112px;border-radius:16px!important}
+ .admin-section-tabs{padding:7px!important;border-radius:16px!important}
+ .admin-section-tab{min-height:48px;padding:10px 7px!important;border-radius:10px!important;font-size:clamp(9px,2.3vw,10px)!important}
+ .admin-panel{padding:20px 14px!important;border-radius:19px}
+ .admin-panel .admin-list-head{gap:14px}
+ .admin-tabs{display:flex;max-width:100%}
+ .admin-tab{font-size:9px!important}
+}
+@media(max-width:390px){
+ .admin-shell{padding:8px!important}
+ .admin-topbar{padding:19px 15px!important}
+ .admin-stat{padding:12px 10px!important;min-height:100px}
+ .admin-stat span{font-size:8px!important;letter-spacing:.1em!important}
+ .admin-stat strong{font-size:1.8rem!important}
+ .admin-panel{padding:17px 11px!important}
+ .admin-section-tab{font-size:8px!important;letter-spacing:.035em!important}
+}
+@media(hover:none){.admin-stat:hover,.admin-feedback-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.admin-stat,.admin-feedback-card{transition:none!important}}
