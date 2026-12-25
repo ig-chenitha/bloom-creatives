@@ -8,7 +8,7 @@ if (contactForm) {
   const messageField = contactForm.querySelector('[name="message"]');
 
   if (selectedPackage) {
-    if (serviceSelect) serviceSelect.value = selectedPackage === "Custom" ? "Other / Collaboration" : "Design Package";
+    if (serviceSelect) serviceSelect.value = selectedPackage === "Custom" ? "Other / Collaboration" : selectedPackage.toLowerCase().includes("template") ? "Digital Template Purchase" : "Design Package";
     if (messageField) {
       const priceText = packagePrice ? ` (starting at LKR ${Number(packagePrice).toLocaleString("en-LK")})` : "";
       messageField.value = `I'm interested in the ${selectedPackage} package${priceText}. Please share the next steps.`;
