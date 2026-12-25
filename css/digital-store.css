@@ -31,3 +31,12 @@
 .digital-product-art{background:radial-gradient(circle at 90% 8%,rgba(169,156,255,.48),transparent 38%),linear-gradient(135deg,#292344,#090811 72%)}
 .digital-product-buy a{background:#8068ff}
 .digital-product-buy a:hover{background:#a18cff}
+
+
+/* Neutral Digital Store accents for consistency with the BLOOM CREATIVES identity. */
+.digital-store-entry{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.06);color:#fff}
+.digital-store-entry:hover{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.12);box-shadow:0 10px 32px rgba(255,255,255,.06)}
+.digital-store-mini-grid a{border-color:rgba(255,255,255,.16);background:linear-gradient(145deg,#171717,#080808)}
+.digital-store-mini-grid a:hover{border-color:rgba(255,255,255,.55)}
+.digital-store-mini-grid span,.digital-store-mini-grid i{color:rgba(255,255,255,.72)}
+.digital-store-mini-grid a strong{color:#fff}
