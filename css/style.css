@@ -5526,3 +5526,35 @@ main .section-wrap{
     text-align: right;
   }
 }
+
+/* Restore the previous stacked mobile price layout: amount, FROM, then USD. */
+@media (max-width: 700px) {
+  .pricing-page .individual-price-row strong {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    text-align: right;
+    white-space: nowrap;
+    line-height: 1.2;
+    font-size: 18px;
+  }
+  .pricing-page .individual-price-row strong .individual-price-currency {
+    display: inline;
+  }
+  .pricing-page .individual-price-row strong small:not(.usd-price) {
+    display: inline;
+    font-size: 10px;
+  }
+  .pricing-page .individual-price-row strong .usd-price {
+    display: block;
+    text-align: right;
+    font-size: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .pricing-page .individual-price-row strong {
+    font-size: 16px;
+  }
+}
