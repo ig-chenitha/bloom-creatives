@@ -1,0 +1,95 @@
+/* Premium light dashboard shared by the admin and client panels */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+body:has(.dash:not([hidden]):not(.hidden)){margin:0;padding:0!important;background:linear-gradient(180deg,#f5f3ff,#ddd6fe 60%,#f8f7ff) fixed!important;color:#17131f;font-family:"Outfit",system-ui,sans-serif}
+body:has(.dash:not([hidden]):not(.hidden))::after,body:has(.dash:not([hidden]):not(.hidden)) .ambient,body:has(.dash:not([hidden]):not(.hidden)) .admin-shell::before{display:none!important}
+.admin-shell:has(#admin-dashboard:not([hidden])),main:has(>#dashboard:not(.hidden)){display:block!important;width:100%!important;max-width:none!important;min-height:100vh!important;margin:0!important;padding:clamp(0px,2vw,28px)!important;background:none!important;overflow:visible!important;border-radius:0!important}
+.dash:not([hidden]):not(.hidden){display:grid!important;grid-template-columns:230px minmax(0,1fr) 270px;width:100%;max-width:1480px;min-height:calc(100vh - 56px);margin:0 auto;padding:0!important;background:#fbfbfd;border-radius:22px;box-shadow:0 30px 80px rgba(56,34,140,.16);color:#17131f;text-align:left}
+.dash *{box-sizing:border-box}
+.dash .hidden,.dash [hidden],.dash .dash-off{display:none!important}
+.dash-side,.dash-info{display:flex;flex-direction:column;gap:18px;padding:24px 18px;background:#fff}
+.dash-side{border-right:1px solid #ecebf2;border-radius:22px 0 0 22px}
+.dash-info{border-left:1px solid #ecebf2;border-radius:0 22px 22px 0}
+.dash-brand{display:grid;gap:4px;padding:0 8px 10px}.dash-brand img{width:128px;max-height:32px;object-fit:contain;object-position:left;filter:brightness(0)}.dash-brand small{color:#777184;font-size:12px}
+.dash-side nav,.dash-side-end{display:flex;flex-direction:column;gap:4px}.dash-side-end{margin-top:auto;border-top:1px solid #ecebf2;padding-top:14px}
+.dash .dash-side nav>*,.dash .dash-side-end>*{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;margin:0;padding:11px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#4d4759;font:500 14px "Outfit",sans-serif;letter-spacing:0;text-decoration:none;text-transform:none;cursor:pointer;box-shadow:none}
+.dash .dash-side nav>:hover,.dash .dash-side-end>:hover{background:#f6f5fa;color:#17131f}
+.dash .dash-side nav>.active,.dash .dash-side nav>.on{background:#f4f3f8;border-color:#e8e6ef;color:#17131f;font-weight:600}
+.dash .dash-side nav span{margin-left:auto;min-width:22px;height:22px;display:grid;place-items:center;border-radius:99px;background:#ede9fe;color:#4326c9;font-size:11px}
+.dash-side svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;flex:none}
+.dash-main{min-width:0;padding:26px clamp(16px,2.6vw,34px)}
+.dash-head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.dash .dash-crumb{margin:0 0 8px;color:#777184;font-size:13px}
+.dash .dash-head h1{margin:0;font:600 26px/1.15 "Outfit",sans-serif;color:#17131f;letter-spacing:-.02em}
+.dash .dash-head em{font-style:normal;background:none;-webkit-text-fill-color:#5b3cf0;color:#5b3cf0;animation:none}
+.dash input.dash-search{width:min(240px,100%);height:40px;margin:0;padding:0 14px;border:1px solid #e6e4ee;border-radius:11px;background:#fff;color:#17131f;font:400 14px "Outfit",sans-serif}
+.dash-folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:32px}
+.dash .dash-folder{--a:#fff;--b:#f0eff4;position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:178px;margin:0;padding:0 18px 16px;border:0;border-radius:24px;background:#e9e8ef;color:#17131f;font-family:"Outfit",sans-serif;text-align:left;cursor:pointer;overflow:hidden;isolation:isolate;box-shadow:none;transition:transform .2s,box-shadow .2s}
+.dash .dash-folder::before{content:"";position:absolute;z-index:-1;left:10px;right:16px;top:14px;height:52px;border-radius:12px;background:#fff;transform:rotate(-1deg)}
+.dash .dash-folder::after{content:"";position:absolute;z-index:-1;inset:40px 0 0;background:linear-gradient(var(--a),var(--b));clip-path:polygon(0 0,52% 0,64% 22px,100% 22px,100% 100%,0 100%)}
+.dash .dash-folder:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(56,34,140,.14)}
+.dash .dash-folder.active{--a:rgba(150,128,255,.95);--b:#6a4cf3;background:#7457ff;color:#fff}
+.dash .dash-folder h3{margin:76px 0 6px;font:600 17px "Outfit",sans-serif;color:inherit;letter-spacing:0}
+.dash .dash-folder p{margin:0 0 14px;font-size:14px}.dash .dash-folder strong{font-weight:600}.dash .dash-folder small{font-size:12px;opacity:.7}
+.dash .admin-panel,.dash #projects-list{color:#17131f}
+.dash h2,.dash h3{color:#17131f;font-family:"Outfit",sans-serif}
+.dash h2 em,.dash h3 em{background:none;-webkit-text-fill-color:currentColor;color:inherit;animation:none;font-style:normal}
+.dash .admin-list-head h2,.dash .section-head h2{margin:4px 0;font-size:20px;font-weight:600}
+.dash .admin-kicker,.dash .eyebrow{color:#6a4cf3}
+.dash .admin-muted,.dash .muted,.dash .admin-date,.dash .admin-client small{color:#777184}
+.dash .admin-feedback-list,.dash #projects-list{display:grid;gap:12px}
+.dash .admin-feedback-card,.dash .project-card,.dash .glass,.dash .admin-create-form,.dash .admin-empty{border:1px solid #e9e7f0;border-radius:18px;background:#fff;color:#17131f;box-shadow:0 4px 18px rgba(30,20,70,.04);backdrop-filter:none}
+.dash .admin-create-form{padding:20px}
+.dash .admin-inquiry-card.is-unread{border-color:#b9aaff;background:#f8f6ff}
+.dash .admin-feedback-card>p,.dash .project-card p{color:#4d4759}
+.dash .admin-status,.dash .status,.dash .admin-tag{border:1px solid #ddd6fe;background:#f3f0ff;color:#4326c9}
+.dash .admin-inquiry-service,.dash .admin-client-email{color:#5b3cf0}.dash .admin-stars{color:#d99a00}
+.dash .admin-card-bottom,.dash .project-admin-actions{border-color:#eeecf4}
+.dash .admin-tab,.dash .admin-action{border:1px solid #e4e2ec;border-radius:10px;background:#fff;color:#4d4759;box-shadow:none}
+.dash .admin-tab.active,.dash .admin-action.approve,.dash .primary,.dash .admin-primary,.dash .project-save,.dash .project-send,.dash .project-upload-button{border:0;border-radius:11px;background:#17131f;color:#fff;box-shadow:none}
+.dash .admin-action.reject,.dash .danger{border:1px solid #f3c4cc;border-radius:10px;background:#fff5f6;color:#b3263e}
+.dash label,.dash .admin-field>span,.dash .project-admin-actions label{color:#4d4759}
+.dash input:not([type=range]):not([type=file]),.dash select{background:#f7f6fa;border:1px solid #e6e4ee;color:#17131f}
+.dash .project-files{border-color:#eeecf4;background:#faf9fd}.dash .project-file{border-color:#e9e7f0;background:#fff;color:#17131f}.dash .project-file b{color:#5b3cf0}
+.dash .progress{background:#eeecf4}.dash .progress-label,.dash .project-action-message,.dash .admin-message,.dash .form-result{color:#5d5769}
+.dash .admin-portal-frame{border-color:#e9e7f0;background:#fbfbfd}.dash .admin-portal-frame iframe{background:#fbfbfd}
+.dash .admin-footer,.dash .portal-footer{position:relative;flex-wrap:wrap;margin-top:32px;padding:22px;border:0;border-radius:18px;background:#000;color:#fff;overflow:hidden}
+.dash .admin-footer a,.dash .portal-footer a{color:#d8d0ff}
+.dash .dash-info h2{margin:0 0 4px;font-size:17px;font-weight:600}
+.dash-meter{display:grid;gap:8px;padding:16px;border:1px solid #ecebf2;border-radius:14px}.dash-meter span{font-size:12px;color:#777184}.dash-meter strong{font-size:24px;font-weight:600}
+.dash-meter i{height:6px;border-radius:9px;background:#eeecf4;overflow:hidden}.dash-meter b{display:block;width:0;height:100%;background:linear-gradient(90deg,#a99aff,#5b3cf0);transition:width .4s}
+.dash-info dl{display:grid;grid-template-columns:1fr auto;gap:12px;margin:6px 0;font-size:13px}.dash-info dt{color:#777184}.dash-info dd{margin:0;font-weight:600}
+/* Project workspace shown inside the admin dashboard: no second sidebar */
+body.is-embedded .dash .dash-side,body.is-embedded .dash .dash-info,body.is-embedded .dash .portal-footer,body.is-embedded .dash .dash-head{display:none!important}
+body.is-embedded main{padding:0!important}body.is-embedded .dash:not(.hidden){display:block!important;min-height:0;box-shadow:none;border-radius:0}
+@media(max-width:1180px){.dash:not([hidden]):not(.hidden){grid-template-columns:200px minmax(0,1fr)}.dash-info{grid-column:2;border:0;border-top:1px solid #ecebf2;border-radius:0 0 22px 0}.dash-side{grid-row:span 2;border-radius:22px 0 0 22px}}
+@media(max-width:780px){
+ .dash:not([hidden]):not(.hidden){grid-template-columns:minmax(0,1fr);border-radius:0;min-height:100vh}
+ .dash-side{grid-row:auto;padding:14px;border:0;border-bottom:1px solid #ecebf2;border-radius:0;gap:10px}
+ .dash-side nav{flex-direction:row;overflow-x:auto}.dash .dash-side nav>*{width:auto;white-space:nowrap}
+ .dash-side-end{flex-direction:row;margin:0;padding:8px 0 0}.dash .dash-side-end>*{width:auto}
+ .dash-info{grid-column:1;border-radius:0}
+ .dash-folders{grid-template-columns:minmax(0,1fr);gap:12px}.dash .dash-folder{min-height:150px}.dash .dash-folder h3{margin-top:60px}
+ .dash input.dash-search{width:100%}
+}
+/* Override the older dark-theme button, panel and text styles */
+.dash button{text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-transform:none}
+.dash button:not(.dash-folder)::before,.dash button:not(.dash-folder)::after{content:none!important}
+.dash .dash-side button{background:transparent!important;border-color:transparent!important;color:#4d4759!important}
+.dash .dash-side button.active{background:#f4f3f8!important;border-color:#e8e6ef!important;color:#17131f!important}
+.dash .dash-folder{background:#e9e8ef!important;border:0!important;color:#17131f!important;padding:0 18px 16px!important}
+.dash .dash-folder.active{background:#7457ff!important;color:#fff!important}
+.dash .admin-tab,.dash .admin-action{background:#fff!important;border:1px solid #e4e2ec!important;color:#4d4759!important}
+.dash .admin-tab.active,.dash .admin-action.approve,.dash .primary,.dash .admin-primary,.dash .project-save,.dash .project-send,.dash .project-upload-button{background:#17131f!important;border-color:#17131f!important;color:#fff!important}
+.dash .admin-action.reject,.dash .danger{background:#fff5f6!important;border-color:#f3c4cc!important;color:#b3263e!important}
+.dash .admin-panel{padding:0!important;border:0;background:none;box-shadow:none}
+.dash .admin-muted{color:#777184!important}
+.dash .admin-kicker,.dash .admin-list-head h2 em{color:#6a4cf3!important;-webkit-text-fill-color:currentColor}
+body:has(.dash:not([hidden]):not(.hidden)),html:has(.dash:not([hidden]):not(.hidden)){background-color:#f5f3ff!important;min-height:100%}
+.dash .dash-folder small span,.dash .dash-folder p strong{display:inline;margin:0;padding:0;background:none;color:inherit!important;-webkit-text-fill-color:currentColor;text-shadow:none;font-size:inherit;opacity:1;width:auto;height:auto;min-width:0}
+.dash .dash-side nav button{letter-spacing:0!important;text-align:left;justify-content:flex-start!important;font-size:14px!important}
+.dash .dash-side nav button span{color:#4326c9!important;text-shadow:none}
+.dash .admin-footer{padding:22px!important}
+.dash input::placeholder{color:#8b8598!important;-webkit-text-fill-color:#8b8598}
+body.is-embedded .dash .dash-folders{display:none!important}
+body.is-embedded .dash .dash-main{padding:16px}
+@media(max-width:780px){.dash .dash-side nav>*{flex:none!important;width:auto!important}.dash .dash-folder h3{margin-top:76px}.dash .dash-folder{min-height:166px}}

@@ -224,7 +224,7 @@
 
   document.querySelectorAll("[data-panel]").forEach(button => button.addEventListener("click", () => {
     const panel = button.dataset.panel;
-    document.querySelectorAll("[data-panel]").forEach(tab => tab.classList.toggle("active", tab === button));
+    document.querySelectorAll("[data-panel]").forEach(tab => tab.classList.toggle("active", tab.dataset.panel === panel));
     $("clients-panel").hidden = panel !== "clients";
     $("inquiries-panel").hidden = panel !== "inquiries";
     $("feedback-panel").hidden = panel !== "feedback";

@@ -21,10 +21,10 @@
   <meta name="twitter:image" content="https://bloom-creatives.pages.dev/assets/Orginal%20Logo%20Symbol%2004.png">
 <link rel="stylesheet" href="../css/dark-veil.css">
 <link rel="stylesheet" href="../css/auth-split.css?v=responsive1">
+<link rel="stylesheet" href="../css/dashboard.css?v=4">
 </head>
 <body>
 <div class="ambient"></div>
-<header class="portal-nav"><a class="wordmark" href="../index.html"><span class="mark">B.</span><span>BLOOM <i>CREATIVES</i></span></a><div class="nav-right"><span class="secure"><b></b> SECURE CLIENT SPACE</span><button id="logout" class="ghost hidden">Sign out ↗</button></div></header>
 <main>
 <div class="auth-backdrop" data-dark-veil aria-hidden="true"></div>
 <section id="login-view" class="auth-split">
@@ -43,18 +43,33 @@
   <p class="auth-note">Client accounts are created privately by BLOOM CREATIVES.</p>
  </div>
 </section>
-<section id="dashboard" class="hidden">
- <div class="welcome-row"><div><p class="eyebrow">YOUR CREATIVE SPACE</p><h1>Good to see you, <em id="client-name">there.</em></h1><p class="muted">Here’s what’s happening with your projects.</p></div><div class="welcome-mark">B.</div></div>
- <div class="stats"><article class="glass stat"><span>ACTIVE PROJECTS</span><strong id="active-count">0</strong></article><article class="glass stat"><span>IN REVIEW</span><strong id="review-count">0</strong></article><article class="glass stat"><span>COMPLETED</span><strong id="complete-count">0</strong></article></div>
+<section id="dashboard" class="hidden dash">
+ <aside class="dash-side"><a class="dash-brand" href="../index.html" target="_top"><img src="../assets/bloom-logo.svg" alt="BLOOM CREATIVES"><small>Client space</small></a>
+  <nav aria-label="Sections"><a class="on" href="#projects-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>My projects</a><a href="contact.html" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Contact studio</a><a href="../index.html" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>View website</a></nav>
+  <div class="dash-side-end"><button id="logout" class="hidden" type="button">Sign out</button></div>
+ </aside>
+ <div class="dash-main">
+ <header class="dash-head"><div><p class="dash-crumb">Your creative space</p><h1>Good to see you, <em id="client-name">there.</em></h1></div><input type="search" class="dash-search" placeholder="Search projects" aria-label="Search projects"></header>
+ <div class="dash-folders">
+  <button type="button" class="dash-folder" data-status="active"><h3>Active</h3><p><strong id="active-count">0</strong> projects</p><small>Pending, in progress, on hold</small></button>
+  <button type="button" class="dash-folder" data-status="review"><h3>In review</h3><p><strong id="review-count">0</strong> projects</p><small>Waiting for feedback</small></button>
+  <button type="button" class="dash-folder" data-status="completed"><h3>Completed</h3><p><strong id="complete-count">0</strong> projects</p><small>Finished work</small></button>
+ </div>
  <div id="admin-panel" class="glass admin-panel hidden"><div class="section-head"><div><p class="eyebrow">WORKSPACE MANAGEMENT</p><h2>Admin studio</h2></div><span class="admin-tag">ADMIN</span></div>
  <div class="admin-grid"><form id="client-form"><h3>Create client account</h3><label>Client name<input id="new-client-name" required></label><label>Client email<input id="new-client-email" type="email" required></label><label>Temporary password<input id="new-client-password" type="password" minlength="8" required></label><button class="primary" type="submit">Create account ↗</button><p id="client-result" class="form-result"></p></form>
  <form id="project-form"><h3>Start a project</h3><label>Client<select id="project-client" required><option value="">Select a client</option></select></label><label>Project title<input id="project-title" required></label><label>Service<input id="project-service" placeholder="e.g. Brand identity"></label><label>Start date<input id="project-start" type="date"></label><label>Due date<input id="project-due" type="date"></label><button class="primary" type="submit">Create project ↗</button><p id="project-result" class="form-result"></p></form></div></div>
  <div class="section-head projects-heading"><div><p class="eyebrow">YOUR WORK, IN ONE PLACE</p><h2>My projects<span>.</span></h2></div><span id="project-total" class="muted small"></span></div>
  <div id="projects-list" class="projects-list"><div class="empty glass">Your projects will appear here.</div></div>
  <footer class="portal-footer" data-dark-veil="fade"><span>© BLOOM CREATIVES</span><span>THOUGHTFUL DESIGN. CLEAR PROGRESS.</span><a href="mailto:bloom.creativesss@gmail.com">NEED HELP? CONTACT US ↗</a></footer>
+ </div>
+ <aside class="dash-info"><h2>At a glance</h2>
+  <div class="dash-meter" id="m-progress"><span>Average progress</span><strong>—</strong><i><b></b></i></div><div class="dash-meter" id="m-done"><span>Projects completed</span><strong>—</strong><i><b></b></i></div>
+  <dl><dt>Next due date</dt><dd id="i-due">—</dd><dt>Files ready</dt><dd id="i-files">0</dd></dl>
+ </aside>
 </section>
 </main>
 <script type="module" src="../js/client-portal.js?v=20261224-admin-roles-v2"></script>
 <script src="../js/dark-veil.js" defer></script>
 <script src="../js/auth-toggle.js" defer></script>
+<script src="../js/dashboard.js?v=1" defer></script>
 </body></html>
