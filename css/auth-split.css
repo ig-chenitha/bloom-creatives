@@ -59,3 +59,50 @@
 .auth-split .auth-note{color:rgba(255,255,255,.65)}
 .auth-split :focus-visible{outline-color:#b9aaff}
 .auth-split .auth-steps .is-on{background:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,.12));color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.55)}
+
+/* ---------- Responsive sizing: phones to large monitors ---------- */
+/* While logged out, the page wrappers give the login the whole screen */
+.admin-shell:has(#admin-login:not([hidden])),main:has(>#login-view:not(.hidden)){display:flex!important;flex-direction:column;justify-content:center;width:100%!important;max-width:none!important;min-height:100vh;min-height:100dvh;margin:0!important;padding:clamp(10px,2.5vmin,32px)!important}
+.auth-split{width:100%;max-width:1120px;min-height:min(700px,calc(100dvh - 2 * clamp(10px,2.5vmin,32px)));margin:auto;flex:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.auth-art,.auth-side{min-width:0}
+.auth-art{padding:clamp(22px,3.5vw,44px);gap:clamp(18px,3vh,32px)}
+.auth-split .auth-copy h2{font-size:clamp(28px,3.6vw,48px)}
+
+/* Tablets and phones held upright: one column */
+@media(max-width:860px){.auth-split{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;max-width:540px}.auth-steps{display:none}}
+@media(min-width:600px) and (max-width:860px) and (min-height:900px){.auth-steps{display:grid}}
+@media(max-width:400px){.auth-split{border-radius:24px;padding:6px}.auth-art{border-radius:20px;padding:20px}.auth-side{padding:24px 12px}.auth-split .auth-side h1{margin-bottom:22px;font-size:30px}}
+
+/* Short laptop screens */
+@media(min-width:861px) and (max-height:820px){
+  .auth-art{padding:28px;gap:18px}.auth-steps li{min-height:96px;gap:14px}
+  .auth-side{padding:16px 24px}.auth-split .auth-side h1{margin-bottom:18px;font-size:30px}
+  .auth-side form{gap:12px}.auth-split .auth-field input{height:46px}.auth-eye{top:5px}.auth-submit{height:48px}
+  .auth-split .auth-help{margin:10px 0 12px}.auth-back{padding:11px}.auth-split .auth-note{margin-top:12px}
+}
+/* Phones held sideways: two compact columns */
+@media(orientation:landscape) and (max-height:540px) and (min-width:560px){
+  .auth-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;max-width:900px}
+  .auth-steps,.auth-split .auth-copy p:last-child,.auth-split .auth-note{display:none}
+  .auth-art{padding:20px}.auth-split .auth-copy h2{font-size:26px}
+  .auth-side{padding:12px 16px}.auth-split .auth-side h1{margin-bottom:10px;font-size:24px}
+  .auth-side form{gap:8px}.auth-field{gap:4px}.auth-split .auth-field input{height:40px}.auth-eye{top:2px}.auth-submit{height:42px}
+  .auth-split .auth-help{margin:8px 0}.auth-back{padding:8px}
+}
+/* Large and high-resolution monitors: scale the whole card up */
+@media(min-width:1800px) and (min-height:1000px){.auth-split{zoom:1.25;min-height:700px}}
+@media(min-width:2400px) and (min-height:1300px){.auth-split{zoom:1.6}}
+@media(min-width:3400px) and (min-height:1800px){.auth-split{zoom:2.3}}
+/* Upright phones: slimmer top panel so the form fits with less scrolling */
+@media(max-width:599px){
+  .auth-art{padding:18px;gap:10px}.auth-copy{margin-top:4px}
+  .auth-split .auth-badge,.auth-split .auth-copy p:last-child{display:none}
+  .auth-split .auth-copy h2{margin:0;font-size:24px}
+  .auth-side{padding:20px 14px 14px}.auth-split .auth-side h1{margin-bottom:18px;font-size:28px}
+  .auth-side form{gap:12px}.auth-split .auth-field input{height:48px}.auth-eye{top:6px}.auth-submit{height:50px}
+  .auth-split .auth-help{margin:12px 0}.auth-back{padding:12px}.auth-split .auth-note{margin-top:12px}
+}
+@media(min-width:600px) and (max-width:860px) and (max-height:1099px){.auth-steps{display:none}}
+/* No leftover page spacing under the login screen */
+body:has(#admin-login:not([hidden])){padding-bottom:0!important}
+body:has(#admin-login:not([hidden]))::after{display:none!important}
