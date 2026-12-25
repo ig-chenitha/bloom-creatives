@@ -49,7 +49,7 @@ if (host && canvas) {
 
     // Desktop hero: replace the abstract ribbon sculpture with an organic,
     // physically shaded glass-and-porcelain bloom. Mobile keeps its existing scene.
-    if (!isMobile) {
+    {
       const bloom = new THREE.Group();
       scene.add(bloom);
 
@@ -149,10 +149,10 @@ if (host && canvas) {
         bloom.add(pollen);
       }
 
-      bloom.scale.setScalar(0.82);
+      bloom.scale.setScalar(isMobile ? 0.57 : 0.82);
       bloom.rotation.set(0.2, -0.28, -0.12);
       bloom.position.set(0.1, -0.04, 0);
-      camera.position.set(0, 0.05, 7.1);
+      camera.position.set(0, 0.05, isMobile ? 7.8 : 7.1);
 
       const clock = new THREE.Clock();
       const resize = () => {

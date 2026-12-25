@@ -4874,30 +4874,29 @@ body.designer-notice-open{overflow:hidden}
 }
 
 
-/* Mobile only: hide the WebGL hero sculpture for a consistent layout
-   across phones. Desktop 3D animation remains unchanged. */
-@media (max-width: 767px) {
-  #hero-3d,
-  .hero-3d,
-  .hero-stage canvas {
-    display: none !important;
-    visibility: hidden !important;
-  }
-}
-
-
-/* Home mobile: collapse the reserved 3D sculpture area now that WebGL is hidden.
-   Keep the hero copy, buttons and social links in normal document flow. */
+/* Mobile home hero: keep the WebGL artwork visible below the copy. */
 @media (max-width: 767px) {
   body:not(.private-page) main > .hero .hero-stage {
     display: flex !important;
     flex-direction: column !important;
     height: auto !important;
     min-height: 0 !important;
-    padding-bottom: 0 !important;
+    padding-bottom: 24px !important;
+    overflow: hidden !important;
   }
   body:not(.private-page) main > .hero .hero-stage > #hero-3d {
-    display: none !important;
+    display: block !important;
+    visibility: visible !important;
+    position: relative !important;
+    order: 2 !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: clamp(300px, 88vw, 420px) !important;
+    max-width: 460px !important;
+    margin: 10px auto 0 !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    pointer-events: none !important;
   }
   body:not(.private-page) main > .hero .hero-stage > .hero-copy {
     order: 1 !important;
