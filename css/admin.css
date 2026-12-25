@@ -135,3 +135,8 @@
 .admin-create-form .admin-primary:disabled{opacity:.55;cursor:wait}
 
 #team-access-tab[hidden]{display:none!important}
+
+
+/* Six-card overview: keep the dashboard balanced on desktop and mobile */
+.admin-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
