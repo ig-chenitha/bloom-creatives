@@ -4,7 +4,11 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const dash = $(".dash");
   if (!dash) return;
-  if (new URLSearchParams(location.search).get("embedded") === "admin") document.body.classList.add("is-embedded");
+  if (new URLSearchParams(location.search).get("embedded") === "admin") {
+    document.body.classList.add("is-embedded");
+    const heading = $(".projects-heading", dash);
+    if (heading) { $(".eyebrow", heading).textContent = "ALL CLIENT WORK"; $("h2", heading).textContent = "All projects"; }
+  }
   const search = $(".dash-search", dash);
   let status = "";
   const groups = { active: ["pending", "in progress", "on hold"], review: ["review"], completed: ["completed"] };
