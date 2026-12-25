@@ -5373,3 +5373,8 @@ main .section-wrap{
     z-index: 4;
   }
 }
+
+/* Space the hero social icons below the buttons now that the 3D sculpture is gone. */
+@media (max-width:900px){
+  body:not(.private-page) main > .hero .hero-stage > .hero-social{margin-top:18px!important}
+}

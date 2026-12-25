@@ -11,10 +11,7 @@
   <title>BLOOM CREATIVES | Graphic Designer & Visual Design Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon-large.svg?v=20261224">
   
-<script type="importmap">
-  {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}
-</script>
-<link rel="stylesheet" href="css/style.css?v=20261225-footer-text-links">
+<link rel="stylesheet" href="css/style.css?v=20261225-no-hero-3d">
 
   <link rel="canonical" href="https://bloom-creatives.pages.dev/">
   <meta property="og:type" content="website">
@@ -73,7 +70,6 @@
 
     <section class="hero" id="home">
       <div class="hero-stage" data-dark-veil>
-        <div class="hero-3d" id="hero-3d" aria-hidden="true"><canvas class="hero-3d-canvas"></canvas></div>
         <div class="hero-copy">
           <h1>Designing the<br>next <em>visual era.</em></h1>
           <p>Building bold identities and digital experiences for ideas that deserve to be seen. Thoughtful design, made to leave a lasting impression.</p>
@@ -287,20 +283,6 @@
     })();
   </script>
 
-  <script type="module">
-  // Load the detailed 3D hero after the page's critical resources have finished.
-  // This keeps the initial page responsive without reducing the 3D render quality.
-  window.addEventListener("load", () => {
-    const startHero3D = () => import("./js/hero-3d.js?v=20261225-bloom-fix").catch((error) => {
-      console.error("BLOOM hero 3D could not be loaded:", error);
-    });
-    if ("requestIdleCallback" in window) {
-      window.requestIdleCallback(startHero3D, { timeout: 1600 });
-    } else {
-      window.setTimeout(startHero3D, 450);
-    }
-  }, { once: true });
-</script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="js/animated-content.js" defer></script>
