@@ -25,6 +25,7 @@
   <meta name="twitter:image" content="https://bloom-creatives.pages.dev/assets/Orginal%20Logo%20Symbol%2004.png">
 <link rel="stylesheet" href="../css/dark-veil.css">
 <link rel="stylesheet" href="../css/auth-split.css?v=responsive1">
+<link rel="stylesheet" href="../css/dashboard.css?v=4">
 </head>
 <body class="admin-body">
   <main class="admin-shell">
@@ -47,25 +48,23 @@
       </div>
     </section>
 
-    <section class="admin-dashboard" id="admin-dashboard" hidden>
-      <header class="admin-topbar">
-        <div><p class="admin-kicker">BLOOM CREATIVES / CONTROL CENTRE</p><h1>Studio <em>overview.</em></h1><p class="admin-muted">One secure workspace for clients, projects, enquiries and feedback.</p></div>
-        <button class="admin-logout" id="admin-logout" type="button">LOG OUT ↗</button>
-      </header>
-      <div class="admin-stats">
-        <article class="admin-stat"><span>TOTAL ENQUIRIES</span><strong id="stat-enquiries">—</strong></article>
-        <article class="admin-stat"><span>UNREAD ENQUIRIES</span><strong id="stat-unread">—</strong></article>
-        <article class="admin-stat"><span>TOTAL FEEDBACK</span><strong id="stat-feedback">—</strong></article>
-        <article class="admin-stat"><span>AWAITING REVIEW</span><strong id="stat-pending">—</strong></article>
-        <article class="admin-stat"><span>TOTAL PROJECTS</span><strong id="stat-projects">—</strong></article>
-        <article class="admin-stat"><span>ACTIVE PROJECTS</span><strong id="stat-active-projects">—</strong></article>
-      </div>
-      <nav class="admin-section-tabs" aria-label="Dashboard sections">
-        <button type="button" class="admin-section-tab" data-panel="clients">CLIENT PORTAL & PROJECTS <span>↗</span></button>
-        <button type="button" class="admin-section-tab" id="team-access-tab" data-panel="team" hidden>TEAM ACCESS <span>+</span></button>
-        <button type="button" class="admin-section-tab active" data-panel="inquiries">ENQUIRIES <span id="inquiry-tab-count">0</span></button>
-        <button type="button" class="admin-section-tab" data-panel="feedback">FEEDBACK APPROVAL <span id="feedback-tab-count">0</span></button>
-      </nav>
+    <section class="admin-dashboard dash" id="admin-dashboard" hidden>
+      <aside class="dash-side"><a class="dash-brand" href="../index.html" target="_top"><img src="../assets/bloom-logo.svg" alt="BLOOM CREATIVES"><small>Studio admin</small></a>
+        <nav aria-label="Dashboard sections">
+          <button type="button" class="admin-section-tab active" data-panel="inquiries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Enquiries<span id="inquiry-tab-count">0</span></button>
+          <button type="button" class="admin-section-tab" data-panel="clients"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>Clients & projects</button>
+          <button type="button" class="admin-section-tab" data-panel="feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Feedback<span id="feedback-tab-count">0</span></button>
+          <button type="button" class="admin-section-tab" data-panel="team" id="team-access-tab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-4 3-6 6-6s6 2 6 6M17 8v6M14 11h6"/></svg>Team access</button>
+        </nav>
+        <div class="dash-side-end"><a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>View website</a><button class="admin-logout" id="admin-logout" type="button">Log out</button></div>
+      </aside>
+      <div class="dash-main">
+        <header class="dash-head"><div><p class="dash-crumb">Bloom Creatives / Control centre</p><h1>Studio overview</h1></div><input type="search" class="dash-search" placeholder="Search this list" aria-label="Search this list"></header>
+        <div class="dash-folders">
+          <button type="button" class="dash-folder active" data-panel="inquiries"><h3>Enquiries</h3><p><strong id="stat-enquiries">—</strong> total</p><small><span id="stat-unread">—</span> unread</small></button>
+          <button type="button" class="dash-folder" data-panel="clients"><h3>Projects</h3><p><strong id="stat-projects">—</strong> total</p><small><span id="stat-active-projects">—</span> active</small></button>
+          <button type="button" class="dash-folder" data-panel="feedback"><h3>Feedback</h3><p><strong id="stat-feedback">—</strong> total</p><small><span id="stat-pending">—</span> awaiting review</small></button>
+        </div>
 
       <section class="admin-panel" id="clients-panel" hidden>
         <div class="admin-list-head"><div><p class="admin-kicker">CLIENT WORKSPACE</p><h2>Client portal <em>admin.</em></h2><p class="admin-muted">Create client accounts, manage projects and deliver files from the existing portal workspace.</p></div></div>
@@ -109,11 +108,16 @@
         <div class="admin-feedback-list" id="admin-feedback-list"><p class="admin-muted">Loading feedback…</p></div>
       </section>
       <footer class="admin-footer" data-dark-veil="fade"><span>PRIVATE ADMIN AREA · BLOOM CREATIVES</span><a href="feedback.html">VIEW PUBLIC FEEDBACK ↗</a></footer>
+      </div>
+      <aside class="dash-info"><h2>At a glance</h2>
+        <div class="dash-meter" id="m-read"><span>Enquiries read</span><strong>—</strong><i><b></b></i></div><div class="dash-meter" id="m-approved"><span>Feedback approved</span><strong>—</strong><i><b></b></i></div><div class="dash-meter" id="m-active"><span>Projects active</span><strong>—</strong><i><b></b></i></div>
+      </aside>
     </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
-  <script src="../js/admin.js?v=20261224-admin-accounts-v1" defer></script>
+  <script src="../js/admin.js?v=dash1" defer></script>
 <script src="../js/dark-veil.js" defer></script>
 <script src="../js/auth-toggle.js" defer></script>
+<script src="../js/dashboard.js?v=1" defer></script>
 </body>
 </html>
