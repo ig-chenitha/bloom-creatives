@@ -85,9 +85,10 @@
   async function refreshAll() {
     inquiryList.innerHTML = '<p class="admin-muted">Loading enquiries…</p>';
     feedbackList.innerHTML = '<p class="admin-muted">Loading feedback…</p>';
-    const [inquiryResult, feedbackResult] = await Promise.all([
+    const [inquiryResult, feedbackResult, projectResult] = await Promise.all([
       client.from("contact_messages").select("id,name,email,service,message,is_read,created_at").order("created_at", { ascending: false }),
-      client.from("client_feedback").select("id,name,email,rating,feedback,approved,created_at").order("created_at", { ascending: false })
+      client.from("client_feedback").select("id,name,email,rating,feedback,approved,created_at").order("created_at", { ascending: false }),
+      client.from("client_projects").select("id,status")
     ]);
     if (inquiryResult.error) {
       inquiries = [];
@@ -97,6 +98,7 @@
       inquiries = inquiryResult.data || [];
       inquiryMessage.textContent = "";
     }
+    if (projectResult.error) { console.warn("Project overview unavailable:", projectResult.error.message); }
     if (feedbackResult.error) {
       feedbackRows = [];
       feedbackList.replaceChildren(makeText("p", "admin-empty", "Could not load feedback. Check your administrator access."));
@@ -109,6 +111,9 @@
     $("stat-unread").textContent = inquiries.filter(row => !row.is_read).length;
     $("stat-feedback").textContent = feedbackRows.length;
     $("stat-pending").textContent = feedbackRows.filter(row => !row.approved).length;
+    const projects = projectResult.error ? [] : (projectResult.data || []);
+    $("stat-projects").textContent = projectResult.error ? "—" : projects.length;
+    $("stat-active-projects").textContent = projectResult.error ? "—" : projects.filter(project => ["Pending", "In Progress", "On Hold", "Review"].includes(project.status)).length;
     $("inquiry-tab-count").textContent = inquiries.length;
     $("feedback-tab-count").textContent = feedbackRows.length;
     renderInquiries();
