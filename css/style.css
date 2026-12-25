@@ -5558,3 +5558,26 @@ main .section-wrap{
     font-size: 16px;
   }
 }
+
+/* Keep currency + amount together, with the USD equivalent directly underneath. */
+@media (max-width: 700px) {
+  .pricing-page .individual-price-row strong {
+    display: block !important;
+    text-align: right;
+    white-space: nowrap;
+    line-height: 1.25;
+    font-size: 18px;
+  }
+  .pricing-page .individual-price-row strong .individual-price-currency {
+    display: inline !important;
+  }
+  .pricing-page .individual-price-row strong .usd-price {
+    display: block !important;
+    margin-top: 3px;
+    text-align: right;
+    font-size: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .pricing-page .individual-price-row strong { font-size: 16px; }
+}
