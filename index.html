@@ -16,6 +16,8 @@
 </script>
 <link rel="stylesheet" href="css/style.css?v=20261225-footer-text-links">
 
+  <link rel="stylesheet" href="css/antigravity.css">
+
   <link rel="canonical" href="https://bloom-creatives.pages.dev/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BLOOM CREATIVES">
@@ -71,7 +73,7 @@
   <main>
 
     <section class="hero" id="home">
-      <div class="hero-stage">
+      <div class="hero-stage" data-antigravity>
         <div class="hero-3d" id="hero-3d" aria-hidden="true"><canvas class="hero-3d-canvas"></canvas></div>
         <div class="hero-copy">
           <h1>Designing the<br>next <em>visual era.</em></h1>
@@ -101,7 +103,7 @@
       </div>
       <div class="bloom-about-intro">
         <div class="bloom-about-mark" aria-hidden="true"><img src="assets/Bloom%20White%20Symbol%20Removebg.png" alt="" fetchpriority="high" decoding="async"><i></i></div>
-        <div class="bloom-about-copy">
+        <div class="bloom-about-copy" data-animated-content>
           <p class="eyebrow">A CREATIVE SPACE FOR IDEAS</p>
           <h2>Good ideas deserve<br><em>to bloom.</em></h2>
           <p>BLOOM CREATIVES is an independent creative design space focused on turning ideas into meaningful visual experiences. From brand identities to digital content, every detail is shaped with intention, clarity and creativity.</p>
@@ -114,7 +116,7 @@
 
     <section class="work-preview section-wrap" id="work" aria-label="Selected work">
       <div class="section-index">✳ <span>— THE CREATIVE COLLECTION</span></div>
-      <div class="section-heading"><div><p class="eyebrow">SELECTED VISUAL EXPLORATIONS</p><h2>Selected <em>works.</em></h2></div><a class="wp-all" href="pages/gallery.html">VIEW ALL WORK <span>↗</span></a></div>
+      <div class="section-heading" data-animated-content><div><p class="eyebrow">SELECTED VISUAL EXPLORATIONS</p><h2>Selected <em>works.</em></h2></div><a class="wp-all" href="pages/gallery.html">VIEW ALL WORK <span>↗</span></a></div>
       <div class="wp-marquee" aria-label="Selected BLOOM CREATIVES poster collection">
         <div class="wp-marquee-track">
           <div class="wp-track">
@@ -151,8 +153,8 @@
 
     <section class="process section-wrap" id="process">
       <div class="section-index">02 <span>— HOW I WORK</span></div>
-      <div class="section-heading"><div><p class="eyebrow">FROM IDEA TO IMPACT</p><h2>A thoughtful<br><em>process.</em></h2></div><p class="body-copy">Every strong design starts with understanding. I turn ideas into purposeful visuals through a clear, considered creative process.</p></div>
-      <div class="process-grid">
+      <div class="section-heading" data-animated-content><div><p class="eyebrow">FROM IDEA TO IMPACT</p><h2>A thoughtful<br><em>process.</em></h2></div><p class="body-copy">Every strong design starts with understanding. I turn ideas into purposeful visuals through a clear, considered creative process.</p></div>
+      <div class="process-grid" data-animated-content>
         <article class="process-card"><span class="process-number">01</span><div class="process-icon">✳</div><h3>Discover</h3><p>We start with your goals, audience and the story your brand needs to tell.</p><span class="process-tag">LISTEN · UNDERSTAND</span></article>
         <article class="process-card"><span class="process-number">02</span><div class="process-icon">⌁</div><h3>Define</h3><p>Shape the direction with references, ideas and a clear visual approach.</p><span class="process-tag">RESEARCH · DIRECTION</span></article>
         <article class="process-card"><span class="process-number">03</span><div class="process-icon">✧</div><h3>Design</h3><p>Bring the concept to life with thoughtful details and purposeful design.</p><span class="process-tag">CREATE · REFINE</span></article>
@@ -162,8 +164,8 @@
 
     <section class="services section-wrap" id="services">
       <div class="section-index">03 <span>— WHAT I DO</span></div>
-      <div class="section-heading"><div><p class="eyebrow">DESIGN WITH INTENTION</p><h2>Creative <em>services.</em></h2></div><p class="body-copy">A focused set of creative services to help ideas find their visual voice and connect with the right audience.</p></div>
-      <div class="service-list">
+      <div class="section-heading" data-animated-content><div><p class="eyebrow">DESIGN WITH INTENTION</p><h2>Creative <em>services.</em></h2></div><p class="body-copy">A focused set of creative services to help ideas find their visual voice and connect with the right audience.</p></div>
+      <div class="service-list" data-animated-content>
         <article><span>01</span><h3>Brand Identity</h3><p>Building a consistent visual language that makes a brand recognisable.</p><b>↗</b></article>
         <article><span>02</span><h3>Logo Design</h3><p>Distinctive marks shaped around the heart of your brand.</p><b>↗</b></article>
         <article><span>03</span><h3>Social Media Design</h3><p>Scroll-stopping content with a clear and consistent visual direction.</p><b>↗</b></article>
@@ -185,7 +187,7 @@
       </div>
     </section>
 
-      <section class="cta-band section-wrap" aria-label="Start a project">
+      <section class="cta-band section-wrap" aria-label="Start a project" data-animated-content data-antigravity>
     <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
     <h2>Let's make something<br><em>meaningful.</em></h2>
     <div class="cta-row"><a class="primary-btn" href="pages/contact.html#contact-form">START A PROJECT <span>↗</span></a><p>Have a project, collaboration or creative idea? Tell me a little about it. Let's bring it to life with thoughtful design.</p></div>
@@ -300,7 +302,11 @@
     }
   }, { once: true });
 </script>
-  <script src="js/script.js" defer></script><script src="js/fx.js?v=20261224-performance" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/animated-content.js" defer></script>
+  <script src="js/antigravity.js" defer></script>
+  <script src="js/script.js?v=20261225-animated-content" defer></script><script src="js/fx.js?v=20261224-performance" defer></script>
 
 </body>
 </html>

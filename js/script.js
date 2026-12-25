@@ -69,7 +69,9 @@ document.addEventListener("click", (event) => {
     .filter((section) =>
       !section.classList.contains("bloom-impact") &&
       !section.classList.contains("hero") &&
-      !section.querySelector(".work-lightbox")
+      !section.querySelector(".work-lightbox") &&
+      // Sections animated by animated-content.js skip this reveal, so they do not animate twice.
+      !(window.gsap && window.ScrollTrigger && (section.matches("[data-animated-content]") || section.querySelector("[data-animated-content]")))
     );
   if (!sections.length || !("IntersectionObserver" in window)) return;
   sections.forEach((section) => section.classList.add("bloom-reveal"));
