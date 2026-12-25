@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://bloom-creatives.pages.dev/assets/Orginal%20Logo%20Symbol%2004.png">
 <link rel="stylesheet" href="../css/dark-veil.css">
 <link rel="stylesheet" href="../css/auth-split.css?v=responsive1">
-<link rel="stylesheet" href="../css/dashboard.css?v=4">
+<link rel="stylesheet" href="../css/dashboard.css?v=5">
 </head>
 <body class="admin-body">
   <main class="admin-shell">
@@ -48,7 +48,9 @@
       </div>
     </section>
 
-    <section class="admin-dashboard dash" id="admin-dashboard" hidden>
+    <div class="dash-backdrop" data-dark-veil aria-hidden="true"></div>
+<div class="dash-snow" aria-hidden="true"></div>
+<section class="admin-dashboard dash" id="admin-dashboard" hidden>
       <aside class="dash-side"><a class="dash-brand" href="../index.html" target="_top"><img src="../assets/bloom-logo.svg" alt="BLOOM CREATIVES"><small>Studio admin</small></a>
         <nav aria-label="Dashboard sections">
           <button type="button" class="admin-section-tab active" data-panel="inquiries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Enquiries<span id="inquiry-tab-count">0</span></button>
@@ -107,7 +109,7 @@
         <p class="admin-message" id="feedback-message" role="status" aria-live="polite"></p>
         <div class="admin-feedback-list" id="admin-feedback-list"><p class="admin-muted">Loading feedback…</p></div>
       </section>
-      <footer class="admin-footer" data-dark-veil="fade"><span>PRIVATE ADMIN AREA · BLOOM CREATIVES</span><a href="feedback.html">VIEW PUBLIC FEEDBACK ↗</a></footer>
+      <footer class="admin-footer"><span>PRIVATE ADMIN AREA · BLOOM CREATIVES</span><a href="feedback.html">VIEW PUBLIC FEEDBACK ↗</a></footer>
       </div>
       <aside class="dash-info"><h2>At a glance</h2>
         <div class="dash-meter" id="m-read"><span>Enquiries read</span><strong>—</strong><i><b></b></i></div><div class="dash-meter" id="m-approved"><span>Feedback approved</span><strong>—</strong><i><b></b></i></div><div class="dash-meter" id="m-active"><span>Projects active</span><strong>—</strong><i><b></b></i></div>
