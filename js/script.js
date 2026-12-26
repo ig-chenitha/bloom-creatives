@@ -134,13 +134,34 @@ if (feedbackForm && window.supabase) {
         .select("name, rating, feedback, created_at").eq("approved", true)
         .order("created_at", { ascending: false }).limit(6);
       if (error) throw error;
-      if (!data || !data.length) {
-        feedbackList.innerHTML = '<p class="feedback-empty">No published feedback yet. Your words could be the first.</p>';
-        return;
-      }
-      feedbackList.replaceChildren(...data.map((item) => {
+      const sampleFeedback = [
+        {
+          name: "Sample client",
+          rating: 5,
+          feedback: "I had a rough idea of what I wanted, but wasn't sure how to explain it. The final design came together really nicely and felt much more like my brand than I expected.",
+          created_at: "2026-12-01",
+          isSample: true
+        },
+        {
+          name: "Sample client",
+          rating: 5,
+          feedback: "The communication was easy from start to finish. I could share a few references, talk through what I liked and see those little details come through in the design.",
+          created_at: "2026-11-18",
+          isSample: true
+        },
+        {
+          name: "Sample client",
+          rating: 4,
+          feedback: "Really liked the overall look and the attention given to the small details. The design feels clean, stands out, and was delivered in a way that was easy to use.",
+          created_at: "2026-10-29",
+          isSample: true
+        }
+      ];
+      const feedbackToShow = data && data.length ? data : sampleFeedback;
+      feedbackList.replaceChildren(...feedbackToShow.map((item) => {
         const card = document.createElement("article");
         card.className = "feedback-item";
+        if (item.isSample) card.classList.add("feedback-item-sample");
         const stars = document.createElement("div");
         stars.className = "feedback-item-stars";
         const rating = Math.min(5, Math.max(0, Number(item.rating) || 0));
@@ -151,7 +172,7 @@ if (feedbackForm && window.supabase) {
         name.textContent = item.name;
         const date = document.createElement("time");
         date.dateTime = item.created_at;
-        date.textContent = new Date(item.created_at).toLocaleDateString(undefined, {year:"numeric",month:"short"});
+        date.textContent = item.isSample ? "Illustrative example" : new Date(item.created_at).toLocaleDateString(undefined, {year:"numeric",month:"short"});
         card.append(stars, message, name, date);
         return card;
       }));
