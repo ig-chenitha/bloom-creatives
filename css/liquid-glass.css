@@ -1,0 +1,36 @@
+/* BLOOM liquid glass cards. Loaded after every other stylesheet. */
+:root {
+  --lg-fill: linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.035) 42%, rgba(160,140,255,.075));
+  --lg-edge: rgba(255,255,255,.2);
+  --lg-shine: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 0 rgba(255,255,255,.07), inset 0 0 24px rgba(180,160,255,.07), 0 18px 46px rgba(0,0,0,.34);
+  --lg-blur: blur(16px) saturate(165%);
+}
+
+/* Section panels and the cards inside them */
+:root:root :is(.about-deck, .process, .services, .bloom-impact, .cta-band, .development-glass, .contact-hero, .gallery-hero, .pricing, .digital-store-preview, .digital-store-hero, .digital-store-products, .digital-store-note, .feedback, .project-detail-page),
+:root:root :is(.process-card, .bloom-impact article, .contact-method, .contact-form, .feedback-form, .feedback-public, .feedback-public article, .work-card, .pricing-card, .digital-store-preview a[class=""], .digital-store-preview > div > a, .pricing-custom, .pricing-custom + div > div, .digital-product-card, .project-software-list, .project-detail-image-wrap, .designer-notice-card),
+:root:root :is(.dash-side, .dash-info, .dash-folder:not(.active), .dash-meter, .project-card, .admin-inquiry-card, .admin-feedback-card) {
+  background: var(--lg-fill) !important;
+  border: 1px solid var(--lg-edge) !important;
+  box-shadow: var(--lg-shine) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  backdrop-filter: var(--lg-blur) !important;
+}
+:root:root :is(.about-deck, .process, .services, .bloom-impact, .cta-band, .development-glass, .contact-hero, .gallery-hero, .pricing, .digital-store-preview, .digital-store-hero, .digital-store-products, .digital-store-note, .feedback, .project-detail-page) { border-radius: 28px; }
+
+/* The gallery collection is thousands of pixels tall: tint only, its cards carry the blur */
+:root:root .gallery-collection { background: rgba(255,255,255,.025) !important; border: 1px solid rgba(255,255,255,.1) !important; }
+
+/* Highlighted cards keep their violet */
+:root:root :is(.contact-info, .pricing-featured, .dash-folder.active) {
+  background: linear-gradient(135deg, rgba(150,125,255,.72), rgba(105,75,235,.5) 55%, rgba(90,60,220,.62)) !important;
+  border: 1px solid rgba(255,255,255,.34) !important;
+  box-shadow: var(--lg-shine) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  backdrop-filter: var(--lg-blur) !important;
+}
+
+/* Lighter blur on phones to keep scrolling smooth */
+@media (max-width: 700px) { :root { --lg-blur: blur(10px) saturate(150%); } }
+/* Readable where blur is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --lg-fill: rgba(22,18,40,.9); } }
