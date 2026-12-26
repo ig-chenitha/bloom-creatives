@@ -408,6 +408,7 @@ const mount = host => {
       state.lightX += (lightGoalX - state.lightX) * lightFollow;
       state.lightY += (lightGoalY - state.lightY) * lightFollow;
       render();
+      host.dispatchEvent(new Event('veilframe'));
 
       const settling =
         state.intro < 1 ||
@@ -477,4 +478,5 @@ const mount = host => {
 };
 
 document.querySelectorAll('[data-dark-veil]').forEach(mount);
+window.bloomMountVeil = mount;
 })();
