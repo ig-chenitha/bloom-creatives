@@ -18,12 +18,20 @@ const items = [...(section?.querySelectorAll('.wp-track:not(.wp-track-copy) .wp-
   };
 });
 
-const phone = window.matchMedia('(max-width: 600px)').matches;
+// Whole posters on screen: 5 on desktop, 3 on tablets and phones. Follows rotation and resizing.
+const queries = [window.matchMedia('(max-width: 600px)'), window.matchMedia('(max-width: 1024px)')];
+const layout = () => {
+  const [phone, tablet] = queries.map(query => query.matches);
+  return { visibleCards: tablet ? 3 : 5, bend: phone ? 0.2 : undefined };
+};
 
 if (root && items.length && document.createElement('canvas').getContext('webgl2')) {
   section.classList.add('has-flex');
-  createRoot(root).render(
-    <FlexCarousel items={items} preset="liquid" intro="rise" cardHeight={phone ? 0.52 : 0.62} bend={phone ? 0.2 : undefined} gap={12} squeeze={0.2}
-      focusOnClick captions captureWheel={false} autoplay interval={4} />
+  const app = createRoot(root);
+  const draw = () => app.render(
+    <FlexCarousel items={items} preset="liquid" intro="rise" cardHeight={0.62} gap={12} squeeze={0.2}
+      focusOnClick captions captureWheel={false} autoplay interval={4} {...layout()} />
   );
+  queries.forEach(query => query.addEventListener('change', draw));
+  draw();
 }

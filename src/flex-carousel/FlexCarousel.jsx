@@ -280,6 +280,7 @@ const FlexCarousel = ({
   interval = 4,
   captions = true,
   captureWheel = true,
+  visibleCards,
   onChange,
   onSelect,
   className = '',
@@ -323,7 +324,8 @@ const FlexCarousel = ({
       focusOnClick,
       autoplay,
       interval,
-      captureWheel
+      captureWheel,
+      visibleCards
     };
     engineRef.current?.wake();
   });
@@ -543,7 +545,12 @@ const FlexCarousel = ({
     };
 
     const metrics = s => {
-      const cardH = Math.max(24, s.cardHeight * height);
+      let cardH = Math.max(24, s.cardHeight * height);
+      if (s.visibleCards) {
+        const room = width * 0.94 - s.gap * (s.visibleCards - 1);
+        const widest = Math.max(...slots.map(slot => FIT_ASPECT[s.fit] || slot.aspect));
+        cardH = Math.min(cardH, room / s.visibleCards / widest);
+      }
       const fixed = FIT_ASPECT[s.fit];
       const widths = slots.map(slot => (fixed || slot.aspect) * cardH);
       const centers = [];
@@ -552,7 +559,7 @@ const FlexCarousel = ({
         centers.push(cursor + widths[i] / 2);
         cursor += widths[i] + s.gap;
       }
-      return { cardH, widths, centers, gap: s.gap, loop: Math.max(cursor, 1) };
+      return { cardH, widths, centers, gap: s.gap, loop: Math.max(cursor, 1), pitch: Math.max(...widths) + s.gap };
     };
 
     const nearest = (m, at) => {
@@ -919,6 +926,10 @@ const FlexCarousel = ({
                 alpha *= 1 - part;
               }
             }
+            if (s.visibleCards) {
+              const last = ((s.visibleCards - 1) / 2) * m.pitch;
+              alpha *= 1 - clamp01((Math.abs(rel) - last - 2) / (m.pitch * 0.45));
+            }
             const cw = w * scale;
             if (alpha <= 0.001 || x + cw / 2 < -40 || x - cw / 2 > width + 40) continue;
             draws.push({ i, rel, x, y: homeY + (fx ? fx.y : 0), cw, ch: cardH * scale, alpha });
@@ -966,7 +977,10 @@ const FlexCarousel = ({
         const inner = Math.max(4, s.reach * (spanW + spanH) * 0.5);
         lensUniforms.uInner.value = inner;
         lensUniforms.uOuter.value = inner * 1.6;
-        lensUniforms.uFlow.value = s.bend * (spanW + spanH) * 0.45;
+        const flow = s.bend * (spanW + spanH) * 0.45;
+        const headroom = Math.max(0, (height - cardH) / 2 - 10);
+        lensUniforms.uFlow.value = s.visibleCards ? Math.min(flow, headroom) : flow;
+        container.style.setProperty('--flex-carousel-fit-half', `${cardH / 2}px`);
         lensUniforms.uCurl.value = s.curl === 'rise' ? 1 : s.curl === 'fall' ? -1 : 0;
         lensUniforms.uDispersion.value = s.dispersion * 0.12 * (1 + Math.abs(deform) * liquidAmount * 1.2);
         lensUniforms.uStrength.value = effects.strength * (1 - focusEase);

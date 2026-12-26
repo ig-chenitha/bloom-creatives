@@ -32,7 +32,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(50% + var(--flex-carousel-half) * var(--flex-carousel-lift, 1) + 22px);
+  top: calc(50% + var(--flex-carousel-fit-half, var(--flex-carousel-half)) * var(--flex-carousel-lift, 1) + 22px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -145,4 +145,7 @@
 #works-carousel { display: none; }
 .work-preview.has-flex .wp-marquee { display: none; }
 .work-preview.has-flex #works-carousel { display: block; width: 100%; height: clamp(420px, 72vh, 640px); color: #fff; }
-@media (max-width: 600px) { .work-preview.has-flex #works-carousel { height: 440px; } }
+@media (max-width: 1024px) { .work-preview.has-flex #works-carousel { height: 500px; } }
+@media (max-width: 600px) { .work-preview.has-flex #works-carousel { height: 340px; } }
+/* Keep the counter digits level with the slash */
+.flex-carousel .flex-carousel__digit, .flex-carousel .flex-carousel__reel span { display: block; height: 1.2em; line-height: 1.2em; }
