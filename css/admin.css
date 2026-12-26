@@ -275,3 +275,11 @@
 }
 @media(hover:none){.admin-stat:hover,.admin-feedback-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.admin-stat,.admin-feedback-card{transition:none!important}}
+
+/* Feedback filters: keep all three controls aligned in one row without changing their visual design. */
+#feedback-panel .admin-list-head{align-items:flex-start}
+#feedback-panel .admin-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex-wrap:nowrap;gap:10px;width:min(100%,420px);min-width:0;flex:0 1 420px}
+#feedback-panel .admin-tab{min-width:0;width:100%;white-space:nowrap;text-align:center}
+@media(max-width:760px){
+ #feedback-panel .admin-tabs{width:100%;max-width:100%;flex:1 1 100%;gap:8px}
+}
