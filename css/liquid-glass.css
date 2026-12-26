@@ -3,7 +3,7 @@
   --lg-fill: linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.035) 42%, rgba(160,140,255,.075));
   --lg-edge: rgba(255,255,255,.2);
   --lg-shine: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 0 rgba(255,255,255,.07), inset 0 0 24px rgba(180,160,255,.07), 0 18px 46px rgba(0,0,0,.34);
-  --lg-blur: blur(16px) saturate(165%);
+  --lg-blur: blur(24px) saturate(180%);
 }
 
 /* Section panels and the cards inside them */
@@ -31,6 +31,19 @@
 }
 
 /* Lighter blur on phones to keep scrolling smooth */
-@media (max-width: 700px) { :root { --lg-blur: blur(10px) saturate(150%); } }
+@media (max-width: 700px) { :root { --lg-blur: blur(14px) saturate(160%); } }
 /* Readable where blur is unsupported */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --lg-fill: rgba(22,18,40,.9); } }
+
+/* Footer: glass panel with a softened veil behind its text */
+:root:root .site-footer.section-wrap {
+  background: var(--lg-fill) !important;
+  border: 1px solid var(--lg-edge) !important;
+  box-shadow: var(--lg-shine) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  backdrop-filter: var(--lg-blur) !important;
+}
+.site-footer .dark-veil { filter: blur(14px); }
+
+/* Navigation already blurs; add the same glass edge and highlight */
+:root:root :is(.nav-shell, .nav-cta) { border: 1px solid var(--lg-edge) !important; box-shadow: var(--lg-shine) !important; }
