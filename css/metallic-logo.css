@@ -1,0 +1,15 @@
+.metallic-paint {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.metallic-paint-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* BLOOM About logo */
+.bloom-about-mark .bloom-metal { position: absolute; inset: 0; z-index: 1; filter: drop-shadow(0 0 28px rgba(143,120,255,.6)); }
+.bloom-about-mark.has-metal img { visibility: hidden; }
