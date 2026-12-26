@@ -98,3 +98,26 @@
 
 /* Home banner: glass edge around the existing artwork */
 :root:root .hero-stage { border: 1px solid var(--lg-edge); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+
+/* ---------- Footer-style blur: soft violet light drifting inside the glass ---------- */
+:root:root :is(.about-deck, .process, .services, .bloom-impact, .cta-band, .development-glass, .contact-hero, .gallery-hero, .pricing, .digital-store-preview, .digital-store-hero, .digital-store-products, .digital-store-note, .feedback, .project-detail-page, .process-card, .bloom-impact article, .contact-method, .contact-form, .feedback-form, .feedback-public, .feedback-public article, .work-card, .pricing-card, .digital-store-preview a[class=""], .digital-store-preview > div > a, .pricing-custom, .pricing-custom + div > div, .digital-product-card, .project-software-list, .project-detail-image-wrap, .designer-notice-card, .dash-side, .dash-info, .dash-folder:not(.active), .dash-meter, .project-card, .admin-inquiry-card, .admin-feedback-card):not(.contact-info, .pricing-featured, .active) {
+  background-color: rgba(8,6,14,.5) !important;
+  background-image:
+    radial-gradient(closest-side, rgba(128,18,245,.62), rgba(110,14,220,.28) 55%, transparent),
+    radial-gradient(closest-side, rgba(82,10,185,.6), rgba(70,8,160,.25) 55%, transparent),
+    radial-gradient(closest-side, rgba(155,24,255,.34), transparent),
+    linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.01) 45%, rgba(160,140,255,.04)) !important;
+  background-repeat: no-repeat !important;
+  background-size: 85% 95%, 75% 80%, 70% 65%, 100% 100% !important;
+  animation-name: lg-drift;
+  animation-duration: 18s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes lg-drift {
+  0%   { background-position: 0% 15%, 100% 0%, 65% 100%, 0 0; }
+  50%  { background-position: 45% 70%, 60% 35%, 10% 80%, 0 0; }
+  100% { background-position: 90% 25%, 5% 75%, 90% 40%, 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { :root:root :is(.about-deck, .process, .services, .bloom-impact, .cta-band, .development-glass, .contact-hero, .gallery-hero, .pricing, .digital-store-preview, .digital-store-hero, .digital-store-products, .digital-store-note, .feedback, .project-detail-page, .process-card, .bloom-impact article, .contact-method, .contact-form, .feedback-form, .feedback-public, .feedback-public article, .work-card, .pricing-card, .digital-store-preview a[class=""], .digital-store-preview > div > a, .pricing-custom, .pricing-custom + div > div, .digital-product-card, .project-software-list, .project-detail-image-wrap, .designer-notice-card, .dash-side, .dash-info, .dash-folder:not(.active), .dash-meter, .project-card, .admin-inquiry-card, .admin-feedback-card) { animation-name: none !important; background-position: 10% 30%, 90% 10%, 60% 100%, 0 0 !important; } }
