@@ -47,3 +47,54 @@
 
 /* Navigation already blurs; add the same glass edge and highlight */
 :root:root :is(.nav-shell, .nav-cta) { border: 1px solid var(--lg-edge) !important; box-shadow: var(--lg-shine) !important; }
+
+/* ---------- Glass everywhere else: buttons, fields, chips and pop-ups ---------- */
+:root { --lg-blur-s: blur(14px) saturate(180%); --lg-shine-s: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 14px rgba(180,160,255,.08), 0 8px 22px rgba(0,0,0,.26); }
+
+/* Buttons, pills, icon tiles and small boxes */
+:root:root :is(.primary-btn, .about-work-btn, .about-deck .about-work-btn, .hero-social a, .footer-bottom a, .development-home, .development-status, .development-symbol,
+  .process-icon, .project-details-link, .pricing-custom-link, .digital-product-buy a, .free-preview-badge, .project-tag, .project-detail-cta a, .work-empty-state,
+  .auth-badge, .auth-back, .admin-tabs, .admin-tab:not(.active), .admin-footer, .portal-footer, .empty.glass, .admin-create-form) {
+  background: var(--lg-fill) !important;
+  border: 1px solid var(--lg-edge) !important;
+  box-shadow: var(--lg-shine-s) !important;
+  -webkit-backdrop-filter: var(--lg-blur-s) !important;
+  backdrop-filter: var(--lg-blur-s) !important;
+}
+
+/* Main actions stay violet */
+:root:root :is(.pricing-button, .contact-send, .feedback-submit, .auth-submit, .admin-primary, button.primary, .admin-tab.active, .admin-section-tab.active, .pricing-ribbon, .mobile-announcement-ok) {
+  background: linear-gradient(135deg, rgba(155,130,255,.78), rgba(100,70,230,.6)) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.36) !important;
+  box-shadow: var(--lg-shine-s) !important;
+  -webkit-backdrop-filter: var(--lg-blur-s) !important;
+  backdrop-filter: var(--lg-blur-s) !important;
+}
+
+/* Form fields */
+:root:root :is(.contact-field, .feedback-field, .auth-field, .auth-pass, .admin-field, .digital-store-search, label) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea),
+:root:root .dash-search {
+  background-color: rgba(255,255,255,.07) !important;
+  border: 1px solid var(--lg-edge) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16) !important;
+  -webkit-backdrop-filter: var(--lg-blur-s) !important;
+  backdrop-filter: var(--lg-blur-s) !important;
+}
+:root:root select option { background: #17122a; color: #fff; }
+
+/* Pop-ups and full-screen viewers */
+:root:root :is(.designer-notice-overlay, .designer-photo-overlay, .mobile-announcement-overlay, .work-lightbox, .wp-lightbox) {
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+}
+:root:root :is(.designer-notice-card, .mobile-announcement-card) {
+  background: linear-gradient(135deg, rgba(70,58,110,.72), rgba(22,18,40,.62)) !important;
+  border: 1px solid var(--lg-edge) !important;
+  box-shadow: var(--lg-shine) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  backdrop-filter: var(--lg-blur) !important;
+}
+
+/* Home banner: glass edge around the existing artwork */
+:root:root .hero-stage { border: 1px solid var(--lg-edge); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
