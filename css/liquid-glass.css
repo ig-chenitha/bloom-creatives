@@ -101,3 +101,8 @@
 
 .card-veil { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .card-veil canvas { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; filter: blur(14px); }
+
+/* Let the blur reach what is behind the cards. A held page animation or will-change on a parent
+   makes the browser blur only that parent's content, so the stars stayed sharp. */
+main { animation-fill-mode: backwards !important; }
+:root:root:root .bloom-reveal.is-revealed, :root:root:root .lg-card.lg-card, :root:root:root .gallery-collection { will-change: auto !important; }
