@@ -1,0 +1,22 @@
+.galaxy-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.galaxy-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* BLOOM: fixed layer behind all page content */
+.bloom-galaxy { position: fixed; top: 0; left: 0; width: 100%; height: 100lvh; z-index: -1; pointer-events: none; }
+/* Let the stars through section and dashboard backgrounds */
+html.has-galaxy :is(.is-light, .gallery-end, .designer-note, .cta-band, .process, .work-preview) { background: transparent !important; }
+/* Dark Veil areas (login, dashboards, footer) drop their solid fill so the stars show behind the veil */
+html.has-galaxy :is(.auth-backdrop, .dash-backdrop)[data-dark-veil] { background: transparent !important; }
+html.has-galaxy :is(.admin-shell, .site-footer.section-wrap) { background: transparent !important; }
